@@ -56,7 +56,8 @@ Motor (no está en el PATH):
   0/1. En headless `SaveGame` no lee ni escribe disco.
 - **Exportar** (plantillas 4.7.2 instaladas):
   `--headless --path . --export-release "Windows Desktop"` → `dist/PlataformasRoguelite.exe`
-  (PCK embebido). El desbloqueo de pruebas se apaga solo en el exportado.
+  (PCK embebido, ~110 MB; `dist/` no se versiona). El desbloqueo de pruebas
+  se apaga solo en el exportado.
 - **Integración continua**: `.github/workflows/tests.yml` corre la suite en
   Linux headless en cada push.
 
@@ -151,7 +152,8 @@ objetos apoyados -1 (su base queda tapada), suelo/plataformas/jugador/enemigos 0
   `project_integrity`, `all_levels`, `critical_path` (incluye las reglas
   R1-R9), `performance_budget` y `platform_spacing`.
 - Rendimiento: ningún nivel añade más de ~0,6 ms por fotograma (headless).
-- El exe de `dist/` está desactualizado: re-exportar antes de publicar.
+- `dist/PlataformasRoguelite.exe` exportado el 2026-11-27 con los 30 niveles
+  (local; re-exportar tras cada cambio que se quiera distribuir).
 
 ## 7. Próximos pasos
 
@@ -162,7 +164,7 @@ objetos apoyados -1 (su base queda tapada), suelo/plataformas/jugador/enemigos 0
    niveles (ver `DISENO_NIVELES.md`).
 3. **Zona 8 — VOLCÁN (36-40)**: lava ascendente, géiseres, plataformas que se
    hunden, persecución.
-4. **Publicación**: créditos ampliados, re-exportar `dist/` y revisar el README.
+4. **Publicación**: créditos ampliados y re-exportar `dist/` al cerrar cada zona.
 
 ## 8. Convenciones y reglas para agentes
 

@@ -14,9 +14,9 @@ Godot_v4.7.2-stable_win64_console.exe --path .
 Godot_v4.7.2-stable_win64_console.exe --path . res://scenes/ui/main_menu.tscn
 ```
 
-El ejecutable de `dist/PlataformasRoguelite.exe` (Git LFS) está
-desactualizado: corresponde a una versión con 8 niveles. Para jugar la versión
-actual, abre el proyecto o vuelve a exportarlo (ver *Desarrollo*).
+Para tener un ejecutable de Windows, expórtalo (ver *Desarrollo*): se genera
+`dist/PlataformasRoguelite.exe` (~110 MB, no necesita Godot). La carpeta
+`dist/` no se sube al repositorio.
 
 ## Objetivo y reglas
 
@@ -121,7 +121,7 @@ aproximados (jugador = 1,7 m).
 
 ## Desarrollo
 
-Requisitos: Godot 4.7.2 (y Git LFS si quieres el ejecutable incluido).
+Requisitos: Godot 4.7.2 con las plantillas de exportación 4.7.2 (para exportar).
 
 ```
 Godot_v4.7.2-stable_win64_console.exe --headless --path . --import   # tras crear/renombrar scripts
@@ -156,5 +156,5 @@ assets/      Sprites SVG, partículas y decoración
 resources/   Recursos exportables (estadísticas del jugador, configuración de niveles)
 tests/       Smoke tests headless de cada sistema
 tools/       Runner de tests y horneado de niveles
-dist/        Ejecutable de Windows (desactualizado)
+dist/        Ejecutable de Windows exportado (local, no versionado)
 ```

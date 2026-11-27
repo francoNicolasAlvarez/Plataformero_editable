@@ -1703,3 +1703,29 @@ se añaden al final con el número siguiente.
       protegido con `--force`, orden de dibujo y reglas que comprueban los tests.
     - `README.md` reescrito: 30 niveles por zona, reglas actuales, enemigos,
       trampas y tabla de documentos.
+
+92. **Deuda técnica: fuente de verdad, escenas de mecánicas, kit y desbloqueo
+    (2026-11-27)**. Rollback previo:
+    `git reset --hard rollback/2026-11-27-10-antes-deuda-tecnica`.
+    - **Una sola fuente de verdad**: las escenas horneadas mandan.
+      `tools/bake_levels.gd` ya no sobrescribe una escena existente salvo con
+      `--force` (imprime `[SALTADO]`). Los generadores de niveles ya hechos
+      quedan como histórico (AGENTS.md sección 5).
+    - **Escenas para las 21 mecánicas que solo existían por código**
+      (`scenes/world/`: steam_vent, crumbling_platform, dark_zone,
+      updraft_zone, timed_platform, crusher_trap, lever_switch, switch_gate,
+      floor_button, drawbridge, wall_cannon, catapult, gravity_zone,
+      key_pickup, victory_condition, channel_lock, grab_item, rockfall_spawner,
+      wind_field; `scenes/enemies/`: flying_spawner, vacuum_sentry). Se
+      arrastran en el editor y se configuran en el Inspector. Test nuevo
+      `mechanic_scenes_smoke_test` (78): cada una se instancia en el nivel 2,
+      sigue viva, usa su script y se construye sola.
+    - **`DesertKit` -> `LevelKit`** (`scripts/levels/level_kit.gd`): es el kit
+      general de todas las zonas; 23 archivos actualizados.
+    - **Desbloqueo de pruebas automático**: `SaveGame.dev_unlock_active()` exige
+      `DEV_UNLOCK_ALL`, no headless y `OS.has_feature("editor")`, así el juego
+      exportado aplica siempre la regla real sin tocar la constante.
+      `world_unlock_smoke_test` lo comprueba.
+    - **Ejecutable** re-exportado en local (`dist/PlataformasRoguelite.exe`,
+      30 niveles, arranca sin errores); `dist/` pasa a `.gitignore` (este
+      repositorio nunca lo tuvo; el README decía lo contrario).

@@ -25,7 +25,7 @@ static func route() -> PackedVector2Array:
 
 static func build(level: Node2D) -> void:
 	var world := FortressKit.start(level, "LevelThirtyGenerated", WIDTH)
-	DesertKit.ground(world, 0.0, WIDTH, TowerKit.STONE_DARK)
+	LevelKit.ground(world, 0.0, WIDTH, TowerKit.STONE_DARK)
 	TowerKit.block(world, Rect2(0.0, CEILING_Y, WIDTH, CEILING_THICKNESS), "ThroneCeiling", FortressKit.BRICK_DARK)
 	# Suministro de rocas.
 	FortressKit.item(world, GrabItem.Kind.ROCK, Vector2(250.0, G - 14.0), "ThroneRock0", 6.0)
@@ -42,19 +42,19 @@ static func build(level: Node2D) -> void:
 	# R1 (2026-11-27): ningún enemigo en la primera mitad de la pantalla inicial
 	# (x < ~930): el mago sube a la cornisa alta y la babosa y la élite A se
 	# mueven a la mitad derecha de la arena.
-	var mage := DesertKit.mage(world, "ThroneMage", 1440.0, HIGH_LEDGE_TOP)
-	var archer := DesertKit.archer(world, "ThroneArcher", 1500.0, G)
-	var slug := DesertKit.slug(world, "ThroneSlug", 1000.0, G)
-	var spear := DesertKit.spearman(world, "ThroneSpearman", 1200.0, G)
+	var mage := LevelKit.mage(world, "ThroneMage", 1440.0, HIGH_LEDGE_TOP)
+	var archer := LevelKit.archer(world, "ThroneArcher", 1500.0, G)
+	var slug := LevelKit.slug(world, "ThroneSlug", 1000.0, G)
+	var spear := LevelKit.spearman(world, "ThroneSpearman", 1200.0, G)
 	FortressKit.ledge(world, 200.0, 460.0, 480.0, "ThroneLedgeLeft")
 	# Élite con escudo: dos lanceros que caen con los dos botones (canal T).
-	var elite_a := DesertKit.spearman(world, "ThroneEliteA", 1350.0, G)
-	var elite_b := DesertKit.spearman(world, "ThroneEliteB", 1650.0, G)
+	var elite_a := LevelKit.spearman(world, "ThroneEliteA", 1350.0, G)
+	var elite_b := LevelKit.spearman(world, "ThroneEliteB", 1650.0, G)
 	FortressKit.lock(world, elite_a, "T", "ThroneLockA")
 	FortressKit.lock(world, elite_b, "T", "ThroneLockB")
 	for enemy in [mage, archer, slug, spear, elite_a, elite_b]:
 		FortressKit.arena(enemy)
-	DesertKit.checkpoint(world, 900.0, G)
-	DesertKit.herb(world, 1100.0, G)
+	LevelKit.checkpoint(world, 900.0, G)
+	LevelKit.herb(world, 1100.0, G)
 	FortressKit.victory(world, VictoryCondition.Mode.CHANNEL, "Victory", "T")
 	FortressKit.finish(level, world, WIDTH, Vector2(150.0, G - 30.0), PORTAL_POSITION, route())

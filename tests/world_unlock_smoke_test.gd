@@ -25,6 +25,7 @@ func _finish(level_id: int) -> void:
 
 func _run() -> void:
 	_reset()
+	_check(not SaveGame.dev_unlock_active(), "El desbloqueo de pruebas no actúa fuera del editor (headless/exportado)")
 	_check(SaveGame.is_world_unlocked(1), "El mundo 1 siempre está abierto")
 	_check(not SaveGame.is_world_unlocked(2), "El mundo 2 empieza bloqueado")
 	_check(SaveGame.is_level_unlocked(5) and not SaveGame.is_level_unlocked(6), "El nivel 6 (mundo 2) está bloqueado")

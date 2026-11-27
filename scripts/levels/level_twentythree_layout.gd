@@ -111,7 +111,7 @@ static func route() -> PackedVector2Array:
 
 
 static func build(level: Node2D) -> void:
-	var world := DesertKit.begin(level, "LevelTwentythreeGenerated")
+	var world := LevelKit.begin(level, "LevelTwentythreeGenerated")
 	TowerKit.sky(world, Rect2(-300.0, -200.0, WIDTH + 600.0, 1300.0), SKY)
 	_build_ground(world)
 	_build_lower_route(world)
@@ -119,19 +119,19 @@ static func build(level: Node2D) -> void:
 	_build_upper_route(world)
 	_build_final(world)
 	TowerKit.fall_zone(world, 780.0, WIDTH, "FallZoneBridges")
-	DesertKit.place_player(level, Vector2(150.0, GROUND_Y - 30.0))
+	LevelKit.place_player(level, Vector2(150.0, GROUND_Y - 30.0))
 	TowerKit.portal(level, PORTAL_POSITION)
 	TowerKit.camera(level, Rect2(0.0, 0.0, WIDTH, 720.0), false)
 	level.call("set_route", route())
 
 
 static func _build_ground(world: Node2D) -> void:
-	DesertKit.ground(world, 0.0, START_END, TowerKit.STONE_DARK)
-	DesertKit.ground(world, MERGE_START, MERGE_END, TowerKit.STONE_DARK)
-	DesertKit.ground(world, PIT_END, FINAL_START, TowerKit.STONE_DARK)
-	DesertKit.ground(world, FINAL_GROUND_START, WIDTH, TowerKit.STONE_DARK)
-	DesertKit.archer(world, "BridgeArcher0", 1150.0, GROUND_Y)
-	DesertKit.herb(world, 700.0, GROUND_Y)
+	LevelKit.ground(world, 0.0, START_END, TowerKit.STONE_DARK)
+	LevelKit.ground(world, MERGE_START, MERGE_END, TowerKit.STONE_DARK)
+	LevelKit.ground(world, PIT_END, FINAL_START, TowerKit.STONE_DARK)
+	LevelKit.ground(world, FINAL_GROUND_START, WIDTH, TowerKit.STONE_DARK)
+	LevelKit.archer(world, "BridgeArcher0", 1150.0, GROUND_Y)
+	LevelKit.herb(world, 700.0, GROUND_Y)
 
 
 static func _build_upper_route(world: Node2D) -> void:
@@ -141,31 +141,31 @@ static func _build_upper_route(world: Node2D) -> void:
 	for k in STATIC_SLOTS.size():
 		var slot: int = STATIC_SLOTS[k]
 		var center := slot_center(slot)
-		DesertKit.platform(world, center, Vector2(STATIC_WIDTH, 24.0), TowerKit.STONE_LIGHT, Platform.Kind.STATIC, "BridgeRest%d" % k)
+		LevelKit.platform(world, center, Vector2(STATIC_WIDTH, 24.0), TowerKit.STONE_LIGHT, Platform.Kind.STATIC, "BridgeRest%d" % k)
 		if k == 1:
-			DesertKit.archer(world, "BridgeArcherRest", center.x, center.y - 12.0)
+			LevelKit.archer(world, "BridgeArcherRest", center.x, center.y - 12.0)
 	# Isla de aterrizaje tras el pozo: un arquero vigila la última plataforma.
-	DesertKit.archer(world, "BridgeArcherLanding", PIT_END + 600.0, GROUND_Y)
+	LevelKit.archer(world, "BridgeArcherLanding", PIT_END + 600.0, GROUND_Y)
 	# Un arquero vigila el pozo desde un saliente fijo a mitad.
 	var perch := upper_center(6) + Vector2(0.0, -230.0)
-	DesertKit.platform(world, perch, Vector2(170.0, 24.0), TowerKit.STONE_LIGHT, Platform.Kind.STATIC, "BridgePerch")
-	DesertKit.archer(world, "BridgeArcherUpper", perch.x, perch.y - 12.0)
+	LevelKit.platform(world, perch, Vector2(170.0, 24.0), TowerKit.STONE_LIGHT, Platform.Kind.STATIC, "BridgePerch")
+	LevelKit.archer(world, "BridgeArcherUpper", perch.x, perch.y - 12.0)
 
 
 static func _build_lower_route(world: Node2D) -> void:
 	for i in belt_count():
-		var belt := DesertKit.platform(world, belt_center(i), Vector2(BELT_LENGTH, BELT_THICKNESS), Color("#7e8aa8"), Platform.Kind.STATIC, "BridgeBelt%d" % i)
+		var belt := LevelKit.platform(world, belt_center(i), Vector2(BELT_LENGTH, BELT_THICKNESS), Color("#7e8aa8"), Platform.Kind.STATIC, "BridgeBelt%d" % i)
 		belt.conveyor_speed = belt_speed(i)
 	# Voladores y centinela del rincón superior derecho: solo en este tramo.
-	var bats := DesertKit.bats(world, 4.0, 2.0)
+	var bats := LevelKit.bats(world, 4.0, 2.0)
 	bats.zone_from = START_END
 	bats.zone_to = MERGE_START
-	var sentry := DesertKit.sentry(world)
+	var sentry := LevelKit.sentry(world)
 	sentry.zone_from = START_END
 	sentry.zone_to = MERGE_START
-	DesertKit.spearman(world, "BridgeSpearman", 3100.0, GROUND_Y)
-	DesertKit.slug(world, "BridgeSlug", 4500.0, GROUND_Y)
-	DesertKit.saw(world, Vector2(3900.0, GROUND_Y - 30.0), 160.0, 1.4)
+	LevelKit.spearman(world, "BridgeSpearman", 3100.0, GROUND_Y)
+	LevelKit.slug(world, "BridgeSlug", 4500.0, GROUND_Y)
+	LevelKit.saw(world, Vector2(3900.0, GROUND_Y - 30.0), 160.0, 1.4)
 	# Prensas bajas sobre el puente de cintas.
 	TowerKit.crusher(world, Vector2(2500.0, GROUND_Y - CRUSHER_MOUNT), "BridgeCrusher0", CRUSHER_DROP)
 	TowerKit.crusher(world, Vector2(5200.0, GROUND_Y - CRUSHER_MOUNT), "BridgeCrusher1", CRUSHER_DROP)
@@ -173,15 +173,15 @@ static func _build_lower_route(world: Node2D) -> void:
 
 static func _build_merge(world: Node2D) -> void:
 	var middle := (MERGE_START + MERGE_END) * 0.5
-	DesertKit.checkpoint(world, middle - 120.0, GROUND_Y)
-	DesertKit.herb(world, middle + 140.0, GROUND_Y)
-	DesertKit.mage(world, "BridgeMage", MERGE_END - 120.0, GROUND_Y)
+	LevelKit.checkpoint(world, middle - 120.0, GROUND_Y)
+	LevelKit.herb(world, middle + 140.0, GROUND_Y)
+	LevelKit.mage(world, "BridgeMage", MERGE_END - 120.0, GROUND_Y)
 
 
 static func _build_final(world: Node2D) -> void:
 	for i in FINAL_BELTS:
-		var belt := DesertKit.platform(world, final_belt_center(i), Vector2(FINAL_BELT_LENGTH, BELT_THICKNESS), Color("#7e8aa8"), Platform.Kind.STATIC, "BridgeFinalBelt%d" % i)
+		var belt := LevelKit.platform(world, final_belt_center(i), Vector2(FINAL_BELT_LENGTH, BELT_THICKNESS), Color("#7e8aa8"), Platform.Kind.STATIC, "BridgeFinalBelt%d" % i)
 		belt.conveyor_speed = -BELT_SPEED if i % 2 == 0 else BELT_SPEED * 1.5
-	DesertKit.saw(world, Vector2(final_belt_center(1).x, GROUND_Y - 110.0), 140.0, 1.7)
-	DesertKit.spearman(world, "BridgeGuard", FINAL_START + 2150.0, GROUND_Y)
-	DesertKit.spearman(world, "BridgeGuard2", FINAL_START + 2400.0, GROUND_Y, true)
+	LevelKit.saw(world, Vector2(final_belt_center(1).x, GROUND_Y - 110.0), 140.0, 1.7)
+	LevelKit.spearman(world, "BridgeGuard", FINAL_START + 2150.0, GROUND_Y)
+	LevelKit.spearman(world, "BridgeGuard2", FINAL_START + 2400.0, GROUND_Y, true)

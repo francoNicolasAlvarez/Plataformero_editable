@@ -31,7 +31,7 @@ static func route() -> PackedVector2Array:
 
 static func build(level: Node2D) -> void:
 	var world := FortressKit.start(level, "LevelTwentyeightGenerated", WIDTH)
-	DesertKit.ground(world, 900.0, 5500.0, TowerKit.STONE_DARK)
+	LevelKit.ground(world, 900.0, 5500.0, TowerKit.STONE_DARK)
 	# Muros de fondo de las celdas.
 	FortressKit.wall(world, 960.0, 340.0, "CellBackLeft", 40.0)
 	FortressKit.wall(world, 5440.0, 340.0, "CellBackRight", 40.0)
@@ -39,14 +39,14 @@ static func build(level: Node2D) -> void:
 	FortressKit.item(world, GrabItem.Kind.ROCK, Vector2(2250.0, G - 14.0), "DungeonRockL", 8.0)
 	TowerKit.lever(world, Vector2(2500.0, G), "L", "DungeonLeverL")
 	TowerKit.gate(world, Vector2(LEFT_GATE_X, G - GATE_SIZE.y * 0.5), GATE_SIZE, "L", "DungeonGateL")
-	var spear := DesertKit.spearman(world, "DungeonGuardL", 1500.0, G)
+	var spear := LevelKit.spearman(world, "DungeonGuardL", 1500.0, G)
 	FortressKit.lock(world, spear, "L", "DungeonLockL")
 	FortressKit.key(world, Vector2(1200.0, G - 40.0), "DungeonKeyL")
 	# Celda derecha: botón en una repisa + rastrillo + mago con escudo + llave.
 	FortressKit.ledge(world, 3850.0, 4000.0, 480.0, "DungeonButtonLedge")
 	FortressKit.button(world, Vector2(3925.0, 480.0), "R", "DungeonButtonR")
 	TowerKit.gate(world, Vector2(RIGHT_GATE_X, G - GATE_SIZE.y * 0.5), GATE_SIZE, "R", "DungeonGateR")
-	var mage := DesertKit.mage(world, "DungeonGuardR", 4950.0, G)
+	var mage := LevelKit.mage(world, "DungeonGuardR", 4950.0, G)
 	FortressKit.lock(world, mage, "R", "DungeonLockR")
 	FortressKit.key(world, Vector2(5200.0, G - 40.0), "DungeonKeyR")
 	# Celda alta: solo con el resorte.
@@ -54,22 +54,22 @@ static func build(level: Node2D) -> void:
 	FortressKit.ledge(world, 3100.0, 3400.0, HIGH_LEDGE_TOP, "DungeonHighLedge")
 	FortressKit.key(world, Vector2(3250.0, HIGH_LEDGE_TOP - 40.0), "DungeonKeyHigh")
 	# Patio: arqueros que se derriban con rocas, control y hierba.
-	DesertKit.archer(world, "DungeonArcher0", 2100.0, G)
-	DesertKit.archer(world, "DungeonArcher1", 4200.0, G)
+	LevelKit.archer(world, "DungeonArcher0", 2100.0, G)
+	LevelKit.archer(world, "DungeonArcher1", 4200.0, G)
 	FortressKit.item(world, GrabItem.Kind.ROCK, Vector2(3000.0, G - 14.0), "DungeonRockC0", 8.0)
 	FortressKit.item(world, GrabItem.Kind.ROCK, Vector2(3500.0, G - 14.0), "DungeonRockC1", 8.0)
-	DesertKit.checkpoint(world, HUB, G)
-	DesertKit.herb(world, 2650.0, G)
-	DesertKit.herb(world, 3800.0, G)
+	LevelKit.checkpoint(world, HUB, G)
+	LevelKit.herb(world, 2650.0, G)
+	LevelKit.herb(world, 3800.0, G)
 	# Más enemigos en el patio (espaciados), plataformas altas con trampas.
 	# R1 (2026-11-27): nada en la primera mitad de la pantalla inicial (x < ~3200):
 	# la babosa pasa a la celda derecha y el lancero 1 a la celda izquierda.
-	DesertKit.slug(world, "DungeonSlug0", 5250.0, G)
-	DesertKit.mage(world, "DungeonMage0", 3650.0, G)
-	DesertKit.spearman(world, "DungeonSpear0", 4450.0, G)
-	DesertKit.spearman(world, "DungeonSpear1", 1150.0, G)
-	DesertKit.slug(world, "DungeonSlug1", 3900.0, G)
-	DesertKit.spearman(world, "DungeonSpear2", 4700.0, G)
+	LevelKit.slug(world, "DungeonSlug0", 5250.0, G)
+	LevelKit.mage(world, "DungeonMage0", 3650.0, G)
+	LevelKit.spearman(world, "DungeonSpear0", 4450.0, G)
+	LevelKit.spearman(world, "DungeonSpear1", 1150.0, G)
+	LevelKit.slug(world, "DungeonSlug1", 3900.0, G)
+	LevelKit.spearman(world, "DungeonSpear2", 4700.0, G)
 	TowerKit.mine(world, Vector2(2350.0, G), "DungeonMine0")
 	TowerKit.mine(world, Vector2(3450.0, G), "DungeonMine1")
 	FortressKit.high_row(world, "Dungeon", [[2400.0, 470.0, 200.0, "archer", ""], [2700.0, 400.0, 200.0, "mage", ""], [3650.0, 440.0, 200.0, "archer", ""],

@@ -43,49 +43,49 @@ static func island_center_x(island: int) -> float:
 
 
 static func build(level: Node2D) -> void:
-	var world := DesertKit.begin(level, "LevelTwentyGenerated")
+	var world := LevelKit.begin(level, "LevelTwentyGenerated")
 	CaveKit.backdrop(world, LEVEL_WIDTH, {
 		"top": Color("#1c0f16"), "mid": Color("#3a1d27"), "bottom": Color("#5a2a33"),
 		"far": Color("#3d2029"), "ceiling": Color("#240f17"), "crystal": Color("#ff8a6a"),
 	})
-	DesertKit.ground(world, 0.0, START_WIDTH, RUBBLE)
-	DesertKit.ground(world, FINAL_START_X, LEVEL_WIDTH, RUBBLE, 120.0)
-	DesertKit.fall_zone(world, LEVEL_WIDTH, "FallZoneCollapse")
+	LevelKit.ground(world, 0.0, START_WIDTH, RUBBLE)
+	LevelKit.ground(world, FINAL_START_X, LEVEL_WIDTH, RUBBLE, 120.0)
+	LevelKit.fall_zone(world, LEVEL_WIDTH, "FallZoneCollapse")
 	for chain in ISLAND_COUNT + 1:
 		for k in CHAIN_LENGTH:
 			CaveKit.crumbling(world, crumble_center(chain, k), "Collapse%d_%d" % [chain, k])
 	for island in ISLAND_COUNT:
 		_build_island(world, island)
 	CaveKit.dark_zone(world, DARK_FROM, DARK_TO, "DarkZoneCollapse", 270.0)
-	DesertKit.rockfall(world, 1700.0, 13300.0)
-	DesertKit.bats(world, 5.0, 5.0)
-	DesertKit.sentry(world)
+	LevelKit.rockfall(world, 1700.0, 13300.0)
+	LevelKit.bats(world, 5.0, 5.0)
+	LevelKit.sentry(world)
 	_build_final_island(world)
-	DesertKit.place_player(level)
-	DesertKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
+	LevelKit.place_player(level)
+	LevelKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
 
 
 static func _build_island(world: Node2D, island: int) -> void:
 	var x := island_center_x(island)
-	DesertKit.platform(world, Vector2(x, ISLAND_TOP + 40.0), Vector2(ISLAND_WIDTH, 80.0), RUBBLE_STEP, Platform.Kind.STATIC, "CollapseIsland%d" % island)
+	LevelKit.platform(world, Vector2(x, ISLAND_TOP + 40.0), Vector2(ISLAND_WIDTH, 80.0), RUBBLE_STEP, Platform.Kind.STATIC, "CollapseIsland%d" % island)
 	match island:
 		0:
-			DesertKit.archer(world, "CollapseArcher0", x + 150.0, ISLAND_TOP)
+			LevelKit.archer(world, "CollapseArcher0", x + 150.0, ISLAND_TOP)
 			CaveKit.vent(world, x - 120.0, ISLAND_TOP, "CollapseVent0", 0.0)
 		1:
-			DesertKit.checkpoint(world, x - 140.0, ISLAND_TOP)
-			DesertKit.herb(world, x + 120.0, ISLAND_TOP)
+			LevelKit.checkpoint(world, x - 140.0, ISLAND_TOP)
+			LevelKit.herb(world, x + 120.0, ISLAND_TOP)
 		2:
-			DesertKit.mage(world, "CollapseMage2", x - 150.0, ISLAND_TOP)
-			DesertKit.brute_post(world, "CollapseBrute2", x + 40.0, x + 150.0, ISLAND_TOP)
+			LevelKit.mage(world, "CollapseMage2", x - 150.0, ISLAND_TOP)
+			LevelKit.brute_post(world, "CollapseBrute2", x + 40.0, x + 150.0, ISLAND_TOP)
 		3:
-			DesertKit.jumper(world, "CollapseJumper3", x + 140.0, ISLAND_TOP)
-			DesertKit.slug(world, "CollapseSlug3", x - 140.0, ISLAND_TOP)
+			LevelKit.jumper(world, "CollapseJumper3", x + 140.0, ISLAND_TOP)
+			LevelKit.slug(world, "CollapseSlug3", x - 140.0, ISLAND_TOP)
 
 
 static func _build_final_island(world: Node2D) -> void:
-	var top := DesertKit.GROUND_TOP
-	DesertKit.brute_post(world, "CollapseFinalBrute", FINAL_START_X + 520.0, FINAL_START_X + 640.0, top)
-	DesertKit.slug(world, "CollapseFinalSlug", FINAL_START_X + 940.0, top, true)
-	DesertKit.spearman(world, "CollapseGuardA", FINAL_START_X + 1250.0, top)
-	DesertKit.spearman(world, "CollapseGuardB", FINAL_START_X + 1500.0, top, true)
+	var top := LevelKit.GROUND_TOP
+	LevelKit.brute_post(world, "CollapseFinalBrute", FINAL_START_X + 520.0, FINAL_START_X + 640.0, top)
+	LevelKit.slug(world, "CollapseFinalSlug", FINAL_START_X + 940.0, top, true)
+	LevelKit.spearman(world, "CollapseGuardA", FINAL_START_X + 1250.0, top)
+	LevelKit.spearman(world, "CollapseGuardB", FINAL_START_X + 1500.0, top, true)

@@ -1,10 +1,10 @@
-class_name DesertKit
+class_name LevelKit
 extends RefCounted
-## Utilidades compartidas de los niveles del mundo 3 (2026-11-17): cielo con
-## capas lejanas, suelo, plataformas del asset modular, enemigos, trampas,
-## viento, rocas, murciélagos y centinela. Los niveles 12-15 solo describen
-## su diseño y llaman a estas funciones, para no repetir el código base de
-## los generadores anteriores (que no se tocan).
+## Kit general de construcción de niveles (antes `DesertKit`, renombrado el
+## 2026-11-27 porque lo usan todas las zonas desde la 3): cielo con capas
+## lejanas, suelo, plataformas del asset modular, enemigos, trampas, viento,
+## rocas, murciélagos y centinela. Los kits de zona (CaveKit, TowerKit,
+## FortressKit) se apoyan en él. Nació para los niveles 12-15 (2026-11-17).
 
 const PLATFORM_SCENE := preload("res://scenes/world/platform.tscn")
 const SAW_SCENE := preload("res://scenes/world/saw_trap.tscn")

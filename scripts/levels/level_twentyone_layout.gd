@@ -116,7 +116,7 @@ static func route() -> PackedVector2Array:
 
 
 static func build(level: Node2D) -> void:
-	var world := DesertKit.begin(level, "LevelTwentyoneGenerated")
+	var world := LevelKit.begin(level, "LevelTwentyoneGenerated")
 	_backdrop(world)
 	_build_structure(world)
 	for row in ROW_COUNT:
@@ -125,7 +125,7 @@ static func build(level: Node2D) -> void:
 	_build_checkpoint_and_herbs(world)
 	_build_traps(world)
 
-	DesertKit.place_player(level, Vector2(150.0, floor_top(0) - 30.0))
+	LevelKit.place_player(level, Vector2(150.0, floor_top(0) - 30.0))
 	var portal := level.get_node_or_null("ExitPortal")
 	if portal != null:
 		portal.position = Vector2(WIDTH - 250.0, floor_top(0) - 60.0)
@@ -176,12 +176,12 @@ static func _build_structure(world: Node2D) -> void:
 	var top_y := floor_top(ROW_COUNT)
 	var bottom_y := floor_top(0) + SLAB
 	var height := bottom_y - top_y
-	DesertKit.platform(world, Vector2(-SLAB * 0.5, top_y + height * 0.5), Vector2(SLAB, height), STONE_DARK, Platform.Kind.STATIC, "MazeWallLeft")
-	DesertKit.platform(world, Vector2(WIDTH + SLAB * 0.5, top_y + height * 0.5), Vector2(SLAB, height), STONE_DARK, Platform.Kind.STATIC, "MazeWallRight")
+	LevelKit.platform(world, Vector2(-SLAB * 0.5, top_y + height * 0.5), Vector2(SLAB, height), STONE_DARK, Platform.Kind.STATIC, "MazeWallLeft")
+	LevelKit.platform(world, Vector2(WIDTH + SLAB * 0.5, top_y + height * 0.5), Vector2(SLAB, height), STONE_DARK, Platform.Kind.STATIC, "MazeWallRight")
 	# Muro divisorio entre las dos torres (los cuatro pisos de abajo).
 	var divider_top := floor_top(ROW_COUNT - 1) + SLAB
 	var divider_height := floor_top(0) - divider_top
-	DesertKit.platform(world, Vector2(TOWER_WIDTH, divider_top + divider_height * 0.5), Vector2(DIVIDER_HALF * 2.0, divider_height), STONE_DARK, Platform.Kind.STATIC, "MazeDivider")
+	LevelKit.platform(world, Vector2(TOWER_WIDTH, divider_top + divider_height * 0.5), Vector2(DIVIDER_HALF * 2.0, divider_height), STONE_DARK, Platform.Kind.STATIC, "MazeDivider")
 
 
 static func _slab(world: Node2D, top: float, hole_list: Array, node_name: String, belts: Array = []) -> void:
@@ -215,7 +215,7 @@ static func _slab_piece(world: Node2D, top: float, from_x: float, to_x: float, n
 		return piece
 	var is_belt := not is_zero_approx(belt_speed)
 	var color := BELT_COLOR if is_belt else STONE
-	var node := DesertKit.platform(world, Vector2((from_x + to_x) * 0.5, top + SLAB * 0.5), Vector2(to_x - from_x, SLAB), color, Platform.Kind.STATIC, "%s_%d" % [node_name, piece])
+	var node := LevelKit.platform(world, Vector2((from_x + to_x) * 0.5, top + SLAB * 0.5), Vector2(to_x - from_x, SLAB), color, Platform.Kind.STATIC, "%s_%d" % [node_name, piece])
 	if is_belt:
 		node.conveyor_speed = belt_speed
 	return piece + 1
@@ -231,10 +231,10 @@ static func _build_corridor(world: Node2D, row: int) -> void:
 			var x := span.x + length * float(OBSTACLE_FRACTIONS[index])
 			var is_hurdle := (index % 2 == 0) == hurdle_first
 			if is_hurdle:
-				DesertKit.platform(world, Vector2(x, floor_y - HURDLE_SIZE.y * 0.5), HURDLE_SIZE, STONE_STEP, Platform.Kind.STATIC, "MazeHurdle%d%s%d" % [row, tower, index])
+				LevelKit.platform(world, Vector2(x, floor_y - HURDLE_SIZE.y * 0.5), HURDLE_SIZE, STONE_STEP, Platform.Kind.STATIC, "MazeHurdle%d%s%d" % [row, tower, index])
 			else:
 				var ceiling_bottom := floor_y - ROW_HEIGHT
-				DesertKit.platform(world, Vector2(x, ceiling_bottom + HANGING_SIZE.y * 0.5), HANGING_SIZE, STONE_STEP, Platform.Kind.STATIC, "MazeHanging%d%s%d" % [row, tower, index])
+				LevelKit.platform(world, Vector2(x, ceiling_bottom + HANGING_SIZE.y * 0.5), HANGING_SIZE, STONE_STEP, Platform.Kind.STATIC, "MazeHanging%d%s%d" % [row, tower, index])
 		_build_enemy(world, row, tower, span.x + length * ENEMY_FRACTION, floor_y)
 
 
@@ -247,22 +247,22 @@ static func _build_enemy(world: Node2D, row: int, tower: String, x: float, floor
 	var key := "%d%s" % [row, tower]
 	match key:
 		"0A":
-			DesertKit.spearman(world, "MazeSpearman0A", x, floor_y)
+			LevelKit.spearman(world, "MazeSpearman0A", x, floor_y)
 		"1A":
-			DesertKit.archer(world, "MazeArcher1A", x, floor_y)
+			LevelKit.archer(world, "MazeArcher1A", x, floor_y)
 		"2A":
-			DesertKit.slug(world, "MazeSlug2A", x, floor_y)
+			LevelKit.slug(world, "MazeSlug2A", x, floor_y)
 		"3A":
-			DesertKit.mage(world, "MazeMage3A", x, floor_y)
+			LevelKit.mage(world, "MazeMage3A", x, floor_y)
 		"4A":
-			DesertKit.spearman(world, "MazeSpearman4A", x - 330.0, floor_y)
-			DesertKit.slug(world, "MazeSlug4A", x, floor_y)
+			LevelKit.spearman(world, "MazeSpearman4A", x - 330.0, floor_y)
+			LevelKit.slug(world, "MazeSlug4A", x, floor_y)
 		"3B":
-			DesertKit.archer(world, "MazeArcher3B", x, floor_y)
+			LevelKit.archer(world, "MazeArcher3B", x, floor_y)
 		"2B":
-			DesertKit.spearman(world, "MazeSpearman2B", x, floor_y)
+			LevelKit.spearman(world, "MazeSpearman2B", x, floor_y)
 		"1B":
-			DesertKit.slug(world, "MazeSlug1B", x, floor_y)
+			LevelKit.slug(world, "MazeSlug1B", x, floor_y)
 
 
 ## Escalones dentro de los pozos de subida (torre izquierda): tres
@@ -271,7 +271,7 @@ static func _build_climbs(world: Node2D) -> void:
 	for row in range(0, 4):
 		for step in range(1, 4):
 			var ledge := ledge_position(row, step)
-			var node := DesertKit.platform(world, Vector2(ledge.x, ledge.y + 12.0), Vector2(LEDGE_WIDTH, 24.0), STONE_STEP, Platform.Kind.STATIC, "MazeStep%d_%d" % [row, step])
+			var node := LevelKit.platform(world, Vector2(ledge.x, ledge.y + 12.0), Vector2(LEDGE_WIDTH, 24.0), STONE_STEP, Platform.Kind.STATIC, "MazeStep%d_%d" % [row, step])
 			if step == LEDGE_BELT_STEP:
 				node.platform_color = BELT_COLOR
 				node.conveyor_speed = ledge_belt_speed(row)
@@ -279,10 +279,10 @@ static func _build_climbs(world: Node2D) -> void:
 
 static func _build_checkpoint_and_herbs(world: Node2D) -> void:
 	var span4 := walkable(4, "A")
-	DesertKit.checkpoint(world, (span4.x + span4.y) * 0.5, floor_top(4))
+	LevelKit.checkpoint(world, (span4.x + span4.y) * 0.5, floor_top(4))
 	for row in [2, 3]:
 		var span := walkable(row, "A" if row == 2 else "B")
-		DesertKit.herb(world, span.x + (span.y - span.x) * HERB_FRACTION, floor_top(row))
+		LevelKit.herb(world, span.x + (span.y - span.x) * HERB_FRACTION, floor_top(row))
 
 
 ## Trampas nuevas (2026-11-23, ampliadas el mismo día). Todas van en huecos
@@ -344,19 +344,19 @@ static func ledge_belt_speed(row: int) -> float:
 static func _build_traps(world: Node2D) -> void:
 	var index := 0
 	for entry in MINES:
-		var mine := DesertKit.spawn(MINE_SCENE, world, Vector2(float(entry[1]), floor_top(int(entry[0]))))
+		var mine := LevelKit.spawn(MINE_SCENE, world, Vector2(float(entry[1]), floor_top(int(entry[0]))))
 		mine.name = "MazeMine%d" % index
 		index += 1
 	index = 0
 	for entry in TELEPORTS:
-		var teleport := DesertKit.spawn(TELEPORT_SCENE, world, Vector2(float(entry[1]), floor_top(int(entry[0])) - 20.0))
+		var teleport := LevelKit.spawn(TELEPORT_SCENE, world, Vector2(float(entry[1]), floor_top(int(entry[0])) - 20.0))
 		teleport.name = "MazeTeleport%d" % index
 		teleport.set("zone_size", Vector2(60.0, 40.0))
 		index += 1
 	var top_floor := floor_top(4)
 	for i in WHEELS.size():
 		var entry: Array = WHEELS[i]
-		var wheel := DesertKit.spawn(BLADE_WHEEL_SCENE, world, Vector2(float(entry[0]), top_floor - 140.0))
+		var wheel := LevelKit.spawn(BLADE_WHEEL_SCENE, world, Vector2(float(entry[0]), top_floor - 140.0))
 		wheel.name = "MazeBladeWheel%d" % i
 		wheel.set("arm_length", 110.0)
 		wheel.set("spin_speed", 0.25)

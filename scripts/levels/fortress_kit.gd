@@ -4,7 +4,7 @@ extends RefCounted
 ## (2026-11-24): cielo de crepúsculo, muros, y colocadores de las mecánicas nuevas
 ## (botones, candados de enemigo, puente levadizo, cañones, catapultas, zonas de
 ## gravedad, objetos sujetables, llaves y condiciones de victoria). Se apoya en
-## `DesertKit`/`TowerKit` para suelo, enemigos y cámara.
+## `LevelKit`/`TowerKit` para suelo, enemigos y cámara.
 
 const GROUND := 640.0
 const SKY := {"top": Color("#2f3354"), "mid": Color("#6a5f86"), "bottom": Color("#c49aa6")}
@@ -15,14 +15,14 @@ const HIGH_HEIGHT_SCALE := 1.3
 
 
 static func start(level: Node2D, node_name: String, width: float) -> Node2D:
-	var world := DesertKit.begin(level, node_name)
+	var world := LevelKit.begin(level, node_name)
 	TowerKit.sky(world, Rect2(-300.0, -300.0, width + 600.0, 1400.0), SKY)
 	return world
 
 
 static func finish(level: Node2D, world: Node2D, width: float, spawn: Vector2, portal: Vector2, route: PackedVector2Array) -> void:
 	TowerKit.fall_zone(world, 780.0, width, "FallZone")
-	DesertKit.place_player(level, spawn)
+	LevelKit.place_player(level, spawn)
 	TowerKit.portal(level, portal)
 	TowerKit.camera(level, Rect2(0.0, 0.0, width, 720.0), false)
 	level.call("set_route", route)
@@ -147,14 +147,14 @@ static func high_row(world: Node2D, prefix: String, specs: Array) -> void:
 		var width: float = spec[2]
 		var node_name := "%sHigh%d" % [prefix, i]
 		var kind := Platform.Kind.SPIKED if String(spec[4]) == "spike" else Platform.Kind.STATIC
-		DesertKit.platform(world, Vector2(x, top + 12.0), Vector2(width, 24.0), BRICK, kind, node_name)
+		LevelKit.platform(world, Vector2(x, top + 12.0), Vector2(width, 24.0), BRICK, kind, node_name)
 		match String(spec[3]):
 			"archer":
-				DesertKit.archer(world, "%sArcher" % node_name, x - width * 0.2, top)
+				LevelKit.archer(world, "%sArcher" % node_name, x - width * 0.2, top)
 			"mage":
-				DesertKit.mage(world, "%sMage" % node_name, x - width * 0.2, top)
+				LevelKit.mage(world, "%sMage" % node_name, x - width * 0.2, top)
 			"spear":
-				DesertKit.spearman(world, "%sSpear" % node_name, x, top)
+				LevelKit.spearman(world, "%sSpear" % node_name, x, top)
 		match String(spec[4]):
 			"mine":
 				TowerKit.mine(world, Vector2(x + width * 0.3, top), "%sMine" % node_name)
@@ -163,5 +163,5 @@ static func high_row(world: Node2D, prefix: String, specs: Array) -> void:
 ## Sierras suspendidas a media altura entre plataformas: [x, y] con su recorrido.
 static func aerial_saws(world: Node2D, prefix: String, points: Array, move_range: float = 80.0) -> void:
 	for i in points.size():
-		var saw := DesertKit.saw(world, Vector2(float(points[i][0]), float(points[i][1])), move_range, 1.0)
+		var saw := LevelKit.saw(world, Vector2(float(points[i][0]), float(points[i][1])), move_range, 1.0)
 		saw.name = "%sAerialSaw%d" % [prefix, i]

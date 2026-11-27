@@ -54,59 +54,59 @@ static func kind_for(index: int) -> Platform.Kind:
 
 
 static func build(level: Node2D) -> void:
-	var world := DesertKit.begin(level, "LevelFifteenGenerated")
-	DesertKit.sky(world, LEVEL_WIDTH, {
+	var world := LevelKit.begin(level, "LevelFifteenGenerated")
+	LevelKit.sky(world, LEVEL_WIDTH, {
 		"top": Color("#262a3d"), "mid": Color("#4a4f6b"), "bottom": Color("#9a8a8c"),
 		"sun": Color(1.0, 0.6, 0.4, 0.8), "cloud": Color(0.55, 0.55, 0.65, 0.85),
 		"far_style": "pyramids", "far_colors": [Color("#3b3f57"), Color("#444964"), Color("#34374d")],
 		"base": Color("#2f3246"),
 	})
-	DesertKit.ground(world, 0.0, START_WIDTH, SLATE)
+	LevelKit.ground(world, 0.0, START_WIDTH, SLATE)
 	for index in SECTION_COUNT:
-		DesertKit.ground(world, section_start(index), section_start(index) + SECTION_WIDTH, SLATE)
-	DesertKit.ground(world, END_START_X, LEVEL_WIDTH, SLATE, 120.0)
-	DesertKit.fall_zone(world, LEVEL_WIDTH, "FallZoneStorm")
+		LevelKit.ground(world, section_start(index), section_start(index) + SECTION_WIDTH, SLATE)
+	LevelKit.ground(world, END_START_X, LEVEL_WIDTH, SLATE, 120.0)
+	LevelKit.fall_zone(world, LEVEL_WIDTH, "FallZoneStorm")
 	for index in SECTION_COUNT:
 		_build_section(world, index)
 	_build_route(world)
 	_build_finale(world)
-	DesertKit.rockfall(world, ROUTE_START_X - 200.0, END_START_X - 100.0)
-	DesertKit.bats(world, 5.0, 4.0)
-	DesertKit.sentry(world)
-	DesertKit.wind(world, WIND, 6.0)
-	DesertKit.place_player(level)
-	DesertKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
+	LevelKit.rockfall(world, ROUTE_START_X - 200.0, END_START_X - 100.0)
+	LevelKit.bats(world, 5.0, 4.0)
+	LevelKit.sentry(world)
+	LevelKit.wind(world, WIND, 6.0)
+	LevelKit.place_player(level)
+	LevelKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
 
 
 static func _build_section(world: Node2D, index: int) -> void:
 	var x0 := section_start(index)
-	var top := DesertKit.GROUND_TOP
-	DesertKit.platform(world, Vector2(x0 + 330.0, TIER_LOW), Vector2(200.0, 24.0), Color("#8a97ab"), Platform.Kind.STATIC, "StormStepLow%d" % index)
-	DesertKit.platform(world, Vector2(x0 + 640.0, TIER_HIGH), Vector2(200.0, 24.0), Color("#8a97ab"), Platform.Kind.STATIC, "StormStepHigh%d" % index)
+	var top := LevelKit.GROUND_TOP
+	LevelKit.platform(world, Vector2(x0 + 330.0, TIER_LOW), Vector2(200.0, 24.0), Color("#8a97ab"), Platform.Kind.STATIC, "StormStepLow%d" % index)
+	LevelKit.platform(world, Vector2(x0 + 640.0, TIER_HIGH), Vector2(200.0, 24.0), Color("#8a97ab"), Platform.Kind.STATIC, "StormStepHigh%d" % index)
 	var bridge_kind: Platform.Kind = [Platform.Kind.STATIC, Platform.Kind.HORIZONTAL, Platform.Kind.CIRCULAR, Platform.Kind.HORIZONTAL][index % 4]
-	DesertKit.platform(world, Vector2(x0 + SECTION_WIDTH + 150.0, TIER_LOW), Vector2(110.0, 24.0), Color("#8a97ab"), bridge_kind, "StormBridge%d" % index)
+	LevelKit.platform(world, Vector2(x0 + SECTION_WIDTH + 150.0, TIER_LOW), Vector2(110.0, 24.0), Color("#8a97ab"), bridge_kind, "StormBridge%d" % index)
 	match index:
 		0:
-			DesertKit.spearman(world, "StormSpearman0", x0 + 250.0, top)
-			DesertKit.slug(world, "StormSlug0", x0 + 800.0, top)
+			LevelKit.spearman(world, "StormSpearman0", x0 + 250.0, top)
+			LevelKit.slug(world, "StormSlug0", x0 + 800.0, top)
 		1:
-			DesertKit.jumper(world, "StormJumper1", x0 + 820.0, top)
-			DesertKit.archer(world, "StormArcher1", x0 + 640.0, TIER_HIGH - 12.0)
+			LevelKit.jumper(world, "StormJumper1", x0 + 820.0, top)
+			LevelKit.archer(world, "StormArcher1", x0 + 640.0, TIER_HIGH - 12.0)
 		2:
-			DesertKit.brute_post(world, "StormBrute2", x0 + 585.0, x0 + 700.0, top)
-			DesertKit.orb(world, "StormOrb2", Vector2(x0 + SECTION_WIDTH + 150.0, 380.0))
-			DesertKit.spearman(world, "StormNarrowSpearman2", x0 + 330.0, TIER_LOW - 12.0, true)
+			LevelKit.brute_post(world, "StormBrute2", x0 + 585.0, x0 + 700.0, top)
+			LevelKit.orb(world, "StormOrb2", Vector2(x0 + SECTION_WIDTH + 150.0, 380.0))
+			LevelKit.spearman(world, "StormNarrowSpearman2", x0 + 330.0, TIER_LOW - 12.0, true)
 		3:
-			DesertKit.jumper(world, "StormLongJumper3", x0 + 850.0, top, true)
-			DesertKit.mage(world, "StormMage3", x0 + 640.0, TIER_HIGH - 12.0)
-			DesertKit.spike(world, x0 + 400.0, top)
+			LevelKit.jumper(world, "StormLongJumper3", x0 + 850.0, top, true)
+			LevelKit.mage(world, "StormMage3", x0 + 640.0, TIER_HIGH - 12.0)
+			LevelKit.spike(world, x0 + 400.0, top)
 
 
 static func _build_route(world: Node2D) -> void:
 	for index in ROUTE_COUNT:
 		var wide := index in WIDE_INDICES
 		var forced_static := wide or index in ARCHER_INDICES or index in MAGE_INDICES or index in HERB_INDICES
-		var platform := DesertKit.platform(
+		var platform := LevelKit.platform(
 			world,
 			Vector2(route_x(index), route_y(index)),
 			WIDE_SIZE if wide else PLATFORM_SIZE,
@@ -117,25 +117,25 @@ static func _build_route(world: Node2D) -> void:
 		var x := platform.position.x
 		var top := platform.position.y - 12.0
 		if index in HERB_INDICES:
-			DesertKit.herb(world, x, top)
+			LevelKit.herb(world, x, top)
 		if index == CHECKPOINT_INDEX:
-			DesertKit.checkpoint(world, x - 90.0, top)
+			LevelKit.checkpoint(world, x - 90.0, top)
 		if index in ARCHER_INDICES:
-			DesertKit.archer(world, "StormRouteArcher%d" % index, x + (60.0 if wide else 0.0), top)
+			LevelKit.archer(world, "StormRouteArcher%d" % index, x + (60.0 if wide else 0.0), top)
 		if index in MAGE_INDICES:
-			DesertKit.mage(world, "StormRouteMage%d" % index, x + (90.0 if wide else 0.0), top)
+			LevelKit.mage(world, "StormRouteMage%d" % index, x + (90.0 if wide else 0.0), top)
 	for gap in ORB_GAPS:
 		var mid_x := (route_x(gap) + route_x(gap + 1)) * 0.5
-		DesertKit.orb(world, "StormRouteOrb%d" % gap, Vector2(mid_x, (route_y(gap) + route_y(gap + 1)) * 0.5 - 70.0), gap == 13)
+		LevelKit.orb(world, "StormRouteOrb%d" % gap, Vector2(mid_x, (route_y(gap) + route_y(gap + 1)) * 0.5 - 70.0), gap == 13)
 	for gap in SAW_GAPS:
 		var y := minf(route_y(gap), route_y(gap + 1)) - 85.0
-		DesertKit.saw(world, Vector2((route_x(gap) + route_x(gap + 1)) * 0.5, y), 160.0, 1.2)
+		LevelKit.saw(world, Vector2((route_x(gap) + route_x(gap + 1)) * 0.5, y), 160.0, 1.2)
 
 
 static func _build_finale(world: Node2D) -> void:
-	var top := DesertKit.GROUND_TOP
-	DesertKit.brute_post(world, "StormFinaleBrute", 14950.0, 15090.0, top)
-	DesertKit.slug(world, "StormFinaleSlug", 14500.0, top, true)
-	DesertKit.jumper(world, "StormFinaleJumper", 15700.0, top, true)
-	DesertKit.spearman(world, "StormFinaleSpearmanA", 14350.0, top)
-	DesertKit.spearman(world, "StormFinaleSpearmanB", 15450.0, top)
+	var top := LevelKit.GROUND_TOP
+	LevelKit.brute_post(world, "StormFinaleBrute", 14950.0, 15090.0, top)
+	LevelKit.slug(world, "StormFinaleSlug", 14500.0, top, true)
+	LevelKit.jumper(world, "StormFinaleJumper", 15700.0, top, true)
+	LevelKit.spearman(world, "StormFinaleSpearmanA", 14350.0, top)
+	LevelKit.spearman(world, "StormFinaleSpearmanB", 15450.0, top)

@@ -3,7 +3,7 @@ extends RefCounted
 ## Utilidades compartidas de los niveles del mundo 4 "CAVERNAS Y MINAS"
 ## (Fase 6, 2026-11-18): fondo de cueva (degradado, estalagmitas lejanas,
 ## techo con estalactitas y cristales), plataformas que se derrumban,
-## respiraderos de vapor y zonas oscuras. Reutiliza `DesertKit` para suelo,
+## respiraderos de vapor y zonas oscuras. Reutiliza `LevelKit` para suelo,
 ## plataformas del asset modular, enemigos, rocas, murciélagos y centinela.
 
 const ROCK := Color("#4d4866")

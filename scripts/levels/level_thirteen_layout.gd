@@ -50,34 +50,34 @@ static func kind_for(index: int) -> Platform.Kind:
 
 
 static func build(level: Node2D) -> void:
-	var world := DesertKit.begin(level, "LevelThirteenGenerated")
-	DesertKit.sky(world, LEVEL_WIDTH, {
+	var world := LevelKit.begin(level, "LevelThirteenGenerated")
+	LevelKit.sky(world, LEVEL_WIDTH, {
 		"top": Color("#3f8fb0"), "mid": Color("#79c3cf"), "bottom": Color("#e8e2b8"),
 		"sun": Color(1.0, 0.95, 0.7, 0.9), "cloud": Color(1.0, 1.0, 1.0, 0.8),
 		"far_style": "dunes", "far_colors": [Color("#8fb78f"), Color("#7ba67f"), Color("#6c9a74")],
 		"base": Color("#5f8f6f"),
 	})
-	DesertKit.palms(world, LEVEL_WIDTH, 900.0, Color("#3f7a4a"))
-	DesertKit.ground(world, 0.0, START_WIDTH, STONE)
-	DesertKit.ground(world, END_START_X, LEVEL_WIDTH, STONE, 120.0)
-	DesertKit.fall_zone(world, LEVEL_WIDTH, "FallZoneOasis")
+	LevelKit.palms(world, LEVEL_WIDTH, 900.0, Color("#3f7a4a"))
+	LevelKit.ground(world, 0.0, START_WIDTH, STONE)
+	LevelKit.ground(world, END_START_X, LEVEL_WIDTH, STONE, 120.0)
+	LevelKit.fall_zone(world, LEVEL_WIDTH, "FallZoneOasis")
 	_build_route(world)
 	for gap in ORB_GAPS:
 		var mid_x := (route_x(gap) + route_x(gap + 1)) * 0.5
-		DesertKit.orb(world, "OasisOrb%d" % gap, Vector2(mid_x, (route_y(gap) + route_y(gap + 1)) * 0.5 - 75.0))
+		LevelKit.orb(world, "OasisOrb%d" % gap, Vector2(mid_x, (route_y(gap) + route_y(gap + 1)) * 0.5 - 75.0))
 	for gap in SAW_GAPS:
 		var y := minf(route_y(gap), route_y(gap + 1)) - 90.0
-		DesertKit.saw(world, Vector2((route_x(gap) + route_x(gap + 1)) * 0.5, y), 160.0, 1.2)
-	DesertKit.bats(world, 4.5, 3.0)
-	DesertKit.wind(world, WIND, 8.0)
-	DesertKit.place_player(level)
-	DesertKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
+		LevelKit.saw(world, Vector2((route_x(gap) + route_x(gap + 1)) * 0.5, y), 160.0, 1.2)
+	LevelKit.bats(world, 4.5, 3.0)
+	LevelKit.wind(world, WIND, 8.0)
+	LevelKit.place_player(level)
+	LevelKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
 
 
 static func _build_route(world: Node2D) -> void:
 	for index in ROUTE_COUNT:
 		var island := is_island(index)
-		var platform := DesertKit.platform(
+		var platform := LevelKit.platform(
 			world,
 			Vector2(route_x(index), route_y(index)),
 			ISLAND_SIZE if island else PLATFORM_SIZE,
@@ -89,12 +89,12 @@ static func _build_route(world: Node2D) -> void:
 			continue
 		var top := platform.position.y - 12.0
 		if index in HERB_INDICES:
-			DesertKit.herb(world, platform.position.x, top)
+			LevelKit.herb(world, platform.position.x, top)
 		if index in ARCHER_INDICES:
-			DesertKit.archer(world, "OasisArcher%d" % index, platform.position.x + 80.0, top)
+			LevelKit.archer(world, "OasisArcher%d" % index, platform.position.x + 80.0, top)
 		if index in MAGE_INDICES and index not in BRUTE_INDICES:
-			DesertKit.mage(world, "OasisMage%d" % index, platform.position.x - 80.0, top)
+			LevelKit.mage(world, "OasisMage%d" % index, platform.position.x - 80.0, top)
 		if index in BRUTE_INDICES:
-			DesertKit.brute_post(world, "OasisBrute%d" % index, platform.position.x - 80.0, platform.position.x + 100.0, top)
+			LevelKit.brute_post(world, "OasisBrute%d" % index, platform.position.x - 80.0, platform.position.x + 100.0, top)
 		if index == CHECKPOINT_INDEX:
-			DesertKit.checkpoint(world, platform.position.x, top)
+			LevelKit.checkpoint(world, platform.position.x, top)

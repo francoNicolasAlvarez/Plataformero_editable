@@ -3,7 +3,7 @@ extends RefCounted
 ## Utilidades compartidas de los niveles del mundo 5 "TORRES Y ALTURAS"
 ## (2026-11-23): cielo vertical, losas con huecos y atajos para colocar las
 ## mecánicas nuevas (corrientes, plataformas temporizadas, prensas, palancas,
-## compuertas, lanzadores y ruedas). Se apoya en `DesertKit` para enemigos,
+## compuertas, lanzadores y ruedas). Se apoya en `LevelKit` para enemigos,
 ## controles y hierbas, de modo que los generadores de los niveles 22-25 solo
 ## describen su diseño.
 
@@ -84,21 +84,21 @@ static func slab(world: Node2D, from_x: float, to_x: float, top: float, thicknes
 		var a: float = edges[i]
 		var b: float = edges[i + 1]
 		if b - a > 1.0:
-			DesertKit.platform(world, Vector2((a + b) * 0.5, top + thickness * 0.5), Vector2(b - a, thickness), color, Platform.Kind.STATIC, "%s_%d" % [node_name, piece])
+			LevelKit.platform(world, Vector2((a + b) * 0.5, top + thickness * 0.5), Vector2(b - a, thickness), color, Platform.Kind.STATIC, "%s_%d" % [node_name, piece])
 			piece += 1
 		i += 2
 
 
 static func block(world: Node2D, rect: Rect2, node_name: String, color: Color = STONE_DARK) -> Platform:
-	return DesertKit.platform(world, rect.position + rect.size * 0.5, rect.size, color, Platform.Kind.STATIC, node_name)
+	return LevelKit.platform(world, rect.position + rect.size * 0.5, rect.size, color, Platform.Kind.STATIC, node_name)
 
 
 static func cloud_platform(world: Node2D, center: Vector2, width: float, node_name: String) -> Platform:
-	return DesertKit.platform(world, center, Vector2(width, 26.0), Color("#e8f1fa"), Platform.Kind.STATIC, node_name)
+	return LevelKit.platform(world, center, Vector2(width, 26.0), Color("#e8f1fa"), Platform.Kind.STATIC, node_name)
 
 
 static func fall_zone(world: Node2D, y: float, width: float, node_name: String) -> void:
-	var zone := DesertKit.spawn(FALL_ZONE_SCENE, world, Vector2(width * 0.5, y))
+	var zone := LevelKit.spawn(FALL_ZONE_SCENE, world, Vector2(width * 0.5, y))
 	zone.name = node_name
 	var shape := zone.get_node("CollisionShape2D").shape as RectangleShape2D
 	shape.size = Vector2(width + 800.0, 120.0)
@@ -157,7 +157,7 @@ static func gate(world: Node2D, center: Vector2, size: Vector2, channel: String,
 
 ## Trampolín: lanzador con dirección fija hacia arriba (o la indicada).
 static func bounce_pad(world: Node2D, position: Vector2, node_name: String, speed: float = 900.0, direction: Vector2 = Vector2.UP) -> Node2D:
-	var pad := DesertKit.spawn(LAUNCH_PAD_SCENE, world, position)
+	var pad := LevelKit.spawn(LAUNCH_PAD_SCENE, world, position)
 	pad.name = node_name
 	pad.set("mode", 1)  # LaunchPad.Mode.FIXED
 	pad.set("launch_direction", direction)
@@ -168,7 +168,7 @@ static func bounce_pad(world: Node2D, position: Vector2, node_name: String, spee
 
 
 static func wheel(world: Node2D, center: Vector2, node_name: String, clockwise: bool, arm: float = 110.0, speed: float = 0.25, angle: float = 0.0) -> Node2D:
-	var node := DesertKit.spawn(BLADE_WHEEL_SCENE, world, center)
+	var node := LevelKit.spawn(BLADE_WHEEL_SCENE, world, center)
 	node.name = node_name
 	node.set("arm_length", arm)
 	node.set("spin_speed", speed)
@@ -178,7 +178,7 @@ static func wheel(world: Node2D, center: Vector2, node_name: String, clockwise: 
 
 
 static func mine(world: Node2D, position: Vector2, node_name: String) -> Node2D:
-	var node := DesertKit.spawn(MINE_SCENE, world, position)
+	var node := LevelKit.spawn(MINE_SCENE, world, position)
 	node.name = node_name
 	return node
 
@@ -213,7 +213,7 @@ static func vacuum_sentry(world: Node2D, node_name: String = "VacuumSentry") -> 
 ## Techo con espinas: tira de pinchos pegada a la cara inferior de la losa de
 ## arriba (sin viga ni cadenas). `center_y` es el centro de las espinas.
 static func spike_ceiling(world: Node2D, center_x: float, center_y: float, width: float, height: float, node_name: String) -> Node2D:
-	var spikes := DesertKit.spawn(preload("res://scenes/world/spike_trap.tscn"), world, Vector2(center_x, center_y))
+	var spikes := LevelKit.spawn(preload("res://scenes/world/spike_trap.tscn"), world, Vector2(center_x, center_y))
 	spikes.name = node_name + "Spikes"
 	spikes.rotation = PI
 	spikes.scale = Vector2(width / 140.0, height / 20.0)

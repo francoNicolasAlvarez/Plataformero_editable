@@ -29,8 +29,8 @@ static func section_start(index: int) -> float:
 
 
 static func build(level: Node2D) -> void:
-	var world := DesertKit.begin(level, "LevelTwelveGenerated")
-	DesertKit.sky(world, LEVEL_WIDTH, {
+	var world := LevelKit.begin(level, "LevelTwelveGenerated")
+	LevelKit.sky(world, LEVEL_WIDTH, {
 		"top": Color("#b9783f"), "mid": Color("#e3a965"), "bottom": Color("#f3dba5"),
 		"sun": Color(1.0, 0.82, 0.5, 0.9), "cloud": Color(0.95, 0.8, 0.6, 0.75),
 		"far_style": "dunes", "far_colors": [Color("#c89a58"), Color("#bd8d4d"), Color("#b38244")],
@@ -39,45 +39,45 @@ static func build(level: Node2D) -> void:
 	_build_terrain(world)
 	for index in SECTION_COUNT:
 		_build_section(world, index)
-	DesertKit.wind(world, WIND, 6.0)
-	DesertKit.place_player(level)
-	DesertKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
+	LevelKit.wind(world, WIND, 6.0)
+	LevelKit.place_player(level)
+	LevelKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
 
 
 static func _build_terrain(world: Node2D) -> void:
-	DesertKit.ground(world, 0.0, START_WIDTH, SAND)
+	LevelKit.ground(world, 0.0, START_WIDTH, SAND)
 	for index in SECTION_COUNT:
-		DesertKit.ground(world, section_start(index), section_start(index) + SECTION_WIDTH, SAND)
-	DesertKit.ground(world, FINAL_START_X, LEVEL_WIDTH, SAND, 120.0)
-	DesertKit.fall_zone(world, LEVEL_WIDTH, "FallZoneDunes")
+		LevelKit.ground(world, section_start(index), section_start(index) + SECTION_WIDTH, SAND)
+	LevelKit.ground(world, FINAL_START_X, LEVEL_WIDTH, SAND, 120.0)
+	LevelKit.fall_zone(world, LEVEL_WIDTH, "FallZoneDunes")
 
 
 static func _build_section(world: Node2D, index: int) -> void:
 	var x0 := section_start(index)
-	var top := DesertKit.GROUND_TOP
-	DesertKit.platform(world, Vector2(x0 + 330.0, TIER_LOW), Vector2(200.0, 24.0), SAND_DARK, Platform.Kind.STATIC, "DuneStepLow%d" % index)
-	DesertKit.platform(world, Vector2(x0 + 640.0, TIER_HIGH), Vector2(200.0, 24.0), SAND_DARK, Platform.Kind.STATIC, "DuneStepHigh%d" % index)
+	var top := LevelKit.GROUND_TOP
+	LevelKit.platform(world, Vector2(x0 + 330.0, TIER_LOW), Vector2(200.0, 24.0), SAND_DARK, Platform.Kind.STATIC, "DuneStepLow%d" % index)
+	LevelKit.platform(world, Vector2(x0 + 640.0, TIER_HIGH), Vector2(200.0, 24.0), SAND_DARK, Platform.Kind.STATIC, "DuneStepHigh%d" % index)
 	var bridge_kind: Platform.Kind = [Platform.Kind.STATIC, Platform.Kind.HORIZONTAL, Platform.Kind.CIRCULAR][index % 3]
-	DesertKit.platform(world, Vector2(x0 + SECTION_WIDTH + 150.0, TIER_LOW), Vector2(110.0, 24.0), SAND_DARK, bridge_kind, "DuneBridge%d" % index)
+	LevelKit.platform(world, Vector2(x0 + SECTION_WIDTH + 150.0, TIER_LOW), Vector2(110.0, 24.0), SAND_DARK, bridge_kind, "DuneBridge%d" % index)
 
 	match index % 4:
 		0:
-			DesertKit.spearman(world, "DuneSpearman%da" % index, x0 + 200.0, top)
+			LevelKit.spearman(world, "DuneSpearman%da" % index, x0 + 200.0, top)
 			if index > 0:
-				DesertKit.spearman(world, "DuneSpearman%db" % index, x0 + 750.0, top)
-				DesertKit.spike(world, x0 + 930.0, top)
+				LevelKit.spearman(world, "DuneSpearman%db" % index, x0 + 750.0, top)
+				LevelKit.spike(world, x0 + 930.0, top)
 		1:
-			DesertKit.jumper(world, "DuneJumper%d" % index, x0 + 820.0, top)
-			DesertKit.archer(world, "DuneArcher%d" % index, x0 + 640.0, TIER_HIGH - 12.0)
+			LevelKit.jumper(world, "DuneJumper%d" % index, x0 + 820.0, top)
+			LevelKit.archer(world, "DuneArcher%d" % index, x0 + 640.0, TIER_HIGH - 12.0)
 		2:
-			DesertKit.orb(world, "DuneOrb%d" % index, Vector2(x0 + SECTION_WIDTH + 150.0, 380.0), index == 6)
-			DesertKit.saw(world, Vector2(x0 + 880.0, top - 30.0), 80.0, 1.6)
-			DesertKit.spearman(world, "DuneNarrowSpearman%d" % index, x0 + 330.0, TIER_LOW - 12.0, true)
+			LevelKit.orb(world, "DuneOrb%d" % index, Vector2(x0 + SECTION_WIDTH + 150.0, 380.0), index == 6)
+			LevelKit.saw(world, Vector2(x0 + 880.0, top - 30.0), 80.0, 1.6)
+			LevelKit.spearman(world, "DuneNarrowSpearman%d" % index, x0 + 330.0, TIER_LOW - 12.0, true)
 		3:
-			DesertKit.jumper(world, "DuneLongJumper%d" % index, x0 + 850.0, top, true)
-			DesertKit.mage(world, "DuneMage%d" % index, x0 + 640.0, TIER_HIGH - 12.0)
+			LevelKit.jumper(world, "DuneLongJumper%d" % index, x0 + 850.0, top, true)
+			LevelKit.mage(world, "DuneMage%d" % index, x0 + 640.0, TIER_HIGH - 12.0)
 
 	if index in HERB_SECTIONS:
-		DesertKit.herb(world, x0 + 640.0, TIER_HIGH - 12.0)
+		LevelKit.herb(world, x0 + 640.0, TIER_HIGH - 12.0)
 	if index == CHECKPOINT_SECTION:
-		DesertKit.checkpoint(world, x0 + 80.0, top)
+		LevelKit.checkpoint(world, x0 + 80.0, top)

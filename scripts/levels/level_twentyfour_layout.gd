@@ -50,10 +50,10 @@ static func route() -> PackedVector2Array:
 
 
 static func build(level: Node2D) -> void:
-	var world := DesertKit.begin(level, "LevelTwentyfourGenerated")
+	var world := LevelKit.begin(level, "LevelTwentyfourGenerated")
 	TowerKit.sky(world, Rect2(-300.0, -400.0, WIDTH + 600.0, 1500.0), SKY)
-	DesertKit.ground(world, 0.0, START_END, TowerKit.STONE_DARK)
-	DesertKit.ground(world, FINAL_START, WIDTH, TowerKit.STONE_DARK)
+	LevelKit.ground(world, 0.0, START_END, TowerKit.STONE_DARK)
+	LevelKit.ground(world, FINAL_START, WIDTH, TowerKit.STONE_DARK)
 	for i in LOW_ISLANDS.size():
 		var island: Array = LOW_ISLANDS[i]
 		TowerKit.cloud_platform(world, Vector2(float(island[0]), float(island[1])), float(island[2]), "CloudLow%d" % i)
@@ -64,11 +64,11 @@ static func build(level: Node2D) -> void:
 	_build_traps(world)
 	_build_enemies(world)
 	_build_pickups(world)
-	DesertKit.bats(world, 6.0, 5.0)
+	LevelKit.bats(world, 6.0, 5.0)
 	TowerKit.vacuum_sentry(world)
 	var player := level.get_node_or_null("Player") as Player
 	LevelRules.low_gravity(player, GRAVITY_FACTOR, JUMP_FACTOR)
-	DesertKit.place_player(level, Vector2(150.0, GROUND_Y - 30.0))
+	LevelKit.place_player(level, Vector2(150.0, GROUND_Y - 30.0))
 	TowerKit.portal(level, PORTAL_POSITION)
 	TowerKit.camera(level, Rect2(0.0, 0.0, WIDTH, 720.0), false)
 	level.call("set_route", route())
@@ -88,20 +88,20 @@ static func _build_traps(world: Node2D) -> void:
 
 
 static func _build_enemies(world: Node2D) -> void:
-	DesertKit.archer(world, "CloudArcher0", 1500.0 + 70.0, island_top(0))
-	DesertKit.mage(world, "CloudMage0", 5500.0 + 60.0, island_top(5))
-	DesertKit.slug(world, "CloudSlug0", 4700.0 - 160.0, island_top(CHECKPOINT_ISLAND))
-	DesertKit.archer(world, "CloudArcher1", 7900.0 + 90.0, island_top(8))
+	LevelKit.archer(world, "CloudArcher0", 1500.0 + 70.0, island_top(0))
+	LevelKit.mage(world, "CloudMage0", 5500.0 + 60.0, island_top(5))
+	LevelKit.slug(world, "CloudSlug0", 4700.0 - 160.0, island_top(CHECKPOINT_ISLAND))
+	LevelKit.archer(world, "CloudArcher1", 7900.0 + 90.0, island_top(8))
 	# Nivel superior: un mago en cada nube alta, en el extremo derecho.
 	for i in HIGH_CLOUDS.size():
 		var cloud: Array = HIGH_CLOUDS[i]
 		var top := float(cloud[1]) - CLOUD_THICKNESS * 0.5
-		DesertKit.mage(world, "CloudHighMage%d" % i, float(cloud[0]) + float(cloud[2]) * 0.5 - 70.0, top)
-	DesertKit.spearman(world, "CloudGuard0", FINAL_START + 480.0, GROUND_Y)
-	DesertKit.spearman(world, "CloudGuard1", FINAL_START + 640.0, GROUND_Y, true)
+		LevelKit.mage(world, "CloudHighMage%d" % i, float(cloud[0]) + float(cloud[2]) * 0.5 - 70.0, top)
+	LevelKit.spearman(world, "CloudGuard0", FINAL_START + 480.0, GROUND_Y)
+	LevelKit.spearman(world, "CloudGuard1", FINAL_START + 640.0, GROUND_Y, true)
 
 
 static func _build_pickups(world: Node2D) -> void:
-	DesertKit.checkpoint(world, 4700.0 + 160.0, island_top(CHECKPOINT_ISLAND))
-	DesertKit.herb(world, 4000.0, float(HIGH_CLOUDS[1][1]) - CLOUD_THICKNESS * 0.5)
-	DesertKit.herb(world, 7900.0, island_top(8))
+	LevelKit.checkpoint(world, 4700.0 + 160.0, island_top(CHECKPOINT_ISLAND))
+	LevelKit.herb(world, 4000.0, float(HIGH_CLOUDS[1][1]) - CLOUD_THICKNESS * 0.5)
+	LevelKit.herb(world, 7900.0, island_top(8))

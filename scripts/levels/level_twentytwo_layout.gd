@@ -81,7 +81,7 @@ static func route() -> PackedVector2Array:
 
 
 static func build(level: Node2D) -> void:
-	var world := DesertKit.begin(level, "LevelTwentytwoGenerated")
+	var world := LevelKit.begin(level, "LevelTwentytwoGenerated")
 	TowerKit.sky(world, Rect2(-300.0, -200.0, WIDTH + 600.0, 2900.0))
 	_build_structure(world)
 	for k in range(1, FLOOR_COUNT):
@@ -96,9 +96,9 @@ static func build(level: Node2D) -> void:
 	_build_enemies(world)
 	_build_hazards(world)
 	_build_balconies(world)
-	DesertKit.checkpoint(world, WIDTH * 0.5, floor_top(2))
-	DesertKit.herb(world, 1000.0, floor_top(3))
-	DesertKit.place_player(level, Vector2(150.0, floor_top(0) - 30.0))
+	LevelKit.checkpoint(world, WIDTH * 0.5, floor_top(2))
+	LevelKit.herb(world, 1000.0, floor_top(3))
+	LevelKit.place_player(level, Vector2(150.0, floor_top(0) - 30.0))
 	TowerKit.portal(level, Vector2(WIDTH - 150.0, floor_top(FLOOR_COUNT - 1) - 60.0))
 	TowerKit.camera(level, Rect2(0.0, 0.0, WIDTH, float(LIMIT_BOTTOM)), true)
 	level.call("set_route", route())
@@ -116,27 +116,27 @@ static func _build_structure(world: Node2D) -> void:
 
 
 static func _build_enemies(world: Node2D) -> void:
-	DesertKit.slug(world, "BellSlug0", 420.0, floor_top(0))
-	DesertKit.spearman(world, "BellSpearman0", 880.0, floor_top(0))
-	DesertKit.mage(world, "BellMage0", 1650.0, floor_top(0))
-	DesertKit.archer(world, "BellArcher1", 640.0, floor_top(1))
-	DesertKit.mage(world, "BellMage1", 1150.0, floor_top(1))
-	DesertKit.spearman(world, "BellSpearman1", 1500.0, floor_top(1))
-	DesertKit.slug(world, "BellSlug2", 700.0, floor_top(2))
-	DesertKit.mage(world, "BellMage2", 1250.0, floor_top(2))
-	DesertKit.mage(world, "BellMage3", 520.0, floor_top(3))
-	DesertKit.spearman(world, "BellSpearman3", 1300.0, floor_top(3))
-	DesertKit.archer(world, "BellArcher3", 1700.0, floor_top(3))
-	DesertKit.spearman(world, "BellSpearman4", 950.0, floor_top(4))
-	DesertKit.archer(world, "BellArcher4", 1100.0, floor_top(4))
-	DesertKit.mage(world, "BellMage4", 1650.0, floor_top(4))
+	LevelKit.slug(world, "BellSlug0", 420.0, floor_top(0))
+	LevelKit.spearman(world, "BellSpearman0", 880.0, floor_top(0))
+	LevelKit.mage(world, "BellMage0", 1650.0, floor_top(0))
+	LevelKit.archer(world, "BellArcher1", 640.0, floor_top(1))
+	LevelKit.mage(world, "BellMage1", 1150.0, floor_top(1))
+	LevelKit.spearman(world, "BellSpearman1", 1500.0, floor_top(1))
+	LevelKit.slug(world, "BellSlug2", 700.0, floor_top(2))
+	LevelKit.mage(world, "BellMage2", 1250.0, floor_top(2))
+	LevelKit.mage(world, "BellMage3", 520.0, floor_top(3))
+	LevelKit.spearman(world, "BellSpearman3", 1300.0, floor_top(3))
+	LevelKit.archer(world, "BellArcher3", 1700.0, floor_top(3))
+	LevelKit.spearman(world, "BellSpearman4", 950.0, floor_top(4))
+	LevelKit.archer(world, "BellArcher4", 1100.0, floor_top(4))
+	LevelKit.mage(world, "BellMage4", 1650.0, floor_top(4))
 
 
 ## Sierras de suelo y techos con espinas.
 static func _build_hazards(world: Node2D) -> void:
 	for i in SAWS.size():
 		var entry: Array = SAWS[i]
-		var saw := DesertKit.saw(world, Vector2(float(entry[1]), floor_top(int(entry[0])) - 30.0), float(entry[2]), 1.5)
+		var saw := LevelKit.saw(world, Vector2(float(entry[1]), floor_top(int(entry[0])) - 30.0), float(entry[2]), 1.5)
 		saw.name = "BellSaw%d" % i
 	for i in SPIKE_CEILINGS.size():
 		var entry: Array = SPIKE_CEILINGS[i]
@@ -160,8 +160,8 @@ static func _build_balconies(world: Node2D) -> void:
 	var floor_a := floor_top(0)
 	TowerKit.block(world, Rect2(820.0, floor_a - 143.0, 150.0, 24.0), "BellBalconyA_Step", TowerKit.STONE_LIGHT)
 	TowerKit.block(world, Rect2(1010.0, floor_a - 299.0, 170.0, 24.0), "BellBalconyA_Ledge", TowerKit.STONE_LIGHT)
-	DesertKit.herb(world, 1095.0, floor_a - 299.0)
+	LevelKit.herb(world, 1095.0, floor_a - 299.0)
 	var floor_b := floor_top(2)
 	TowerKit.block(world, Rect2(1000.0, floor_b - 143.0, 150.0, 24.0), "BellBalconyB_Step", TowerKit.STONE_LIGHT)
 	TowerKit.block(world, Rect2(1170.0, floor_b - 299.0, 170.0, 24.0), "BellBalconyB_Ledge", TowerKit.STONE_LIGHT)
-	DesertKit.herb(world, 1255.0, floor_b - 299.0)
+	LevelKit.herb(world, 1255.0, floor_b - 299.0)

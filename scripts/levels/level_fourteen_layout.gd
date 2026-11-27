@@ -51,35 +51,35 @@ static func kind_for(index: int) -> Platform.Kind:
 
 
 static func build(level: Node2D) -> void:
-	var world := DesertKit.begin(level, "LevelFourteenGenerated")
-	DesertKit.sky(world, LEVEL_WIDTH, {
+	var world := LevelKit.begin(level, "LevelFourteenGenerated")
+	LevelKit.sky(world, LEVEL_WIDTH, {
 		"top": Color("#7a3b2e"), "mid": Color("#c4704a"), "bottom": Color("#f0c48a"),
 		"sun": Color(1.0, 0.7, 0.4, 0.9), "cloud": Color(0.95, 0.75, 0.6, 0.7),
 		"far_style": "mesas", "far_colors": [Color("#9a5a41"), Color("#8c4f38"), Color("#a46448")],
 		"base": Color("#7e4632"),
 	})
-	DesertKit.ground(world, 0.0, START_WIDTH, ROCK)
-	DesertKit.ground(world, END_START_X, LEVEL_WIDTH, ROCK, 120.0)
-	DesertKit.fall_zone(world, LEVEL_WIDTH, "FallZoneCanyon")
+	LevelKit.ground(world, 0.0, START_WIDTH, ROCK)
+	LevelKit.ground(world, END_START_X, LEVEL_WIDTH, ROCK, 120.0)
+	LevelKit.fall_zone(world, LEVEL_WIDTH, "FallZoneCanyon")
 	_build_route(world)
 	for gap in ORB_GAPS:
 		var mid_x := (route_x(gap) + route_x(gap + 1)) * 0.5
-		DesertKit.orb(world, "CanyonOrb%d" % gap, Vector2(mid_x, (route_y(gap) + route_y(gap + 1)) * 0.5 - 70.0), gap == VERTICAL_ORB_GAP)
+		LevelKit.orb(world, "CanyonOrb%d" % gap, Vector2(mid_x, (route_y(gap) + route_y(gap + 1)) * 0.5 - 70.0), gap == VERTICAL_ORB_GAP)
 	for gap in SAW_GAPS:
 		var y := minf(route_y(gap), route_y(gap + 1)) - 85.0
-		DesertKit.saw(world, Vector2((route_x(gap) + route_x(gap + 1)) * 0.5, y), 160.0, 1.2)
-	DesertKit.rockfall(world, ROCK_MIN_X, ROCK_MAX_X)
-	DesertKit.sentry(world)
-	DesertKit.wind(world, WIND, 6.5)
-	DesertKit.place_player(level)
-	DesertKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
+		LevelKit.saw(world, Vector2((route_x(gap) + route_x(gap + 1)) * 0.5, y), 160.0, 1.2)
+	LevelKit.rockfall(world, ROCK_MIN_X, ROCK_MAX_X)
+	LevelKit.sentry(world)
+	LevelKit.wind(world, WIND, 6.5)
+	LevelKit.place_player(level)
+	LevelKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
 
 
 static func _build_route(world: Node2D) -> void:
 	for index in ROUTE_COUNT:
 		var ledge := index in LEDGE_INDICES
 		var forced_static := ledge or index in NARROW_SPEARMAN_INDICES or index in ARCHER_INDICES or index in MAGE_INDICES
-		var platform := DesertKit.platform(
+		var platform := LevelKit.platform(
 			world,
 			Vector2(route_x(index), route_y(index)),
 			LEDGE_SIZE if ledge else PLATFORM_SIZE,
@@ -90,16 +90,16 @@ static func _build_route(world: Node2D) -> void:
 		var x := platform.position.x
 		var top := platform.position.y - 12.0
 		if index in HERB_INDICES:
-			DesertKit.herb(world, x, top)
+			LevelKit.herb(world, x, top)
 		if index == CHECKPOINT_INDEX:
-			DesertKit.checkpoint(world, x, top)
+			LevelKit.checkpoint(world, x, top)
 		if index in ARCHER_INDICES:
-			DesertKit.archer(world, "CanyonArcher%d" % index, x, top)
+			LevelKit.archer(world, "CanyonArcher%d" % index, x, top)
 		if index in MAGE_INDICES:
-			DesertKit.mage(world, "CanyonMage%d" % index, x, top)
+			LevelKit.mage(world, "CanyonMage%d" % index, x, top)
 		if index in NARROW_SPEARMAN_INDICES:
-			DesertKit.spearman(world, "CanyonNarrowSpearman%d" % index, x, top, true)
+			LevelKit.spearman(world, "CanyonNarrowSpearman%d" % index, x, top, true)
 		if index in JUMPER_INDICES:
-			DesertKit.jumper(world, "CanyonJumper%d" % index, x + 100.0, top, index == LONG_JUMPER_INDEX)
+			LevelKit.jumper(world, "CanyonJumper%d" % index, x + 100.0, top, index == LONG_JUMPER_INDEX)
 		if index == BRUTE_INDEX:
-			DesertKit.brute_post(world, "CanyonBrute%d" % index, x - 80.0, x + 110.0, top)
+			LevelKit.brute_post(world, "CanyonBrute%d" % index, x - 80.0, x + 110.0, top)

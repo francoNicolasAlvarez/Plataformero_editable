@@ -14,8 +14,9 @@ extends RefCounted
 const SAVE_PATH := "user://save.cfg"
 const FIRST_LEVEL := 1
 const LAST_LEVEL := 40
-## Modo de pruebas: todos los mundos abiertos fuera de headless. Poner en
-## false antes de exportar la versión final.
+## Modo de pruebas: todas las zonas abiertas. Desde el 2026-11-27 solo actúa
+## al ejecutar desde el editor (`dev_unlock_active()`): en el juego exportado y
+## en headless rige siempre la regla real, sin tener que acordarse de apagarlo.
 const DEV_UNLOCK_ALL := true
 const RECORD_SECTION := "level_%d"
 
@@ -192,9 +193,15 @@ static func is_world_unlocked(world_number: int) -> bool:
 	## El mundo 1 siempre está abierto; los demás exigen haber superado el
 	## anterior en una pasada completa. Con DEV_UNLOCK_ALL todo queda abierto
 	## para probar (los tests headless siguen validando la regla real).
-	if DEV_UNLOCK_ALL and not _is_headless():
+	if dev_unlock_active():
 		return true
 	return world_number <= 1 or is_world_cleared(world_number - 1)
+
+
+static func dev_unlock_active() -> bool:
+	## Desbloqueo de pruebas: solo con DEV_UNLOCK_ALL, fuera de headless y
+	## ejecutando desde el editor (nunca en el exportado).
+	return DEV_UNLOCK_ALL and not _is_headless() and OS.has_feature("editor")
 
 
 static func is_level_unlocked(level_number: int) -> bool:

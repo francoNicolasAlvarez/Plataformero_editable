@@ -28,7 +28,7 @@ static func section_start(index: int) -> float:
 
 
 static func build(level: Node2D) -> void:
-	var world := DesertKit.begin(level, "LevelEighteenGenerated")
+	var world := LevelKit.begin(level, "LevelEighteenGenerated")
 	CaveKit.backdrop(world, LEVEL_WIDTH, {
 		"top": Color("#0d1426"), "mid": Color("#162a45"), "bottom": Color("#24456a"),
 		"far": Color("#1d3552"), "ceiling": Color("#101c33"), "crystal": Color("#9ff0ff"),
@@ -40,41 +40,41 @@ static func build(level: Node2D) -> void:
 		var from_x := section_start(int(span[0])) - 150.0
 		var to_x := section_start(int(span[1])) + SECTION_WIDTH + 150.0
 		CaveKit.dark_zone(world, from_x, to_x, "DarkZone%d" % int(span[0]))
-	DesertKit.platform(world, Vector2(1550.0, TIER_LOW), Vector2(110.0, 24.0), SHARD_STEP, Platform.Kind.CIRCULAR, "ShardBridgeStart")
-	DesertKit.bats(world, 5.0, 5.0)
-	DesertKit.place_player(level)
-	DesertKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
+	LevelKit.platform(world, Vector2(1550.0, TIER_LOW), Vector2(110.0, 24.0), SHARD_STEP, Platform.Kind.CIRCULAR, "ShardBridgeStart")
+	LevelKit.bats(world, 5.0, 5.0)
+	LevelKit.place_player(level)
+	LevelKit.finish(level, PORTAL_POSITION, LEVEL_WIDTH)
 
 
 static func _build_terrain(world: Node2D) -> void:
-	DesertKit.ground(world, 0.0, START_WIDTH, SHARD_ROCK)
+	LevelKit.ground(world, 0.0, START_WIDTH, SHARD_ROCK)
 	for index in SECTION_COUNT:
-		DesertKit.ground(world, section_start(index), section_start(index) + SECTION_WIDTH, SHARD_ROCK)
-	DesertKit.ground(world, FINAL_START_X, LEVEL_WIDTH, SHARD_ROCK, 120.0)
-	DesertKit.fall_zone(world, LEVEL_WIDTH, "FallZoneCrystals")
+		LevelKit.ground(world, section_start(index), section_start(index) + SECTION_WIDTH, SHARD_ROCK)
+	LevelKit.ground(world, FINAL_START_X, LEVEL_WIDTH, SHARD_ROCK, 120.0)
+	LevelKit.fall_zone(world, LEVEL_WIDTH, "FallZoneCrystals")
 
 
 static func _build_section(world: Node2D, index: int) -> void:
 	var x0 := section_start(index)
-	var top := DesertKit.GROUND_TOP
-	DesertKit.platform(world, Vector2(x0 + 330.0, TIER_LOW), Vector2(200.0, 24.0), SHARD_STEP, Platform.Kind.STATIC, "ShardStepLow%d" % index)
-	DesertKit.platform(world, Vector2(x0 + 640.0, TIER_HIGH), Vector2(200.0, 24.0), SHARD_STEP, Platform.Kind.STATIC, "ShardStepHigh%d" % index)
-	DesertKit.platform(world, Vector2(x0 + SECTION_WIDTH + 150.0, TIER_LOW), Vector2(110.0, 24.0), SHARD_STEP, Platform.Kind.CIRCULAR, "ShardBridge%d" % index)
+	var top := LevelKit.GROUND_TOP
+	LevelKit.platform(world, Vector2(x0 + 330.0, TIER_LOW), Vector2(200.0, 24.0), SHARD_STEP, Platform.Kind.STATIC, "ShardStepLow%d" % index)
+	LevelKit.platform(world, Vector2(x0 + 640.0, TIER_HIGH), Vector2(200.0, 24.0), SHARD_STEP, Platform.Kind.STATIC, "ShardStepHigh%d" % index)
+	LevelKit.platform(world, Vector2(x0 + SECTION_WIDTH + 150.0, TIER_LOW), Vector2(110.0, 24.0), SHARD_STEP, Platform.Kind.CIRCULAR, "ShardBridge%d" % index)
 
 	match index % 3:
 		0:
-			DesertKit.slug(world, "ShardSlug%d" % index, x0 + 600.0, top)
-			DesertKit.spearman(world, "ShardSpearman%d" % index, x0 + 200.0, top)
+			LevelKit.slug(world, "ShardSlug%d" % index, x0 + 600.0, top)
+			LevelKit.spearman(world, "ShardSpearman%d" % index, x0 + 200.0, top)
 		1:
-			DesertKit.jumper(world, "ShardJumper%d" % index, x0 + 820.0, top)
-			DesertKit.orb(world, "ShardOrb%d" % index, Vector2(x0 + SECTION_WIDTH + 150.0, 400.0), false)
+			LevelKit.jumper(world, "ShardJumper%d" % index, x0 + 820.0, top)
+			LevelKit.orb(world, "ShardOrb%d" % index, Vector2(x0 + SECTION_WIDTH + 150.0, 400.0), false)
 		2:
-			DesertKit.archer(world, "ShardArcher%d" % index, x0 + 640.0, TIER_HIGH - 12.0)
-			DesertKit.slug(world, "ShardSlugB%d" % index, x0 + 880.0, top, index == 5)
+			LevelKit.archer(world, "ShardArcher%d" % index, x0 + 640.0, TIER_HIGH - 12.0)
+			LevelKit.slug(world, "ShardSlugB%d" % index, x0 + 880.0, top, index == 5)
 	if index == 3 or index == 7:
 		CaveKit.vent(world, x0 + 520.0, top, "ShardVent%d" % index, 0.0)
 
 	if index in HERB_SECTIONS:
-		DesertKit.herb(world, x0 + 640.0, TIER_HIGH - 12.0)
+		LevelKit.herb(world, x0 + 640.0, TIER_HIGH - 12.0)
 	if index == CHECKPOINT_SECTION:
-		DesertKit.checkpoint(world, x0 + 80.0, top)
+		LevelKit.checkpoint(world, x0 + 80.0, top)
