@@ -7,6 +7,6 @@ La guía completa del proyecto vive en AGENTS.md (única fuente de verdad, compa
 ## Notas específicas para Claude Code
 
 - Motor Godot (no está en el PATH): `C:\Users\Usuario\Downloads\Godot_v4.7.2-stable_win64_console.exe`.
-- Antes de dar un cambio por terminado, corre la suite completa de tests (sección 2 de AGENTS.md) y actualiza las secciones 4-6 de AGENTS.md.
+- Antes de dar un cambio por terminado, corre la suite completa de tests (sección 2 de AGENTS.md), añade la entrada en `CHANGELOG.md` y actualiza las secciones de AGENTS.md que cambien.
 - Tras crear/renombrar scripts o escenas: `--headless --path . --import`.
 - Los subagentes por área están definidos en `.opencode/agent/`; úsalos como referencia de responsabilidades.

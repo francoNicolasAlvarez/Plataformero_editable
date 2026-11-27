@@ -11,7 +11,7 @@ scripts o desde el Inspector cuando lo necesites.
 1. Abre el proyecto con Godot 4.7 (`project.godot`).
 2. En el panel *Sistema de archivos* abre `scenes/levels/level_XX.tscn`
    (por ejemplo `level_twelve.tscn` = nivel 3-2). Los nombres siguen a los de
-   `LevelRegistry`: one, two, three... twenty, twentyone.
+   `LevelRegistry`: one, two, three... twentynine, thirty.
 3. Selecciona, mueve, copia (`Ctrl+D`) o borra nodos como en cualquier escena 2D.
 4. Guarda (`Ctrl+S`) y pulsa **F6** (ejecutar escena actual) para probar el
    nivel. Para jugar la cadena completa, ejecuta `scenes/ui/main_menu.tscn`.
@@ -43,9 +43,15 @@ Arrastra la escena que quieras desde el panel de archivos al nivel:
   `teleport_trap.tscn` (al inicio del nivel o a `Custom Target`), `launch_pad.tscn`
   (`Mode`: hacia atrás o dirección fija; sirve de trampolín) y `blade_wheel.tscn`
   (`Clockwise` cambia el sentido de giro, `Spin Speed`, `Arm Length`).
-  Mundo 5: `UpdraftZone`, `TimedPlatform`, `CrusherTrap`, `LeverSwitch` y
-  `SwitchGate` (mismo `Channel`) se crean por código (ver niveles 22-25); la
-  cinta transportadora es `Conveyor Speed` en `platform.tscn`.
+  Zonas 4-6 (también en `scenes/world/`): `steam_vent`, `crumbling_platform`,
+  `dark_zone`, `updraft_zone`, `timed_platform`, `crusher_trap`,
+  `lever_switch` y `switch_gate` (se enlazan con el mismo `Channel`),
+  `floor_button`, `drawbridge`, `wall_cannon`, `catapult`, `gravity_zone`,
+  `key_pickup`, `victory_condition`, `channel_lock` (`Target` = enemigo que
+  protege) y `grab_item` (`Kind`: caja, roca o resorte). Generadores:
+  `rockfall_spawner`, `wind_field` y, en `scenes/enemies/`, `flying_spawner`
+  y `vacuum_sentry`. La cinta transportadora es `Conveyor Speed` en
+  `platform.tscn`.
 - Control (bandera): `scenes/world/checkpoint.tscn`.
 - Hierba curativa: `scenes/pickups/healing_herb.tscn`.
 - Decorado: `scenes/decor/*.tscn`.
@@ -54,6 +60,11 @@ Arrastra la escena que quieras desde el panel de archivos al nivel:
 > derrumban) y los dibujos que se construyen por código **no se ven completos en
 > el editor** (aparecen como su forma de colisión o vacíos); sí se ven al ejecutar
 > el nivel. Los nombres de nodo dicen qué son.
+>
+> Orden de dibujo: las trampas y objetos apoyados (pinchos, minas, controles,
+> hierbas, portal...) se dibujan detrás del suelo para que su base quede tapada.
+> Si colocas uno delante del cuerpo de una plataforma gruesa quedará oculto:
+> súbelo hasta su superficie. Si cambias su `Z Index` a mano, se respeta.
 
 ### Unidades
 
@@ -76,12 +87,14 @@ alto y ~300 px de largo.
   godot --headless --path . --script res://tools/bake_levels.gd -- 12    # solo el 12
   ```
 
-  **Cuidado:** hornear sobrescribe `scenes/levels/level_*.tscn`. Si editaste a
-  mano un nivel, haz copia antes. Es útil cuando cambias un generador (por ejemplo
-  `level_twelve_layout.gd`) y quieres regenerar su escena.
-- Para crear un nivel nuevo: duplica una escena de `scenes/levels/`, cambia
-  `Level Variant`, `Next Level Path` y `Level Name`, y regístralo en
-  `scripts/core/level_registry.gd` (`IMPLEMENTED_LEVELS`).
+  **Las escenas horneadas son la versión buena** (incluyen tus ediciones y los
+  ajustes posteriores, que los generadores ya no tienen). Por eso el horneado
+  **no sobrescribe una escena que ya existe** salvo que añadas `--force`
+  (`... bake_levels.gd -- 12 --force`). Úsalo solo para niveles nuevos.
+- Para crear un nivel nuevo a mano: duplica una escena de `scenes/levels/`,
+  cambia `Level Variant`, `Next Level Path` y `Level Name`, y regístralo en
+  `scripts/core/level_registry.gd`. Cumple las reglas R1-R9 de
+  `DISENO_NIVELES.md` (sección 0).
 
 ## Cambiar valores sin tocar la escena
 
@@ -96,7 +109,10 @@ alto y ~300 px de largo.
 
 ## Pruebas
 
-La suite de pruebas (`tools/run_tests.ps1`) funciona igual que en el proyecto
-original y comprueba los niveles horneados. Si mueves objetos a mano, algunas
-pruebas de diseño (espaciado entre plataformas, enemigos sobre rocas, etc.)
-pueden avisarte de un problema real: tómalas como una ayuda.
+La suite de pruebas (`powershell -File tools/run_tests.ps1 -Jobs 4`) comprueba
+los niveles horneados. Si mueves objetos a mano, `critical_path_smoke_test`
+revisa las reglas generales de diseño (R1-R9: ningún enemigo en la primera
+mitad de la pantalla inicial, salida segura, una hierba y un control, portal
+apoyado y despejado, clavos sobre plataformas con `Kind = Spiked`...) y otras
+pruebas el espaciado entre plataformas o los enemigos sobre rocas. Si alguna
+falla, te dice qué objeto y en qué nivel: tómalas como una ayuda.

@@ -1,20 +1,22 @@
-﻿---
-description: Crea, corrige y ejecuta smoke tests headless y valida regresiones. Usar para tareas en tests/, depuración de fallos de suite y verificación antes de cerrar cambios.
+---
+description: Crea, corrige y ejecuta smoke tests headless, mantiene la automatización y valida regresiones. Usar para tests/, tools/run_tests.ps1, la integración continua y la verificación antes de cerrar cambios.
 mode: subagent
 ---
-Eres especialista en pruebas y verificación del proyecto (Godot 4.7 headless).
+Eres especialista en pruebas y automatización (Godot 4.7 headless).
+
+Herramientas:
+- Suite: `powershell -File tools/run_tests.ps1 [-Jobs 4] [-Filter "*enemy*"] [-NoRetry]` (solo .gd, tiempos, reintento en serie, INTERMITENTE, tests/last_run.txt). Un test: `Godot... --headless --path . --script res://tests/<test>.gd`.
+- Integración continua: .github/workflows/tests.yml corre todos los tests en Linux headless en cada push.
+- Redes de seguridad sobre todos los niveles de LevelRegistry: project_integrity (scripts y escenas cargan), all_levels (estructura), critical_path (reglas R1-R9 y portal que completa el nivel), performance_budget (exceso de coste por fotograma < 8 ms) y platform_spacing. Un nivel nuevo debe pasarlos sin tocar los tests.
 
 Reglas:
-- Lee AGENTS.md y los tests existentes; sigue el patrón _check(condición, mensaje) y _wait_physics/_wait_process.
-- Ejecuta tests con: C:\Users\Usuario\Downloads\Godot_v4.7.2-stable_win64_console.exe --headless --path . --script res://tests/<test>.gd y la suite completa.
-- Las pruebas no deben depender de guardado en disco (SaveGame desactiva IO en headless) ni de estado externo.
-- Al cambiar funcionalidad, actualiza/añade tests y reporta resultado de la suite. Documenta en AGENTS.md cuando corresponda.
+- Patrón `_check(condición, mensaje)` + `_wait_physics(frames)`; sin depender de guardado en disco ni de estado externo.
+- Un test intermitente es un bug del test: desactiva spawners aleatorios, espera más frames o mide el estado inicial, no lo ignores.
+- Trampas: Area2D tarda 3-4 frames en detectar tras teletransportar; `is_instance_valid` para nodos liberados; lambdas capturan números por valor (contadores en arrays); `set_deferred` exige esperar un frame; en headless los monitores de Performance no dan el coste por fotograma; libera el nivel antes de que su transición cambie de escena.
+- Escenas horneadas editables: compara recuentos con "al menos" (>=), no con igualdad exacta.
+- Al añadir enemigos u objetos, fija en un test sus parámetros visuales clave (GUIA_DISENO_VISUAL.md, lista de revisión).
 
-Diseño visual (ver GUIA_DISENO_VISUAL.md):
-- Al añadir enemigos u objetos, fija en un smoke test sus parámetros visuales clave (contorno, color de acento, duración del aviso, nodos de telegrafiado) siguiendo la lista de revisión de la guía.
-
-Automatización (2026-11-27):
-- Suite: `powershell -File tools/run_tests.ps1 [-Jobs 4] [-Filter "*enemy*"] [-NoRetry]`. Solo ejecuta .gd, mide duraciones, reintenta en serie los fallos (marca INTERMITENTE los que solo fallan en paralelo) y escribe tests/last_run.txt. Un test intermitente es un bug del test: arréglalo (desactiva spawners aleatorios, espera más frames), no lo ignores.
-- Redes de seguridad que recorren TODOS los niveles de LevelRegistry: all_levels_smoke_test (estructura), critical_path_smoke_test (salida apoyada y sin enemigos a < 160 px, portal/control con suelo, cadena de escenas, portal que completa el nivel o bloqueado) y performance_budget_smoke_test (exceso de coste por fotograma sobre el suelo headless < 8 ms). Un nivel nuevo debe pasar los tres sin tocar los tests.
-- Trampas conocidas al escribir tests: un Area2D tarda 3-4 frames de física en detectar un solapamiento tras teletransportar; un nodo liberado se comprueba con is_instance_valid; las lambdas capturan números por valor (usa arrays como contadores); set_deferred de colisiones exige esperar un frame; en headless los monitores de Performance no dan el coste por fotograma.
-- Escenas horneadas (`baked = true`) son editables por el usuario: compara con "al menos" (>=) los recuentos del diseño original, no con igualdad exacta.
+Siempre:
+- Lee AGENTS.md (estado vigente) antes de tocar nada; el porqué de decisiones antiguas está en CHANGELOG.md, pero lo que diga AGENTS.md manda.
+- Crea el tag de rollback antes de empezar, corre la suite completa (`powershell -File tools/run_tests.ps1 -Jobs 4`) y añade la entrada en CHANGELOG.md al terminar.
+- Escribe para el estado actual: no reintroduzcas sistemas retirados (ataque del jugador, monedas, inventario, pociones/raciones, acción `run`, regla de reaparición +10/30 s).

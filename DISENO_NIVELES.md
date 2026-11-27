@@ -1,9 +1,11 @@
-# Diseño de niveles 22-40 (mundos 5 a 8)
+# Diseño de niveles (reglas generales y zonas 5 a 8)
 
-Documento de diseño (2026-11-23). Es la guía para crear los 19 niveles que
-faltan. Los niveles 1-21 ya existen. Cada nivel se construye con un generador
-(`scripts/levels/level_*_layout.gd`), se hornea a escena editable y lleva su
-smoke test (ver `AGENTS.md`, secciones 2 y 7).
+Documento de diseño (2026-11-23, actualizado el 2026-11-27). Contiene las
+reglas que cumplen TODOS los niveles (sección 0) y la guía de las zonas 5-8.
+Los niveles 1-30 ya existen; faltan los 31-40 (zonas 7 y 8). Un nivel nuevo
+se escribe con un generador (`scripts/levels/level_*_layout.gd` y los kits),
+se hornea UNA vez a escena editable y desde entonces se edita la escena
+(ver `AGENTS.md`, sección 5).
 
 ## 0. Reglas generales de diseño (obligatorias en TODOS los niveles)
 
@@ -28,8 +30,16 @@ incumple una regla, la suite falla.
   plataforma con clavos en los bordes y el centro libre
   (`Platform.Kind.SPIKED`); nunca un pincho suelto encima de una plataforma.
   Los pinchos sueltos solo van sobre el suelo.
-- Trampas con aviso antes de dañar (salvo peligros estáticos y visibles) y
-  ataques enemigos que empiezan solo dentro de la pantalla (`EnemySenses`).
+- **R6 · Curación**: al menos una hierba curativa por nivel.
+- **R7 · Un control**: exactamente un control (bandera) por nivel, a mitad
+  del recorrido (en niveles no lineales, en el centro de la estructura).
+- **R8 · Aviso suficiente**: toda trampa con ciclo avisa al menos **0,4 s**
+  antes de dañar (0,8 s si el golpe es pesado: prensas, catapultas, rocas);
+  los ataques enemigos siguen la misma regla y empiezan solo dentro de la
+  pantalla (`EnemySenses`). Peligros estáticos y visibles (pinchos, sierras
+  con recorrido dibujado) no necesitan aviso.
+- **R9 · Meta despejada**: sobre el portal y sobre el control hay hueco
+  libre para el jugador (ni techo ni plataforma encima a menos de 1,5 J).
 
 ## 1. Principios
 
@@ -42,16 +52,14 @@ incumple una regla, la suite falla.
    tres tipos de estructura distintos (ver sección 3) y al menos dos niveles
    *no lineales*.
 4. **Legibilidad.** Toda trampa avisa antes de dañar (parpadeo, temblor,
-   sonido) y el aviso dura ≥ 0,5 s. Ninguna trampa mata de un golpe salvo los
-   pozos.
+   sonido) según R8 (≥ 0,4 s; ≥ 0,8 s si es pesada). Ninguna trampa mata de
+   un golpe salvo los pozos.
 5. **Justicia.** Todo se puede esquivar con salto (125 px de alto, ~300 px de
    largo), impulso o carrera. Las holguras de pasillo son ≥ 72 px.
 6. **El tiempo es del jugador.** Cada nivel tiene 70 s de límite y medallas por
    longitud de ruta; los niveles no lineales declaran su ruta más corta con
    `set_route()`.
-7. **Cada nivel tiene un control (bandera) y mínimo una hierba** a mitad del
-   recorrido (regla ya existente). En los no lineales, el control está en el
-   centro de la estructura.
+7. **Cada nivel tiene un control (bandera) y mínimo una hierba** (R6 y R7).
 
 ## 2. Mecánicas (kit de bloques)
 
@@ -71,10 +79,14 @@ Nuevas (la columna *Estado* indica si ya está implementada):
 | Prensa (`CrusherTrap`) | Bloque que cae tras un aviso al pasar el jugador por debajo. | 5-6 | hecha |
 | Baja gravedad (regla de nivel) | Reduce la gravedad del jugador en todo el nivel. | 5 | hecha |
 | Centinela aspirador (`VacuumSentry`) | Centinela azul abajo a la izquierda: dispara conos y aspira objetos decorativos. | 5 | hecha |
-| Cañón de pared (`WallTurret`) | Dispara proyectiles horizontales con aviso. | 6 | pendiente |
-| Catapulta | Lanza rocas en arco hacia una zona marcada. | 6 | pendiente |
-| Puente levadizo | Se baja con una palanca; se levanta tras un tiempo. | 6 | pendiente |
-| Zona de gravedad (`GravityZone`) | Invierte la gravedad mientras estás dentro. | 7 | pendiente |
+| Cañón de pared (`WallCannon`) | Dispara proyectiles horizontales con aviso. | 6 | hecha |
+| Catapulta (`Catapult`) | Marca el impacto en el suelo y lanza una roca en arco. | 6 | hecha |
+| Puente levadizo (`Drawbridge`) | Muro hasta activar su canal; baja y se levanta tras un tiempo. | 6 | hecha |
+| Botón de suelo (`FloorButton`) | Interruptor que se activa al caer encima (también en el techo con gravedad invertida). | 6 | hecha |
+| Escudo de canal (`ChannelLock`) | Protege a un enemigo hasta activar todos los interruptores de su canal. | 6 | hecha |
+| Llaves y condición de victoria (`KeyPickup`, `VictoryCondition`) | El portal está bloqueado (candado) hasta reunir llaves, activar un canal o derrotar enemigos. | 6 | hecha |
+| Objetos sujetables (`GrabItem`) | Caja (peldaño), roca (se lanza y derriba enemigos), resorte (salto x1,55). | 6 | hecha |
+| Zona de gravedad (`GravityZone`) | Invierte la gravedad mientras estás dentro. | 6-7 | hecha (usada en 27 y 30) |
 | Rayo láser | Haz con ciclo (aviso, activo, pausa) entre dos emisores. | 7 | pendiente |
 | Portales enlazados | Pareja de portales; entrar por uno sale por el otro. | 7 | pendiente |
 | Cambio de reglas (sin doble salto, sin impulso, controles invertidos por zonas) | Quita o cambia una habilidad en un tramo. | 7 | pendiente |
@@ -102,7 +114,7 @@ Cada mundo cambia al menos una regla de base en un nivel concreto:
 | Regla | Nivel | Cómo |
 | --- | --- | --- |
 | Baja gravedad (55 %) | 24 | Saltos más altos y largos: los huecos se hacen más anchos. |
-| Sin impulso (dash) | 30 | El jugador no puede usar Ctrl: tramos más lentos. |
+| ~~Sin impulso (dash)~~ | 30 | Retirada a petición del usuario; `LevelRules.no_dash()` queda disponible. |
 | Un solo golpe de vida por nivel | 33 | Fragilidad: todo daño es letal; trampas con más aviso. |
 | Doble salto desactivado | 36 | Se juega solo con salto simple y plataformas más generosas. |
 | Controles invertidos por zonas | 37 | Cartel claro al entrar y salir. |
@@ -113,7 +125,7 @@ Cada mundo cambia al menos una regla de base en un nivel concreto:
 Los números son `nivel`/`zona-nivel`. *Estructura* y *No lineal* indican la
 topología. Los enemigos nombrados ya existen salvo los marcados (nuevo).
 
-### Mundo 5 — TORRES Y ALTURAS (21-25) · construido en esta tanda
+### Mundo 5 — TORRES Y ALTURAS (21-25) · construido (2026-11-23/24)
 
 Tema: ciudad en lo alto, torres, puentes, campanarios. Paleta cielo azul
 pálido y piedra clara. Mecánicas: corrientes ascendentes, plataformas
@@ -123,23 +135,25 @@ temporizadas, cintas, palancas, prensas, baja gravedad.
 | --- | --- | --- | --- | --- | --- |
 | 21 | LABERINTO (hecho) | Laberinto | Cámara vertical, un camino largo. | Lancero, arquero, babosa, mago, minas, lanzadores, ruedas | Sí |
 | 22 | CAMPANARIO | Torre | Corrientes ascendentes hasta el techo del piso siguiente (la losa sigue sólida). | Arquero, babosa, mago, lanceros, prensas, sierras, techos con espinas | Sí: balcones laterales con hierbas y atajos |
-| 23 | PUENTES | Bifurcación | Plataformas temporizadas y cintas. Ruta alta (temporizadas) o baja (cintas + sierras). | Lancero, mago, sierras | Sí: dos rutas |
+| 23 | PUENTES | Franja con pozo | Cintas, después un pozo mortal de 6450 px cruzado por plataformas temporizadas y dos de descanso. | Lancero, mago, arqueros, murciélagos y centinela en el tramo de cintas | No |
 | 24 | NUBES | Franja con vertical | Regla: baja gravedad; trampolín a una ruta alta con un mago por nube; todas las plataformas llevan obstáculo o enemigo; centinela aspirador. | Murciélagos, ruedas, minas, magos, arqueros | Parcial: alturas opcionales |
 | 25 | CIUDADELA | Hub y radios | Palancas: tres torres, tres palancas, cualquier orden; abren la compuerta del portal. | Mezcla (arquero, mago, bruto, prensas) | Sí |
 
 ### Mundo 6 — FORTALEZA MEDIEVAL (26-30)
 
 Tema: castillo, almenas, foso, mazmorra. Mecánicas: cañón de pared, catapulta,
-puente levadizo, rastrillos con palanca, prensas. Enemigos nuevos: caballero con
-escudo (solo se le puede esquivar), ballestero de torre.
+puente levadizo, botones de suelo, escudos de canal, llaves, objetos
+sujetables y zonas de gravedad. En vez de enemigos nuevos, los existentes
+llevan escudo (`ChannelLock`) y las rocas sujetables los derriban.
+**Construida (2026-11-24).**
 
-| N.º | Nombre | Estructura | Idea nueva | No lineal |
+| N.º | Nombre | Estructura | Idea (tal como está construido) | No lineal |
 | --- | --- | --- | --- | --- |
-| 26 | FOSO | Franja | Puente levadizo: palanca lo baja, se sube tras 8 s. | No |
-| 27 | MURALLAS | Torre + cruce | Cañones de pared en las almenas. | Parcial |
-| 28 | MAZMORRA | Laberinto | Rastrillos con palanca; llaves en celdas. | Sí |
-| 29 | CATAPULTAS | Franja amplia | Catapultas que marcan la zona de impacto. | No |
-| 30 | SALA DEL TRONO | Arena | Oleadas y salida que se abre. | No |
+| 26 | FOSO | Franja | Puentes levadizos con botones, caja contra un muro, arqueros y mago con escudo. | No |
+| 27 | MURALLAS | Torre + cruce | Cañones de pared y pasillo de techo con gravedad invertida. | Parcial |
+| 28 | MAZMORRA | Hub | Tres llaves en celdas, rastrillos con palanca/botón, resorte; el portal se abre con las llaves. | Sí |
+| 29 | CATAPULTAS | Franja amplia | Tres catapultas, tres muros, rocas para derribar soldados. | No |
+| 30 | SALA DEL TRONO | Arena | Dos botones (uno en el techo, con gravedad invertida) abren el portal. | No |
 
 ### Mundo 7 — LABORATORIO Y TECNOLOGÍA (31-35)
 
@@ -171,12 +185,13 @@ que se hunden, persecución. Enemigos nuevos: elemental de fuego (rebota).
 ## 6. Orden de construcción
 
 1. (hecho) Kit del mundo 5 y niveles 22-25.
-2. Cañón de pared, catapulta, puente levadizo y niveles 26-30.
+2. (hecho) Cañón de pared, catapulta, puente levadizo y niveles 26-30.
 3. Zona de gravedad, láser, portales y niveles 31-35.
 4. Lava, géiser, plataforma que se hunde y niveles 36-40.
 5. Pasada de equilibrio: tiempos de medalla, `DEV_UNLOCK_ALL = false`,
    créditos y exportación.
 
-Cada paso incluye: layout, escena horneada, registro en `LevelRegistry`,
-smoke test del nivel, test de cada mecánica nueva y actualización de
-`AGENTS.md`.
+Cada paso incluye: escena de cada mecánica nueva en `scenes/world/` (o
+`scenes/enemies/`), su test, layout con los kits, horneado UNA vez (después se
+edita la escena), registro en `LevelRegistry`, smoke test del nivel, reglas
+R1-R9 en verde y entrada en `CHANGELOG.md`.

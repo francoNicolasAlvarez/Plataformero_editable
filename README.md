@@ -1,65 +1,56 @@
 # Plataformero
 
-Videojuego 2D de plataformas lineal hecho con **Godot 4.7 (GL Compatibility)** y
-GDScript. La jugabilidad está inspirada en Super Mario Bros.: saltos, enemigos,
-trampas, checkpoints y ocho niveles jugables con ambientaciones distintas dentro
-de una hoja de ruta de 40 niveles repartidos en 8 mundos.
+Videojuego 2D de plataformas lineal y contrarreloj hecho con **Godot 4.7
+(GL Compatibility)** y GDScript. La jugabilidad está inspirada en Super Mario
+Bros.: saltos, enemigos, trampas y controles (banderas). Hay **30 niveles
+jugables en 6 zonas**; la hoja de ruta llega a 40 niveles en 8 zonas.
 
 ## Jugar
 
-La forma más rápida es descargar el ejecutable incluido en el repositorio:
-
-1. Abre `dist/PlataformasRoguelite.exe`.
-2. Si GitHub muestra el archivo como "Stored with Git LFS", usa el botón de
-   descarga del repositorio o ejecuta `git lfs pull` después de clonar.
-3. No hace falta instalar Godot para jugar.
-
-También puedes abrir el proyecto desde el editor de Godot 4.7:
+Desde el editor de Godot 4.7:
 
 ```
 Godot_v4.7.2-stable_win64_console.exe --path .
-```
-
-Y ejecutar directamente el menú principal:
-
-```
 Godot_v4.7.2-stable_win64_console.exe --path . res://scenes/ui/main_menu.tscn
 ```
 
-## Objetivo
+El ejecutable de `dist/PlataformasRoguelite.exe` (Git LFS) está
+desactualizado: corresponde a una versión con 8 niveles. Para jugar la versión
+actual, abre el proyecto o vuelve a exportarlo (ver *Desarrollo*).
 
-Atraviesa los ocho niveles actuales hasta llegar al final del juego. El menú ya
-muestra los 40 huecos previstos en 8 mundos; los niveles todavía no creados
-aparecen desactivados. Cada nivel da tres vidas: al morir reapareces en el último
-control (bandera) activado con la vida completa; si te quedas sin vidas o se
-agota el tiempo, la partida vuelve al nivel 1. El nivel alcanzado se guarda para
-continuar la partida. El jugador aguanta tres golpes y, tras recibir daño, es
-invulnerable durante 1 segundo.
+## Objetivo y reglas
 
-Cada nivel es una prueba contrarreloj: el HUD muestra el tiempo restante, el
-tiempo exacto invertido y la medalla proyectada (Oro, Plata o Bronce). El reloj
-sigue corriendo mientras mueres o reapareces, así que los checkpoints no regalan
-tiempo. Al completar un nivel aparece una pantalla de resultados con el tiempo,
-la medalla, las muertes y la mejor marca; después puedes continuar, repetir el
-nivel o volver al menú. También se guardan el mejor tiempo, la mejor medalla y
-las muertes de ese nivel.
+Atraviesa los niveles hasta el final del juego. Cada nivel:
 
-- **Nivel 1:** día, recorrido largo con colinas, pozos y plataformas.
-- **Nivel 2:** atardecer, fosos con plataformas móviles, sierras y pinchos.
-- **Nivel 3:** noche, granja con magos y enemigos rápidos y decoración rural.
-- **Nivel 4:** "El Gran Pozo", un abismo cruzado por plataformas móviles.
-- **Nivel 5:** "Cielo", recorrido aéreo de 28 plataformas con enemigos
-  voladores que cruzan la pantalla ondulando y sierras suspendidas sobre los
-  huecos.
-- **Nivel 6:** "Fortaleza", 20 plataformas con saltos largos que exigen doble
-  salto, pinchos en los bordes, sierras de suelo y suspendidas, y un centinela
-  superior que dispara proyectiles apuntados cada 2 segundos.
-- **Nivel 7:** "Inverso", la disposición del nivel 1 reflejada boca arriba:
-  el jugador camina por el techo con gravedad invertida y los enemigos llevan
-  sombrero triangular amarillo y ojos almendrados.
-- **Nivel 8:** "Espejo", el nivel 2 reflejado horizontalmente: se empieza a la
-  derecha, se avanza hacia la izquierda y los controles horizontales están
-  invertidos.
+- Es una **prueba contrarreloj de 70 segundos**. El HUD muestra el tiempo
+  restante, el tiempo real invertido y la medalla proyectada (oro, plata o
+  bronce, calculadas según la longitud del recorrido).
+- Da **tres vidas**. El jugador aguanta tres golpes y es invulnerable 0,5 s
+  tras cada golpe. Al morir reapareces en el control (bandera) activado, con
+  la vida completa y el tiempo que quedaba al activarlo; el tiempo real sigue
+  contando para la medalla.
+- Sin vidas aparece la pantalla de muerte: reintentar el nivel, empezar la
+  zona, volver a la zona 1, ir al menú o salir. Si se agota el tiempo, la
+  partida vuelve al nivel 1.
+
+Al completar un nivel se muestran el tiempo, la medalla, las muertes y la mejor
+marca. Los niveles se nombran "zona-nivel" (por ejemplo, 3-4). **Una zona se
+desbloquea al completar seguidos, en una misma pasada, todos los niveles de la
+anterior**; cualquier nivel desbloqueado se puede practicar suelto desde
+SELECCIÓN DE NIVEL.
+
+## Zonas
+
+| Zona | Niveles | Ideas principales |
+| --- | --- | --- |
+| 1 · Praderas y colinas | 1-5 | Pozos, plataformas móviles, sierras, granja nocturna, gran pozo, cielo con voladores, fortaleza con centinela |
+| 2 · Ruinas antiguas | 6-10 | Gravedad invertida (7), controles espejo (8), rocas que caen, bruto lanzarrocas, babosas |
+| 3 · Desierto | 11-15 | Viento, lanceros, orbes perseguidores, saltadores explosivos, oasis de plataformas móviles |
+| 4 · Cavernas y minas | 16-20 | Plataformas que se derrumban, respiraderos de vapor, zonas a oscuras, derrumbe final |
+| 5 · Torres y alturas | 21-25 | Laberinto vertical, corrientes ascendentes, plataformas temporizadas, cintas, prensas de púas, baja gravedad, ciudadela con palancas |
+| 6 · Fortaleza medieval | 26-30 | Puentes levadizos, botones, cañones, catapultas, gravedad invertida por zonas, llaves, objetos que se agarran (caja, roca, resorte), enemigos con escudo |
+| 7 · Laboratorio | 31-35 | Por construir |
+| 8 · Volcán y final | 36-40 | Por construir |
 
 ## Controles
 
@@ -68,27 +59,56 @@ las muertes de ese nivel.
 | Mover | A/D o flechas | Stick / DPAD |
 | Saltar / doble salto | Espacio | A |
 | Caer rápido | S o flecha abajo | Stick abajo / DPAD abajo |
-| Impulso (atraviesa enemigos) | Ctrl | X |
+| Impulso (atraviesa enemigos) / lanzar roca | Ctrl | X |
 | Pausa | Enter | Start |
 
-Los controles de teclado se pueden reasignar desde **Opciones**. El mando usa
-un mapeo fijo. En el nivel 8, D/flecha derecha mueven hacia la izquierda y
-A/flecha izquierda hacia la derecha (el mando también queda invertido).
+Se corre siempre. El doble salto está siempre disponible y el impulso no lo
+gasta. Los controles de teclado se reasignan desde **Opciones**; el mando usa un
+mapeo fijo. En el nivel 8 los controles horizontales están invertidos.
 
-Durante la partida, **Enter** abre el menú de pausa: continuar, consultar la
-guía de controles, ajustar brillo/volumen/teclas, volver al menú principal o
-salir del juego.
+Durante la partida, **Enter** abre la pausa: continuar, guía de controles,
+configuración (brillo, música, efectos, teclas), menú principal o salir.
+
+## Enemigos
+
+- **Caminante:** patrulla su plataforma.
+- **Mago:** carga energía en el bastón y lanza orbes azules en horizontal.
+- **Arquero:** tensa el arco y dispara una flecha rápida.
+- **Bruto:** tiembla, coge una roca de su pila y la lanza en parábola.
+- **Babosa:** se agacha y salta hacia ti con alturas distintas.
+- **Lancero:** se prepara y barre con la lanza un abanico de 90°.
+- **Orbe:** persigue con giro limitado (se esquiva con cambios bruscos) o sube
+  y baja.
+- **Saltador explosivo:** se comprime, salta hacia ti y crea una onda al aterrizar.
+- **Volador:** cruza la pantalla ondulando.
+- **Centinela** (rincón superior) y **centinela aspirador** (abajo a la
+  izquierda): disparan conos de proyectiles; el aspirador además atrae objetos.
+
+Todos avisan antes de atacar y solo empiezan un ataque cuando se les ve en
+pantalla. Ningún enemigo está en la primera mitad de la pantalla al empezar
+un nivel.
+
+## Trampas y elementos
+
+Hierba curativa, controles, pozos, pinchos (sobre el suelo o en los bordes de
+las plataformas con clavos), sierras con su recorrido dibujado, bolas de púas
+que caen tras marcar el impacto, prensas de púas, minas, ruedas de cuchillas,
+lanzadores, teletransportes, respiraderos, plataformas que se derrumban o se
+temporizan, cintas, corrientes ascendentes, viento, zonas oscuras, palancas,
+botones, compuertas, puentes levadizos, cañones, catapultas, llaves y portal
+bloqueado (con candado).
 
 ## Unidad de medida
 
-El juego mide en **píxeles** del mundo. Como referencia visual se usa la unidad
-**J (un Jugador)** = 48 px, la altura del personaje (su ancho es 30 px). Ejemplos:
+El juego mide en **píxeles**. Como referencia se usa la unidad **J (un
+Jugador)** = 48 px, la altura del personaje (ancho 30 px):
 
 | Objeto | Píxeles | En J |
 | --- | --- | --- |
 | Jugador (alto) | 48 | 1 |
 | Muro bajo del laberinto | 96 | 2 |
 | Altura de un salto | 125 | 2,6 |
+| Salto + doble salto | ~312 | 6,5 |
 | Impulso (distancia) | 154 | 3,2 |
 | Pasillo del laberinto (alto) | 288 | 6 |
 | Foso entre tramos | 300 | 6,3 |
@@ -96,82 +116,45 @@ El juego mide en **píxeles** del mundo. Como referencia visual se usa la unidad
 | Pantalla | 1152 x 648 | 24 x 13,5 |
 | Correr | 532 px/s | 11 J/s |
 
-La utilidad `GameUnits` (`scripts/core/game_units.gd`) convierte entre píxeles,
-J y metros aproximados (jugador = 1,7 m).
-
-## Elementos del nivel
-
-- **Hierba curativa:** restaura vida al recogerla.
-- **Doble salto:** disponible siempre con una pulsación extra en el aire.
-- **Plataformas:** asset modular con cinco tipos (fija, vaivén horizontal,
-  órbita circular, pinchos en los bordes y giro sobre el eje). Llevan vetas y
-  motas procedurales sutiles que se adaptan a su tamaño y color.
-- **Contornos:** plataformas, pinchos, sierras, controles y portal llevan un
-  contorno negro para separarlos del fondo.
-
-## Enemigos y trampas
-
-- **Dummy de entrenamiento:** enemigo básico de contacto.
-- **Walker:** patrulla el suelo y persigue su ruta.
-- **Mago:** lanza 3 orbes de energia azul en horizontal, con sonido propio.
-- **Arquero:** dispara una flecha rápida.
-- **Volador:** cruza la pantalla con un patrón ondulante; aparece cada pocos
-  segundos a una altura aleatoria y desaparece al salir por el borde visible
-  en su dirección.
-- **Centinela:** amenaza del nivel 6; se mantiene en la esquina superior
-  derecha, oscila y dispara 5 proyectiles rojos en cono cada 2 segundos.
-- **Enemigos del nivel 7:** usan los mismos tipos de siempre, pero con
-  gravedad invertida, sombrero triangular amarillo y ojos almendrados.
-- **Sierras y pinchos:** trampas con aviso visual antes de dañar. Las sierras
-  muestran una guía de su recorrido; las suspendidas cruzan el hueco entre
-  plataformas. Los pinchos sueltos solo aparecen sobre suelo firme; las
-  plataformas con pinchos los llevan en sus bordes.
+`GameUnits` (`scripts/core/game_units.gd`) convierte entre píxeles, J y metros
+aproximados (jugador = 1,7 m).
 
 ## Desarrollo
 
-Requisitos:
-
-- Godot 4.7.2.
-- Git LFS si vas a clonar el ejecutable incluido.
-
-Regenerar caches tras crear o renombrar scripts/escenas:
+Requisitos: Godot 4.7.2 (y Git LFS si quieres el ejecutable incluido).
 
 ```
-Godot_v4.7.2-stable_win64_console.exe --headless --path . --import
-```
-
-Ejecutar la suite de pruebas headless (en paralelo, con resumen, tiempos,
-reintento de fallos intermitentes e informe en `tests/last_run.txt`):
-
-```
-powershell -File tools/run_tests.ps1 -Jobs 4
-powershell -File tools/run_tests.ps1 -Filter "*enemy*"   # solo algunos
-```
-
-Pruebas que recorren todos los niveles automáticamente:
-- `project_integrity_smoke_test`: todos los scripts compilan y las escenas cargan (5 s).
-- `all_levels_smoke_test`: estructura básica de cada nivel.
-- `critical_path_smoke_test`: salida segura, portal y control apoyados, cadena
-  de niveles y portal que completa el nivel.
-- `performance_budget_smoke_test`: coste por fotograma de cada nivel.
-
-Exportar el ejecutable de Windows:
-
-```
+Godot_v4.7.2-stable_win64_console.exe --headless --path . --import   # tras crear/renombrar scripts
+powershell -File tools/run_tests.ps1 -Jobs 4                          # suite completa (~3 min)
+powershell -File tools/run_tests.ps1 -Filter "*enemy*"                # solo algunos tests
 Godot_v4.7.2-stable_win64_console.exe --headless --path . --export-release "Windows Desktop"
 ```
 
-El ejecutable se genera en `dist/PlataformasRoguelite.exe`.
+La suite también se ejecuta en GitHub Actions en cada push. Pruebas que
+recorren todos los niveles: `project_integrity` (todo carga), `all_levels`
+(estructura), `critical_path` (reglas de diseño R1-R9 y portal que completa
+el nivel) y `performance_budget` (coste por fotograma).
+
+Los niveles se editan a mano en el editor: ver `EDITAR_NIVELES.md`.
+
+## Documentación
+
+| Archivo | Contenido |
+| --- | --- |
+| `AGENTS.md` | Guía técnica vigente (arquitectura, reglas, convenciones) |
+| `CHANGELOG.md` | Historial numerado de cambios |
+| `DISENO_NIVELES.md` | Reglas de diseño R1-R9 y diseño de las zonas 5-8 |
+| `GUIA_DISENO_VISUAL.md` | Silueta, color, avisos de ataque, accesibilidad |
+| `EDITAR_NIVELES.md` | Cómo editar y crear niveles en el editor |
 
 ## Estructura
 
 ```
-scenes/      Escenas de menús, niveles, jugador, enemigos, mundo y UI
-scripts/     Lógica en GDScript (jugador, niveles, combate, UI, audio, FX)
+scenes/      Menús, niveles (horneados y editables), jugador, enemigos, mundo y UI
+scripts/     Lógica en GDScript (jugador, niveles, enemigos, mundo, UI, audio, FX)
 assets/      Sprites SVG, partículas y decoración
-resources/   Recursos exportables (estadísticas del jugador, ataques)
+resources/   Recursos exportables (estadísticas del jugador, configuración de niveles)
 tests/       Smoke tests headless de cada sistema
-dist/        Ejecutable de Windows
+tools/       Runner de tests y horneado de niveles
+dist/        Ejecutable de Windows (desactualizado)
 ```
-
-La documentación técnica y el historial de cambios están en `AGENTS.md`.

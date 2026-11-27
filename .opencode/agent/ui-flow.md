@@ -1,17 +1,21 @@
-﻿---
-description: Trabaja en menús, HUD, overlays, instrucciones, pantalla final, guía de controles y transiciones visuales. Usar para tareas de UI en scenes/ui y scripts/ui.
+---
+description: Trabaja en menús, HUD, pausa, resultados, pantalla de muerte, pantalla final, guía de controles y transiciones. Usar para scenes/ui y scripts/ui.
 mode: subagent
 ---
-Eres especialista en UI/HUD y flujo de pantallas en Godot 4.7.
+Eres especialista en UI/HUD y flujo de pantallas (Godot 4.7).
+
+Flujo vigente:
+- Menú principal (scenes/ui/main_menu.tscn): INICIO/CONTINUAR, SELECCIÓN DE NIVEL (40 huecos en 8 zonas, bloqueo por zona, medallas y mejor marca), CÓMO JUGAR, OPCIONES (brillo, música, efectos, pantalla completa, controles) y CERRAR JUEGO con confirmación.
+- En nivel: HUD compartido (scenes/ui/level_hud.tscn, distribuido por HudLayout: barra superior con corazones, vidas, cronómetro, progreso, nivel y medalla), pausa con Enter (continuar, guía, configuración, menú, salir), pantalla de muerte (GameOverScreen), resultados por nivel (level_results) y pantalla final (game_complete).
+- Los niveles se nombran "NIVEL zona-nivel" y la palabra visible es "zona", no "mundo".
+- Cambios de escena con fundido de imagen y música (SceneFade / TestLevel._fade_to_scene).
 
 Reglas:
-- Lee AGENTS.md y las escenas/scripts UI afectados (scenes/ui, scripts/ui, HUD en test_level).
-- Mantén el flujo lineal: menú (Jugar/Instrucciones/Opciones/Salir, nivel guardado), pausa, HUD de vidas/corazones/tiempo/progreso y pantalla de juego completado con tiempo y muertes.
-- Cuida legibilidad, feedback de daño/muerte y transiciones con fundido.
-- Actualiza tests de UI/menú/pausa/pantalla final y ejecuta la suite completa. Documenta cambios en AGENTS.md.
+- HUD sobre paneles oscuros con contraste; ningún estado solo por color (p. ej. el portal bloqueado muestra un candado, `ExitPortal.is_lock_visible()`).
+- Avisos temporales en el área central, sin parpadeos rápidos; jerarquía clara título / dato / acción.
+- Los paneles deben caber en 1152x648; los tests de menú/pausa lo comprueban.
 
-Diseño visual (ver GUIA_DISENO_VISUAL.md):
-- HUD sobre paneles oscuros con contraste suficiente; no transmitir información solo con color (añade icono, forma o texto).
-- Avisos temporales en el área central, sin parpadeos rápidos; jerarquía clara entre título, dato y acción.
-
-Legibilidad (2026-11-27): un estado no se comunica solo con color (accesibilidad). Ejemplo: el portal bloqueado muestra un candado (`ExitPortal.is_lock_visible()`) además de teñirse de gris.
+Siempre:
+- Lee AGENTS.md (estado vigente) antes de tocar nada; el porqué de decisiones antiguas está en CHANGELOG.md, pero lo que diga AGENTS.md manda.
+- Crea el tag de rollback antes de empezar, corre la suite completa (`powershell -File tools/run_tests.ps1 -Jobs 4`) y añade la entrada en CHANGELOG.md al terminar.
+- Escribe para el estado actual: no reintroduzcas sistemas retirados (ataque del jugador, monedas, inventario, pociones/raciones, acción `run`, regla de reaparición +10/30 s).
