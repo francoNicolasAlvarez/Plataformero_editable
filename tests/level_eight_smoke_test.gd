@@ -37,7 +37,7 @@ func _run() -> void:
 	_check(player.is_on_floor() and player.global_position.y > 600.0 and player.global_position.y < 625.0, "El jugador se apoya en el suelo del nivel 2")
 	_check(player.visual.flip_h, "El jugador mira hacia la izquierda al empezar")
 
-	_check(is_equal_approx(portal.global_position.x, 450.0), "El portal es el espejo del portal del nivel 2")
+	_check(is_equal_approx(portal.global_position.x, 250.0), "El portal es el espejo del portal del nivel 2 (13400 - 13150)")
 	_check(is_equal_approx(portal.global_position.y, 580.0), "El portal mantiene la altura")
 	_check(portal.global_position.x < player.global_position.x, "El recorrido va hacia la izquierda")
 	_check(camera.limit_left == 0 and camera.limit_right == 13400, "La cámara cubre el ancho del nivel 2")

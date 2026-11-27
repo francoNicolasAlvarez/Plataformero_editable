@@ -11,7 +11,9 @@ extends SceneTree
 ##    (niveles con condición de victoria) se comprueba que no lo completa.
 ## 6. Reglas generales de `LevelDesignRules` (2026-11-27): R1 ningún enemigo en
 ##    la primera mitad de la pantalla inicial; R5 ningún pincho suelto sobre
-##    una plataforma (se usa la plataforma con clavos en los bordes).
+##    una plataforma (se usa la plataforma con clavos en los bordes); R6 al
+##    menos una hierba; R7 exactamente un control; R8 avisos de trampas
+##    suficientes; R9 hueco libre sobre el portal y el control.
 ## Ejecutar con:
 ## godot --headless --path . --script res://tests/critical_path_smoke_test.gd
 
@@ -65,6 +67,14 @@ func _check_level(number: int, path: String) -> void:
 	_check(early.is_empty(), "%s: R1 ningún enemigo en la primera mitad de la pantalla inicial %s" % [tag, str(names)])
 	var loose := _loose_spikes_on_platforms(level)
 	_check(loose.is_empty(), "%s: R5 sin pinchos sueltos sobre plataformas %s" % [tag, str(loose)])
+	var herbs := LevelDesignRules.count_in_level(level, "healing_pickups")
+	_check(herbs >= 1, "%s: R6 al menos una hierba curativa (%d)" % [tag, herbs])
+	var flags := LevelDesignRules.count_in_level(level, "checkpoints")
+	_check(flags == 1, "%s: R7 exactamente un control (%d)" % [tag, flags])
+	var short := LevelDesignRules.short_warnings(level)
+	_check(short.is_empty(), "%s: R8 avisos de trampas suficientes %s" % [tag, str(short)])
+	var blocked := LevelDesignRules.blocked_goals(level)
+	_check(blocked.is_empty(), "%s: R9 portal y control despejados %s" % [tag, str(blocked)])
 
 	var camera := level.get_node("Camera") as Camera2D
 	var portal := level.get_node("ExitPortal") as ExitPortal

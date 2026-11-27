@@ -30,7 +30,7 @@ var _slam_time: float = 0.12
 
 
 func _init() -> void:
-	warning_time = 0.7
+	warning_time = 0.8  # R8: golpe pesado, aviso >= 0,8 s (2026-11-27)
 	active_time = 0.6
 	cooldown_time = 1.6
 	auto_cycle = false

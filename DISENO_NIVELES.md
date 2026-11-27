@@ -39,7 +39,8 @@ incumple una regla, la suite falla.
   pantalla (`EnemySenses`). Peligros estáticos y visibles (pinchos, sierras
   con recorrido dibujado) no necesitan aviso.
 - **R9 · Meta despejada**: sobre el portal y sobre el control hay hueco
-  libre para el jugador (ni techo ni plataforma encima a menos de 1,5 J).
+  libre para el jugador (ni techo ni plataforma fija encima a menos de
+  1,5 J = 72 px; las plataformas móviles que pasan por encima no cuentan).
 
 ## 1. Principios
 

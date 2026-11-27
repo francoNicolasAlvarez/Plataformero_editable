@@ -14,11 +14,20 @@ extends RefCounted
 ## R3 Espaciado: huecos entre plataformas >= 1,5x el jugador (PlatformSpacing).
 ## R4 Portal y controles apoyados en suelo y dentro de la cámara
 ##    (critical_path_smoke_test).
-## R5 Trampas legibles: aviso antes de dañar salvo peligros estáticos y
-##    visibles; los clavos sobre plataformas usan `Platform.Kind.SPIKED`
-##    (clavos en los bordes, centro libre), nunca un pincho suelto encima.
+## R5 Los clavos sobre plataformas usan `Platform.Kind.SPIKED` (clavos en los
+##    bordes, centro libre), nunca un pincho suelto encima.
+## R6 Al menos una hierba curativa por nivel. -> `count_in_level()`
+## R7 Exactamente un control (bandera) por nivel. -> `count_in_level()`
+## R8 Toda trampa con ciclo avisa >= 0,4 s antes de dañar (>= 0,8 s si el golpe
+##    es pesado: prensas y catapultas). -> `short_warnings()`
+## R9 Hueco libre (1,5 J) sobre el portal y sobre el control; las plataformas
+##    móviles que pasan por encima no cuentan. -> `blocked_goals()`
 
 const START_SAFE_RADIUS := 160.0
+const MIN_WARNING := 0.4
+const MIN_HEAVY_WARNING := 0.8
+## Hueco libre sobre portal y control: 1,5 J.
+const GOAL_CLEARANCE := 72.0
 
 
 static func start_view(level: Node2D) -> Rect2:
@@ -57,3 +66,69 @@ static func enemies_in_start_half(level: Node2D) -> Array[Node2D]:
 		if node != null and level.is_ancestor_of(node) and half.has_point(node.global_position):
 			found.append(node)
 	return found
+
+
+static func count_in_level(level: Node, group: String) -> int:
+	var total := 0
+	for node in level.get_tree().get_nodes_in_group(group):
+		if level.is_ancestor_of(node):
+			total += 1
+	return total
+
+
+static func is_heavy_hazard(hazard: Hazard) -> bool:
+	return hazard is CrusherTrap or hazard is Catapult
+
+
+static func short_warnings(level: Node) -> Array[String]:
+	## R8: trampas con ciclo cuyo aviso es demasiado corto.
+	var found: Array[String] = []
+	for node in level.get_tree().get_nodes_in_group("hazards"):
+		var hazard := node as Hazard
+		if hazard == null or not level.is_ancestor_of(hazard):
+			continue
+		var minimum := MIN_HEAVY_WARNING if is_heavy_hazard(hazard) else MIN_WARNING
+		if hazard.warning_time < minimum - 0.001:
+			found.append("%s %.2f s" % [hazard.name, hazard.warning_time])
+	return found
+
+
+static func blocked_goals(level: Node2D) -> Array[String]:
+	## R9: portal y controles con geometría fija a menos de GOAL_CLEARANCE por
+	## encima (en gravedad invertida, por debajo). Se ignoran cuerpos móviles.
+	var found: Array[String] = []
+	var player := level.get_node_or_null("Player") as Player
+	var up := 1.0 if player != null and player.inverted_gravity else -1.0
+	var goals: Array[Node2D] = []
+	var portal := level.get_node_or_null("ExitPortal") as Node2D
+	if portal != null:
+		goals.append(portal)
+	for node in level.get_tree().get_nodes_in_group("checkpoints"):
+		if level.is_ancestor_of(node):
+			goals.append(node as Node2D)
+	var space := level.get_world_2d().direct_space_state
+	for goal in goals:
+		var from := goal.global_position
+		var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0.0, GOAL_CLEARANCE * up), 1)
+		var excluded: Array[RID] = []
+		for _attempt in 8:
+			query.exclude = excluded
+			var hit := space.intersect_ray(query)
+			if hit.is_empty():
+				break
+			var collider := hit["collider"] as Node
+			if _is_moving_body(collider):
+				excluded.append(hit["rid"])
+				continue
+			found.append("%s (%s a %d px)" % [goal.name, collider.name, int(absf(float(hit["position"].y) - from.y))])
+			break
+	return found
+
+
+static func _is_moving_body(node: Node) -> bool:
+	var script := node.get_script() as Script
+	if script != null and script.resource_path.ends_with("moving_platform.gd"):
+		return true
+	if node is Platform:
+		return (node as Platform).is_moving()
+	return node is AnimatableBody2D and not node is Platform and not node is Drawbridge

@@ -1729,3 +1729,27 @@ se añaden al final con el número siguiente.
     - **Ejecutable** re-exportado en local (`dist/PlataformasRoguelite.exe`,
       30 niveles, arranca sin errores); `dist/` pasa a `.gitignore` (este
       repositorio nunca lo tuvo; el README decía lo contrario).
+
+93. **Reglas R6-R9, nivel 1 sin duplicados e integración continua
+    (2026-11-27)**. Rollback previo:
+    `git reset --hard rollback/2026-11-27-12-antes-reglas-ci`.
+    - **Reglas nuevas** en `LevelDesignRules` y `DISENO_NIVELES.md`: R6 al menos
+      una hierba (`count_in_level`), R7 exactamente un control, R8 aviso de
+      trampas con ciclo >= 0,4 s y >= 0,8 s en las pesadas
+      (`short_warnings`; prensas y catapultas) y R9 portal y control sin
+      geometría fija a menos de 72 px por encima (`blocked_goals`; ignora
+      plataformas móviles). `critical_path_smoke_test` las comprueba en los
+      30 niveles (389 comprobaciones).
+    - **Bug del nivel 1**: el nodo `LevelOneExtension` de la escena horneada
+      volvía a construir todo su contenido al arrancar, así que el nivel tenía
+      83 enemigos en vez de 43 (pares superpuestos), 16 hierbas en vez de 9,
+      430 pinchos en vez de 224, dos controles y ~10000 nodos en vez de ~5700.
+      `level_one_extension.gd` ya no construye nada si el nivel está horneado.
+      Los demás niveles no estaban afectados.
+    - **Ajustes para R8/R9**: aviso de las prensas 0,7 -> 0,8 s (script y las
+      17 prensas de las escenas 22, 23 y 25); portal del nivel 2 de x=12950 a
+      13150 y del 8 de 450 a 250 (el último peldaño cruzaba el portal);
+      control del nivel 22 de x=1100 a 820 (quedaba bajo un escalón).
+    - **Integración continua**: `.github/workflows/tests.yml` (Godot 4.7.2
+      Linux, importa y corre `tools/run_tests.sh`, runner de bash con un
+      reintento por test). Sin verificar en GitHub hasta el primer push.

@@ -58,8 +58,9 @@ Motor (no está en el PATH):
   `--headless --path . --export-release "Windows Desktop"` → `dist/PlataformasRoguelite.exe`
   (PCK embebido, ~110 MB; `dist/` no se versiona). El desbloqueo de pruebas
   se apaga solo en el exportado.
-- **Integración continua**: `.github/workflows/tests.yml` corre la suite en
-  Linux headless en cada push.
+- **Integración continua**: `.github/workflows/tests.yml` descarga Godot
+  4.7.2 para Linux y corre la suite con `tools/run_tests.sh` en cada push y
+  pull request (en Linux/macOS: `GODOT=/ruta/godot tools/run_tests.sh [filtro]`).
 
 ## 3. Reglas de juego vigentes
 

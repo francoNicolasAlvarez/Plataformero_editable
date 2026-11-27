@@ -28,6 +28,11 @@ func _ready() -> void:
 	var level := get_parent()
 	if level != null and int(level.get("level_variant")) != 1:
 		return
+	# Corrección (2026-11-27): en la escena horneada todo el contenido ya está
+	# guardado; volver a construirlo duplicaba secciones, enemigos, hierbas,
+	# nubes y el control del nivel 1.
+	if level != null and bool(level.get("baked")):
+		return
 	_build()
 
 

@@ -1,0 +1,33 @@
+# Suite de smoke tests headless en cada push y pull request (2026-11-27).
+# Descarga Godot 4.7.2 para Linux, importa el proyecto (regenera .godot/, que
+# no se versiona) y ejecuta todos los tests con tools/run_tests.sh.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GODOT_VERSION: 4.7.2-stable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Descargar Godot
+        run: |
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}_linux.x86_64" godot
+          chmod +x godot
+          ./godot --version
+
+      - name: Importar el proyecto
+        run: ./godot --headless --path . --import || true
+
+      - name: Ejecutar la suite
+        run: GODOT="$PWD/godot" bash tools/run_tests.sh
