@@ -12,6 +12,7 @@ Reglas:
 - Percepción: usa `EnemySenses.player(self)` y empieza un ataque solo con `EnemySenses.can_engage(...)` (en rango y en pantalla). Si el enfriamiento se agotó fuera de rango, el aviso se muestra igualmente antes de atacar.
 - Todo ataque: anticipación >= 0,4 s (>= 0,8 s si es pesado) con dos canales (forma + color o sonido), fase activa y recuperación; parpadeos <= 3 Hz; reinicio en `TestLevel._reset_hazards`.
 - Diseño (GUIA_DISENO_VISUAL.md): silueta propia reconocible a 48 px; angular = daño, redondeado = pisable; rojo/naranja = daño, azul/cian = magia; no depender solo del color. Fija en un test los parámetros visuales clave.
+- Regla general al crear enemigos: lejos del punto de inicio (R1 + R2, `LevelDesignRules.start_violations()`).
 - Cada enemigo o trampa nuevo tiene su escena en scenes/enemies o scenes/world (arrastrable en el editor) y su smoke test.
 
 Siempre:

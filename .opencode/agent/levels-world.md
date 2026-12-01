@@ -14,7 +14,7 @@ Reglas generales R1-R9 (DISENO_NIVELES.md sección 0, `LevelDesignRules`, compro
 - R2 salida apoyada y sin enemigos a < 160 px. R3 espaciado PlatformSpacing (en diagonal basta un hueco). R4 portal y control apoyados, dentro de la cámara, escena siguiente existente.
 - R5 clavos sobre plataformas = Platform.Kind.SPIKED; pinchos sueltos solo sobre el suelo.
 - R6 al menos una hierba curativa. R7 exactamente un control (bandera). R8 avisos de trampas >= 0,4 s. R9 hueco libre sobre el portal y el control.
-- Al recolocar enemigos: respeta R1, R2 y 200 px entre enemigos; si no caben, quítalos y dilo.
+- Al crear o recolocar enemigos: respeta R1, R2 (`start_violations()`, avisa al hornear y en el editor) y 200 px entre enemigos; si no caben, quítalos y dilo.
 
 Diseño (GUIA_DISENO_VISUAL.md): una apariencia = un comportamiento; plataformas claras con remate sobre fondo apagado; portal, control, hierba y llaves legibles también a oscuras (DarkZone dibuja balizas); marca el impacto antes de que caiga algo. Trampas y objetos apoyados se dibujan detrás del suelo (`DrawLayers`).
 

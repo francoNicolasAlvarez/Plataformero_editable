@@ -9,6 +9,8 @@ extends RefCounted
 ##    portal está a la derecha, la derecha si el nivel va hacia la izquierda).
 ##    Así el jugador ve el nivel antes de que nada pueda atacarle.
 ##    -> `enemies_in_start_half()`, comprobada en critical_path_smoke_test.
+##    Es la regla general al crear enemigos (junto con R2): `start_violations()`
+##    avisa al hornear un nivel y al ejecutarlo desde el editor.
 ## R2 Salida segura: el jugador nace apoyado y sin enemigos a < 160 px
 ##    (critical_path_smoke_test).
 ## R3 Espaciado: huecos entre plataformas >= 1,5x el jugador (PlatformSpacing).
@@ -66,6 +68,25 @@ static func enemies_in_start_half(level: Node2D) -> Array[Node2D]:
 		if node != null and level.is_ancestor_of(node) and half.has_point(node.global_position):
 			found.append(node)
 	return found
+
+
+static func start_violations(level: Node2D) -> Array[String]:
+	## Regla general al CREAR enemigos (2026-12-01): R1 + R2 juntas. Devuelve un
+	## texto por enemigo demasiado cerca del punto de inicio (vacía = bien).
+	## La usan critical_path_smoke_test, tools/bake_levels.gd (aviso al hornear)
+	## y TestLevel al ejecutar desde el editor (aviso en la consola).
+	var problems: Array[String] = []
+	var player := level.get_node_or_null("Player") as Node2D
+	if player == null:
+		return problems
+	var start: Vector2 = level.get_meta("start_point", player.global_position)
+	for enemy in level.get_tree().get_nodes_in_group("enemies"):
+		var node := enemy as Node2D
+		if node != null and level.is_ancestor_of(node) and node.global_position.distance_to(start) < START_SAFE_RADIUS:
+			problems.append("R2 %s a %d px del inicio" % [node.name, int(node.global_position.distance_to(start))])
+	for node in enemies_in_start_half(level):
+		problems.append("R1 %s en la primera mitad de la pantalla inicial (x=%d)" % [node.name, int(node.global_position.x)])
+	return problems
 
 
 static func count_in_level(level: Node, group: String) -> int:

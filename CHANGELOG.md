@@ -1765,3 +1765,20 @@ se añaden al final con el número siguiente.
       plataforma flotante que no tenía enemigo (97 enemigos en total). La
       primera plataforma (x=850) queda sin enemigo porque está en la primera
       mitad de la pantalla inicial (R1).
+
+95. **Portal sin golpes, arqueros en el suelo del nivel 1 y regla general de
+    enemigos lejos del inicio (2026-12-01)**. Rollback previo:
+    `git reset --hard rollback/2026-12-01-02-antes-portal-arqueros-n1`.
+    - **Tras cruzar el portal** los enemigos seguían golpeando (sin matar)
+      durante los 2 s de transición. Ahora `Player.goal_reached` anula todo
+      golpe y `TestLevel._freeze_level()` desactiva enemigos, proyectiles y
+      trampas (se quedan quietos y sin colisión). Lo comprueba
+      `exit_smoke_test`.
+    - **Nivel 1**: 8 arqueros nuevos en el suelo (`GroundArcher1..8`),
+      repartidos cada ~2800 px entre x=1500 y 21000; algunos se desplazan
+      hasta 300 px para no quedar a menos de 260 px de otro enemigo del suelo
+      (x = 1860, 4216, 7121, 10117, 12343, 15319, 18244, 20670).
+    - **Regla general**: `LevelDesignRules.start_violations()` (R1 + R2) se
+      usa en `critical_path_smoke_test`, avisa con `[AVISO]` en
+      `tools/bake_levels.gd` y con un warning al ejecutar un nivel desde el
+      editor.

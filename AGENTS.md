@@ -185,6 +185,11 @@ objetos apoyados -1 (su base queda tapada), suelo/plataformas/jugador/enemigos 0
   bug del test.
 - Niveles: cumplir las reglas R1-R9 de `DISENO_NIVELES.md` (las comprueba
   `critical_path_smoke_test`) y editar la escena horneada, no el generador.
+  Regla general al crear enemigos: lejos del punto de inicio (R1 + R2,
+  `LevelDesignRules.start_violations()`; avisa también al hornear y en el
+  editor).
+- Al cruzar el portal el nivel se congela (`TestLevel._freeze_level`:
+  enemigos, proyectiles y trampas) y `Player.goal_reached` anula los golpes.
 - Trampas conocidas: Area2D tarda 3-4 frames en detectar tras teletransportar;
   usar `is_instance_valid` con nodos liberados; las lambdas capturan números
   por valor; `set_deferred` de colisiones exige esperar un frame; al parchear

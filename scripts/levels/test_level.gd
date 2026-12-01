@@ -140,6 +140,7 @@ func _ready() -> void:
 	_respawn_point = player.global_position
 	# Punto de inicio del nivel: lo lee TeleportTrap.
 	set_meta("start_point", player.global_position)
+	_warn_enemies_near_start.call_deferred()
 	player.health.died.connect(_on_player_died)
 	player.health.health_changed.connect(_on_health_changed)
 	player.health.damaged.connect(_on_player_damaged)
@@ -752,6 +753,8 @@ func _on_portal_reached() -> void:
 	_time_left = _timer.remaining
 	player.set_physics_process(false)
 	player.velocity = Vector2.ZERO
+	player.goal_reached = true
+	_freeze_level()
 	var elapsed := _timer.elapsed
 	var medal := _current_medal()
 	_account_time(elapsed)
@@ -770,6 +773,32 @@ func _on_portal_reached() -> void:
 
 	await get_tree().create_timer(2.0).timeout
 	await _fade_to_scene(RESULTS_PATH)
+
+
+func _warn_enemies_near_start() -> void:
+	## Regla general de enemigos (2026-12-01): al ejecutar desde el editor se
+	## avisa en la consola si algún enemigo incumple R1/R2 (lejos del inicio).
+	if not OS.has_feature("editor") or DisplayServer.get_name() == "headless":
+		return
+	for _frame in 5:
+		await get_tree().physics_frame
+	if not is_inside_tree():
+		return
+	for problem in LevelDesignRules.start_violations(self):
+		push_warning("%s: %s" % [level_name, problem])
+
+
+## Al cruzar el portal (2026-12-01) todo lo que puede golpear se queda quieto:
+## enemigos, proyectiles y trampas dejan de procesarse (y sus colisiones se
+## retiran, `disable_mode` por defecto) durante la transición a resultados.
+const FROZEN_ON_GOAL := ["enemies", "enemy_projectiles", "hazards"]
+
+
+func _freeze_level() -> void:
+	for group in FROZEN_ON_GOAL:
+		for node in get_tree().get_nodes_in_group(group):
+			if is_ancestor_of(node):
+				node.process_mode = Node.PROCESS_MODE_DISABLED
 
 
 func _account_time(elapsed: float) -> void:

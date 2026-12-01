@@ -52,6 +52,16 @@ func _run() -> void:
 	_check(SaveGame.get_best_time(1) > 0.0, "El resultado guarda el mejor tiempo")
 	_check(SaveGame.is_level_completed(1), "El resultado marca el nivel como completado")
 
+	# Tras cruzar el portal (2026-12-01): ni golpes ni enemigos en movimiento.
+	var hearts_before := player.health.current_health
+	player.take_damage(1, null)
+	_check(player.health.current_health == hearts_before, "Tras cruzar el portal el jugador ya no recibe golpes")
+	var moving := 0
+	for enemy in get_nodes_in_group("enemies"):
+		if level.is_ancestor_of(enemy) and (enemy as Node).can_process():
+			moving += 1
+	_check(moving == 0, "Tras cruzar el portal los enemigos se quedan quietos (%d activos)" % moving)
+
 	print("")
 	print("Comprobaciones: %d | Fallos: %d" % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)

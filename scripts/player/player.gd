@@ -51,6 +51,9 @@ var _fall_speed: float = 0.0
 var _gravity_sign: float = 1.0
 var _invulnerability_left: float = 0.0
 var _is_dead: bool = false
+## Meta alcanzada (2026-12-01): tras cruzar el portal el jugador ya no recibe
+## golpes (antes los enemigos seguían "golpeando" durante la transición).
+var goal_reached: bool = false
 var _dash_time_left: float = 0.0
 var _dash_cooldown_left: float = 0.0
 ## Intangibilidad (2026-11-19): durante el impulso y un instante después el
@@ -416,7 +419,7 @@ func teleport_to(target: Vector2) -> void:
 
 
 func take_damage(amount: int, source: Node = null) -> void:
-	if _is_dead or _invulnerability_left > 0.0 or amount <= 0:
+	if _is_dead or goal_reached or _invulnerability_left > 0.0 or amount <= 0:
 		return
 	# Durante el impulso se atraviesan enemigos y proyectiles (no trampas).
 	if is_intangible() and _is_dash_ignored_source(source):

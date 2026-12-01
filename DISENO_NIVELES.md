@@ -22,6 +22,11 @@ incumple una regla, la suite falla.
   centro de la pantalla) eso incluye la mitad que queda detrás de él.
 - **R2 · Salida segura**: el jugador nace apoyado y ningún enemigo nace a
   menos de 160 px de él.
+- **R1 + R2 son la regla general al crear o colocar CUALQUIER enemigo**
+  (2026-12-01): lejos del punto de inicio. `LevelDesignRules.start_violations()`
+  las comprueba juntas; además de la suite, avisa con `[AVISO]` al hornear un
+  nivel (`tools/bake_levels.gd`) y con un warning en la consola al ejecutar un
+  nivel desde el editor (F5/F6), para detectarlo mientras se edita.
 - **R3 · Espaciado**: huecos entre plataformas >= 1,5x el jugador (45 px en
   horizontal, 72 px en vertical); en diagonal basta con uno (`PlatformSpacing`).
 - **R4 · Meta alcanzable**: portal y controles apoyados en suelo, dentro de la
