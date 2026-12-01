@@ -1814,3 +1814,10 @@ se añaden al final con el número siguiente.
       (2050, -280); cámara `limit_top` -840; ruta y medallas recalculadas.
       Se horneó sobre la escena existente (sus ediciones se conservan) y
       `level_twentytwo_layout.gd` se actualizó a `FLOOR_COUNT = 7`.
+
+97. **Mínimo de 30 s al activar un control (2026-12-01)**. Rollback previo:
+    `git reset --hard rollback/2026-12-01-04-antes-minimo-30s-control`.
+    - Si al activar un control la cuenta regresiva está por debajo de 30 s,
+      sube a 30 s (`TestLevel.CHECKPOINT_MIN_TIME`). Ese valor es también el
+      que se restaura al reaparecer. El tiempo real (`elapsed`) y la medalla no
+      cambian. `checkpoint_smoke_test` lo comprueba.

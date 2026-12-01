@@ -34,9 +34,12 @@ func _run() -> void:
 	await _wait_physics(2)
 	_check(player.health.current_health == 2, "El jugador recibe daño antes del control")
 
+	level._timer.set_remaining(12.0)
 	player.global_position = checkpoint.global_position
 	await _wait_physics(10)
 	_check(checkpoint.is_active, "Pisar la bandera activa el control")
+	_check(level._timer.remaining >= 29.0 and level._timer.remaining <= 30.0,
+		"Con menos de 30 s, el control sube la cuenta a 30 s (%.1f)" % level._timer.remaining)
 	_check(player.health.current_health == 3, "El control cura toda la vida")
 	var rest_banner: Label = level.get_node_or_null("HUD/CheckpointBanner")
 	_check(rest_banner != null and rest_banner.text.contains("DESCANSO"),
@@ -44,7 +47,7 @@ func _run() -> void:
 
 	await _wait_physics(70)
 	var banked: float = level._respawn_time_left
-	_check(banked < level._timer.limit and banked > level._timer.limit - 10.0, "El control guarda el tiempo sobrante (%.1f s)" % banked)
+	_check(banked <= 30.0 and banked > 20.0, "El control guarda el tiempo sobrante, ya subido a 30 s (%.1f s)" % banked)
 	level._timer.set_remaining(12.0)
 	player.take_damage(9999)
 	await _wait_until_alive(player)

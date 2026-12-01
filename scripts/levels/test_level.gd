@@ -719,6 +719,12 @@ func _respawn_player() -> void:
 
 func _on_checkpoint_activated(checkpoint: Checkpoint) -> void:
 	_respawn_point = checkpoint.global_position
+	# Regla (2026-12-01): si al llegar al control quedan menos de 30 s, la cuenta
+	# regresiva sube a 30 s (el tiempo real de la medalla no cambia).
+	if _timer.remaining < CHECKPOINT_MIN_TIME:
+		_timer.set_remaining(CHECKPOINT_MIN_TIME)
+		_time_left = _timer.remaining
+		_update_timer_label()
 	_respawn_time_left = _timer.remaining
 	SaveGame.set_level(level_variant)
 	_show_checkpoint_banner()
@@ -797,6 +803,8 @@ func _warn_enemies_near_start() -> void:
 ## enemigos, proyectiles y trampas dejan de procesarse (y sus colisiones se
 ## retiran, `disable_mode` por defecto) durante la transición a resultados.
 const FROZEN_ON_GOAL := ["enemies", "enemy_projectiles", "hazards"]
+## Mínimo de cuenta regresiva al activar un control (2026-12-01).
+const CHECKPOINT_MIN_TIME := 30.0
 
 
 func _freeze_level() -> void:

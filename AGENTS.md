@@ -70,7 +70,7 @@ Motor (no está en el PATH):
 | Invulnerabilidad tras golpe | 0,5 s (`PlayerStats.invulnerability_time`) |
 | Vidas por nivel | 3. Al morir se reaparece en el último control con vida completa |
 | Reaparecer | Enemigos, proyectiles, trampas y objetos sujetables vuelven a su estado inicial al morir y otra vez al reaparecer (`_reset_hazards`). Los enemigos derrotados (zona 6) siguen derrotados |
-| Cronómetro | 70 s por nivel. Al reaparecer vuelve al tiempo que quedaba al activar el control (sin control: límite completo). El tiempo real (`elapsed`) sigue contando y decide la medalla |
+| Cronómetro | 70 s por nivel. Al activar un control, si quedan menos de 30 s la cuenta sube a 30 s. Al reaparecer vuelve al tiempo que quedaba al activar el control (sin control: límite completo). El tiempo real (`elapsed`) sigue contando y decide la medalla |
 | Sin vidas | Pantalla de muerte: reintentar nivel / empezar la zona / volver a la zona 1 / menú / salir |
 | Tiempo agotado | Vuelve al nivel 1 |
 | Medallas | Oro / plata calculadas por longitud de ruta (`MedalRules.thresholds_for_route`); bronce = 70 s |
