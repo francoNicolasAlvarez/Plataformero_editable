@@ -1753,3 +1753,15 @@ se añaden al final con el número siguiente.
     - **Integración continua**: `.github/workflows/tests.yml` (Godot 4.7.2
       Linux, importa y corre `tools/run_tests.sh`, runner de bash con un
       reintento por test). Sin verificar en GitHub hasta el primer push.
+
+94. **Barra de progreso del nivel 8 y un enemigo por plataforma en el nivel 1
+    (2026-12-01)**
+    - **Progreso en niveles hacia la izquierda**: sin ruta definida, la barra
+      medía el avance como `x - inicio` hacia la derecha, así que en el nivel
+      8 (va de derecha a izquierda) se quedaba en 0 %. `_update_progress_bar`
+      usa ahora el signo de `portal.x - inicio`. `level_eight_smoke_test`
+      comprueba que a mitad de camino marca ~50 %.
+    - **Nivel 1**: 53 caminantes nuevos (`PlatformWalker2..54`), uno en cada
+      plataforma flotante que no tenía enemigo (97 enemigos en total). La
+      primera plataforma (x=850) queda sin enemigo porque está en la primera
+      mitad de la pantalla inicial (R1).

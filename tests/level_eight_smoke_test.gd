@@ -103,6 +103,14 @@ func _run() -> void:
 	_check(player.velocity.x > 20.0, "Pulsar izquierda mueve al jugador hacia la derecha")
 	Input.action_release("move_left")
 
+	# Barra de progreso en un nivel que va hacia la izquierda (2026-12-01).
+	var start_x: float = level.get_meta("start_point").x
+	player.global_position = Vector2((start_x + portal.global_position.x) * 0.5, 560.0)
+	player.velocity = Vector2.ZERO
+	await _wait_physics(3)
+	var progress: float = level.progress_bar.value
+	_check(progress > 40.0 and progress < 60.0, "La barra de progreso avanza hacia la izquierda (mitad = %d%%)" % roundi(progress))
+
 	print("")
 	print("Comprobaciones: %d | Fallos: %d" % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)

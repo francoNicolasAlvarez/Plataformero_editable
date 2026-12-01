@@ -533,8 +533,12 @@ func _update_progress_bar() -> void:
 	if _route_length > 0.0:
 		progress_bar.value = route_progress(player.global_position) * 100.0
 	else:
-		var total_distance := maxf(1.0, portal.global_position.x - _progress_start_x)
-		var travelled := player.global_position.x - _progress_start_x
+		# Sin ruta: avance horizontal hacia el portal. Se usa el signo del
+		# recorrido para los niveles que van hacia la izquierda (nivel 8,
+		# controles espejo; 2026-12-01: antes la barra se quedaba en 0 %).
+		var direction := signf(portal.global_position.x - _progress_start_x)
+		var total_distance := maxf(1.0, absf(portal.global_position.x - _progress_start_x))
+		var travelled := (player.global_position.x - _progress_start_x) * direction
 		progress_bar.value = clampf(travelled / total_distance * 100.0, 0.0, 100.0)
 	progress_label.text = "PROGRESO DE NIVEL  %d%%" % roundi(progress_bar.value)
 
