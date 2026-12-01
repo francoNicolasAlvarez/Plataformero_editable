@@ -29,3 +29,15 @@ static func low_gravity(player: Player, gravity_factor: float = 0.5, jump_factor
 	stats.max_fall_speed *= 0.75
 	player.stats = stats
 
+
+
+## Un solo golpe (2026-12-01, mundo 7): la vida máxima del jugador es 1; cualquier
+## golpe lo derrota y las hierbas no sirven. Los puntos de control y reaparecer
+## devuelven esa única vida. Se aplica sobre el componente de vida del jugador
+## (no toca el recurso compartido de estadísticas).
+static func one_hit(player: Player) -> void:
+	if player == null:
+		return
+	player.one_hit = true
+	player.health.max_health = 1
+	player.health.reset()

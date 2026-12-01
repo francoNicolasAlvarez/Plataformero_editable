@@ -54,6 +54,11 @@ const IMPLEMENTED_LEVELS := {
 	28: {"name": "MAZMORRA", "mood": "MAZMORRA", "path": "res://scenes/levels/level_twentyeight.tscn"},
 	29: {"name": "CATAPULTAS", "mood": "CATAPULTAS", "path": "res://scenes/levels/level_twentynine.tscn"},
 	30: {"name": "SALA DEL TRONO", "mood": "SALA DEL TRONO", "path": "res://scenes/levels/level_thirty.tscn"},
+	31: {"name": "LÁSERES", "mood": "LÁSERES", "path": "res://scenes/levels/level_thirtyone.tscn"},
+	32: {"name": "PORTALES", "mood": "PORTALES", "path": "res://scenes/levels/level_thirtytwo.tscn"},
+	33: {"name": "GRAVEDAD", "mood": "GRAVEDAD", "path": "res://scenes/levels/level_thirtythree.tscn"},
+	34: {"name": "CORTOCIRCUITO", "mood": "CORTOCIRCUITO", "path": "res://scenes/levels/level_thirtyfour.tscn"},
+	35: {"name": "NÚCLEO", "mood": "NÚCLEO", "path": "res://scenes/levels/level_thirtyfive.tscn"},
 }
 
 static var _worlds: Array[WorldConfig] = []

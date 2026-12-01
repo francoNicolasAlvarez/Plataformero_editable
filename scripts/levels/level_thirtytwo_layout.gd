@@ -1,0 +1,29 @@
+class_name LevelThirtytwoLayout
+extends RefCounted
+## Nivel 32 (2026-12-01): "PORTALES" (7-2). Presenta los portales enlazados:
+## muros de 460 px que solo se pasan por el par de portales y fosos de 470 px
+## que también se cruzan con una isla intermedia (el portal es el atajo). Con
+## torretas, drones, láseres y suelo eléctrico en los tramos intermedios.
+## 14 500 px, 12 segmentos.
+
+const WIDTH := 14500.0
+const G := LabKit.GROUND
+const FIRST_X := 1250.0
+const KINDS := ["wall_portal", "turret", "pit_portal", "drone", "wall_portal", "fences", "rest", "pit_portal", "electric", "wall_portal", "turret", "pit_portal"]
+const CHECKPOINT_SLOT := 6
+const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)
+
+
+static func route() -> PackedVector2Array:
+	return PackedVector2Array([Vector2(150.0, G - 24.0), Vector2(PORTAL_POSITION.x, G - 24.0)])
+
+
+static func build(level: Node2D) -> void:
+	var world := LabKit.start(level, "LevelThirtytwoGenerated", WIDTH)
+	var gaps := LabKit.sequence(world, KINDS, FIRST_X, "Warp", 1)
+	LabKit.ground_with_gaps(world, WIDTH, gaps)
+	LabKit.fillers(world, KINDS, FIRST_X, "Warp", CHECKPOINT_SLOT)
+	LevelKit.checkpoint(world, FIRST_X + LabKit.SLOT * float(CHECKPOINT_SLOT) + 525.0, G)
+	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 3.0 + 150.0, G)
+	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 9.0 + 150.0, G)
+	LabKit.finish(level, world, WIDTH, Vector2(150.0, G - 30.0), PORTAL_POSITION, route())

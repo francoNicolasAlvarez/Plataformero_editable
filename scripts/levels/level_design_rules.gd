@@ -18,7 +18,8 @@ extends RefCounted
 ##    (critical_path_smoke_test).
 ## R5 Los clavos sobre plataformas usan `Platform.Kind.SPIKED` (clavos en los
 ##    bordes, centro libre), nunca un pincho suelto encima.
-## R6 Al menos una hierba curativa por nivel. -> `count_in_level()`
+## R6 Al menos una hierba curativa por nivel (salvo el nivel 35, de un solo
+##    golpe, donde no sirven). -> `count_in_level()`, `min_herbs()`
 ## R7 Exactamente un control (bandera) por nivel, salvo los niveles de
 ##    `NO_CHECKPOINT_LEVELS` (6-3 y 6-4, sin control desde 2026-12-01).
 ##    -> `count_in_level()`, `expected_checkpoints()`
@@ -115,6 +116,11 @@ static func enemy_spawn_violations(level: Node2D) -> Array[String]:
 
 ## Niveles sin punto de control por diseño (2026-12-01): 28 (6-3) y 29 (6-4).
 const NO_CHECKPOINT_LEVELS := [28, 29]
+
+
+## Hierbas mínimas del nivel `number` (R6): 0 en el nivel de un solo golpe.
+static func min_herbs(number: int) -> int:
+	return 0 if number == 35 else 1
 
 
 ## Controles que debe tener el nivel `number` (R7).

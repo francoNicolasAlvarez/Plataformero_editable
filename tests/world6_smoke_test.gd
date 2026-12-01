@@ -75,7 +75,7 @@ func _test_registry() -> void:
 		_check(level.next_level_path == LevelRegistry.scene_path_for(number + 1), "%d encadena con %d" % [number, number + 1])
 		await _unload(level)
 	var last := await _load(30)
-	_check(last.next_level_path == "res://scenes/ui/game_complete.tscn", "30 termina en la pantalla final")
+	_check(last.next_level_path == "res://scenes/levels/level_thirtyone.tscn", "30 lleva al laboratorio (31)")
 	await _unload(last)
 
 

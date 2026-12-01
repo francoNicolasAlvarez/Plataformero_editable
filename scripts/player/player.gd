@@ -33,6 +33,9 @@ var updraft_accel: float = 0.0
 ## altura de salto que le da un resorte.
 var held_item: GrabItem = null
 var jump_height_scale: float = 1.0
+## Regla de un solo golpe (2026-12-01, nivel 35): la vida máxima es 1. Es una
+## propiedad de la raíz para que la escena horneada la conserve.
+@export var one_hit: bool = false
 
 @onready var visual: AnimatedSprite2D = $Visual/AnimatedSprite2D
 @onready var visual_root: Node2D = $Visual
@@ -79,6 +82,9 @@ func _ready() -> void:
 
 	configure_gravity()
 	configure_controls()
+	if one_hit:
+		health.max_health = 1
+		health.reset()
 
 	health.died.connect(_on_health_died)
 	visual.flip_h = _facing < 0

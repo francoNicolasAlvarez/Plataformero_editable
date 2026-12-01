@@ -128,6 +128,16 @@ func _ready() -> void:
 		_prepare_level_twentynine()
 	elif level_variant == 30:
 		_prepare_level_thirty()
+	elif level_variant == 31:
+		_prepare_level_thirtyone()
+	elif level_variant == 32:
+		_prepare_level_thirtytwo()
+	elif level_variant == 33:
+		_prepare_level_thirtythree()
+	elif level_variant == 34:
+		_prepare_level_thirtyfour()
+	elif level_variant == 35:
+		_prepare_level_thirtyfive()
 
 	_apply_run_variation()
 	_decorate_base_hills()
@@ -422,6 +432,26 @@ func _prepare_level_twentynine() -> void:
 func _prepare_level_thirty() -> void:
 	_clear_base_content()
 	LevelThirtyLayout.build(self)
+
+func _prepare_level_thirtyone() -> void:
+	_clear_base_content()
+	LevelThirtyoneLayout.build(self)
+
+func _prepare_level_thirtytwo() -> void:
+	_clear_base_content()
+	LevelThirtytwoLayout.build(self)
+
+func _prepare_level_thirtythree() -> void:
+	_clear_base_content()
+	LevelThirtythreeLayout.build(self)
+
+func _prepare_level_thirtyfour() -> void:
+	_clear_base_content()
+	LevelThirtyfourLayout.build(self)
+
+func _prepare_level_thirtyfive() -> void:
+	_clear_base_content()
+	LevelThirtyfiveLayout.build(self)
 
 
 func _clear_base_content() -> void:

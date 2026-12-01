@@ -65,7 +65,7 @@ func _check_level(number: int, path: String) -> void:
 	var loose := _loose_spikes_on_platforms(level)
 	_check(loose.is_empty(), "%s: R5 sin pinchos sueltos sobre plataformas %s" % [tag, str(loose)])
 	var herbs := LevelDesignRules.count_in_level(level, "healing_pickups")
-	_check(herbs >= 1, "%s: R6 al menos una hierba curativa (%d)" % [tag, herbs])
+	_check(herbs >= LevelDesignRules.min_herbs(number), "%s: R6 hierbas curativas (%d)" % [tag, herbs])
 	var flags := LevelDesignRules.count_in_level(level, "checkpoints")
 	_check(flags == LevelDesignRules.expected_checkpoints(number), "%s: R7 controles esperados (%d)" % [tag, flags])
 	var short := LevelDesignRules.short_warnings(level)
