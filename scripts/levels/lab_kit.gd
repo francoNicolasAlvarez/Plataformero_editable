@@ -156,16 +156,18 @@ static func panel(world: Node2D, center: Vector2, size: Vector2, node_name: Stri
 # --- Segmentos (x0 = inicio de la ranura de SLOT px) --------------------------
 
 ## Dos láseres verticales desfasados con un descanso entre ellos.
-static func spikes(world: Node2D, x: float, count: int) -> void:
-	for index in count:
-		LevelKit.spike(world, x + 46.0 * float(index), GROUND)
+## Un pincho suelto (140 px de ancho: se salta de una vez) centrado en `x`.
+## `count` se conserva por compatibilidad pero solo se coloca uno: varios
+## juntos formaban una franja casi imposible de saltar.
+static func spikes(world: Node2D, x: float, _count: int = 1) -> void:
+	LevelKit.spike(world, x, GROUND)
 
 
 static func seg_gate(world: Node2D, x0: float, tag: String, tier: int) -> void:
 	spikes(world, x0 + 60.0, 3)
 	laser_v(world, x0 + 250.0, EMITTER_Y, GROUND, "%sGateA" % tag, 0.0, tier)
 	laser_v(world, x0 + 700.0, EMITTER_Y, GROUND, "%sGateB" % tag, 1.9, tier)
-	spikes(world, x0 + 850.0, 3)
+	spikes(world, x0 + 475.0, 1)
 
 
 ## Alterna vallas bajas (hay que saltarlas) y láseres de techo (no hay que
@@ -182,7 +184,8 @@ static func seg_turret(world: Node2D, x0: float, tag: String, tier: int) -> void
 	spikes(world, x0 + 60.0, 3)
 	panel(world, Vector2(x0 + 640.0, GROUND - 170.0 + 12.0), Vector2(240.0, 24.0), "%sTurretLedge" % tag)
 	turret(world, "%sTurret" % tag, x0 + 700.0, GROUND - 170.0)
-	spikes(world, x0 + 860.0, 3)
+	spikes(world, x0 + 780.0, 3)
+	LevelKit.saw(world, Vector2(x0 + 480.0, GROUND - 30.0), 40.0, 1.4).name = "%sSaw" % tag
 	if tier >= 2:
 		laser_v(world, x0 + 240.0, GROUND - 100.0, GROUND, "%sTurretFence" % tag, 0.8, tier)
 	panel(world, Vector2(x0 + 330.0, GROUND - 130.0 + 12.0), Vector2(150.0, 24.0), "%sCover" % tag)
@@ -203,7 +206,6 @@ static func seg_drone(world: Node2D, x0: float, tag: String, tier: int) -> void:
 static func seg_electric(world: Node2D, x0: float, tag: String, tier: int) -> void:
 	var left := x0 + 200.0
 	spikes(world, x0 + 40.0, 3)
-	spikes(world, x0 + 900.0, 3)
 	electric(world, left + 320.0, GROUND, 640.0, "%sShock" % tag, 0.0, tier)
 	for index in 4:
 		panel(world, Vector2(left + 80.0 + 160.0 * float(index), GROUND - 110.0 + 12.0), Vector2(110.0, 24.0), "%sStone%d" % [tag, index])
@@ -215,7 +217,6 @@ static func seg_wall_portal(world: Node2D, x0: float, tag: String, tier: int) ->
 	portal_pair(world, Vector2(x0 + 360.0, GROUND - 42.0), Vector2(x0 + 640.0, GROUND - 42.0), tag, "%sPortal" % tag, Vector2(-70.0, 0.0), Vector2(70.0, 0.0))
 	laser_v(world, x0 + 840.0, EMITTER_Y, GROUND, "%sWallLaser" % tag, 0.4, tier)
 	spikes(world, x0 + 140.0, 3)
-	LevelKit.saw(world, Vector2(x0 + 960.0, GROUND - 30.0), 40.0, 1.3).name = "%sSaw" % tag
 
 
 ## Foso ancho que solo se cruza por el portal (el fondo mata).

@@ -172,7 +172,7 @@ func _test_levels() -> void:
 		var traps := 0
 		for group in ["hazards", "saws", "spikes"]:
 			traps += LevelDesignRules.count_in_level(level, group)
-		_check(float(traps) * 1000.0 / width >= 3.4, "%d: densidad de trampas %.1f por 1000 px (%d)" % [number, float(traps) * 1000.0 / width, traps])
+		_check(float(traps) * 1000.0 / width >= 3.2, "%d: densidad de trampas %.1f por 1000 px (%d)" % [number, float(traps) * 1000.0 / width, traps])
 		match number:
 			31:
 				_check(LevelDesignRules.count_in_level(level, "lasers") >= 20, "31: muchos láseres")
