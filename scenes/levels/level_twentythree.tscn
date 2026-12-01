@@ -139,7 +139,7 @@ script = ExtResource("2_8gf84")
 [node name="Platforms" type="Node2D" parent="." unique_id=1099653753]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1077108220 groups=["player"] instance=ExtResource("3_o685i")]
-position = Vector2(150, 610)
+position = Vector2(150, 615.9914)
 collision_layer = 2
 collision_mask = 5
 floor_snap_length = 6.0
@@ -147,6 +147,7 @@ script = ExtResource("4_dnftc")
 stats = ExtResource("5_dcer3")
 
 [node name="ExitPortal" type="Area2D" parent="." unique_id=1434308933 instance=ExtResource("6_i277j")]
+z_index = -1
 position = Vector2(16750, 580)
 collision_layer = 0
 collision_mask = 2
@@ -1022,8 +1023,9 @@ platform_size = Vector2(1100, 80)
 platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
 
 [node name="BridgeArcher0" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=241406920 groups=["enemies"] instance=ExtResource("15_06sgs")]
-position = Vector2(1150, 588)
+position = Vector2(1143.6001, 615.9252)
 collision_layer = 4
+velocity = Vector2(-32, 0)
 floor_snap_length = 6.0
 script = ExtResource("16_i6db8")
 shoot_range = 620.0
@@ -1033,6 +1035,7 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="HealingHerb" type="Area2D" parent="LevelTwentythreeGenerated" unique_id=356039908 groups=["healing_pickups"] instance=ExtResource("17_am4eb")]
+z_index = -1
 position = Vector2(700, 606)
 collision_layer = 0
 collision_mask = 2
@@ -1118,19 +1121,21 @@ zone_from = 1500.0
 zone_to = 5800.0
 
 [node name="SkySentry" type="Node2D" parent="LevelTwentythreeGenerated" unique_id=253263890 groups=["enemies", "sky_sentries"] instance=ExtResource("20_tet6x")]
+visible = false
 z_index = 6
-position = Vector2(1738.0646, -82.58064)
+position = Vector2(1738.0646, -81.46014)
 script = ExtResource("21_vhp81")
 zone_from = 1500.0
 zone_to = 5800.0
 
 [node name="BridgeSpearman" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=449744308 groups=["enemies"] instance=ExtResource("22_uln56")]
-position = Vector2(3100, 610)
+position = Vector2(3117.9985, 615.9252)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("23_1ccny")
 
 [node name="BridgeSlug" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=122231499 groups=["enemies"] instance=ExtResource("24_cjo3b")]
-position = Vector2(4500, 622)
+position = Vector2(4473.3325, 623.924)
 collision_layer = 4
 script = ExtResource("25_jskbe")
 
@@ -1161,6 +1166,7 @@ cooldown_time = 1.6
 auto_cycle = false
 
 [node name="Checkpoint" type="Area2D" parent="LevelTwentythreeGenerated" unique_id=697163957 instance=ExtResource("29_g8prm")]
+z_index = -1
 position = Vector2(6180, 592)
 collision_layer = 0
 collision_mask = 2
@@ -1168,14 +1174,16 @@ monitorable = false
 script = ExtResource("30_rq5at")
 
 [node name="Area2D_189" type="Area2D" parent="LevelTwentythreeGenerated" unique_id=72690162 groups=["healing_pickups"] instance=ExtResource("17_am4eb")]
+z_index = -1
 position = Vector2(6440, 606)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("18_a7m5w")
 
 [node name="BridgeMage" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=1913452700 groups=["enemies"] instance=ExtResource("31_12lue")]
-position = Vector2(6680, 586)
+position = Vector2(6673.6016, 615.92523)
 collision_layer = 4
+velocity = Vector2(-32, 0)
 floor_snap_length = 6.0
 script = ExtResource("32_tq17j")
 shoot_range = 520.0
@@ -1345,8 +1353,9 @@ script = ExtResource("14_6abq8")
 platform_color = Color(0.76862746, 0.79607844, 0.85882354, 1)
 
 [node name="BridgeArcherRest" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=1668805598 groups=["enemies"] instance=ExtResource("15_06sgs")]
-position = Vector2(11390, 436)
+position = Vector2(11383.602, 463.92523)
 collision_layer = 4
+velocity = Vector2(-32, 0)
 floor_snap_length = 6.0
 script = ExtResource("16_i6db8")
 shoot_range = 620.0
@@ -1356,8 +1365,9 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="BridgeArcherLanding" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=1209541326 groups=["enemies"] instance=ExtResource("15_06sgs")]
-position = Vector2(13850, 588)
+position = Vector2(13843.602, 615.9252)
 collision_layer = 4
+velocity = Vector2(-32, 0)
 floor_snap_length = 6.0
 script = ExtResource("16_i6db8")
 shoot_range = 620.0
@@ -1375,8 +1385,9 @@ platform_size = Vector2(170, 24)
 platform_color = Color(0.76862746, 0.79607844, 0.85882354, 1)
 
 [node name="BridgeArcherUpper" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=2035686217 groups=["enemies"] instance=ExtResource("15_06sgs")]
-position = Vector2(9830, 116)
+position = Vector2(9823.602, 143.92522)
 collision_layer = 4
+velocity = Vector2(-32, 0)
 floor_snap_length = 6.0
 script = ExtResource("16_i6db8")
 shoot_range = 620.0
@@ -1424,13 +1435,15 @@ move_range = 140.0
 move_speed = 1.7
 
 [node name="BridgeGuard" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=941127789 groups=["enemies"] instance=ExtResource("22_uln56")]
-position = Vector2(16200, 610)
+position = Vector2(16185.996, 615.9252)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("23_1ccny")
 
 [node name="BridgeGuard2" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=1269371967 groups=["enemies"] instance=ExtResource("22_uln56")]
-position = Vector2(16450, 610)
+position = Vector2(16442.008, 615.9252)
 collision_layer = 4
+velocity = Vector2(-40, 0)
 script = ExtResource("23_1ccny")
 narrow = true
 patrol_speed = 40.0
@@ -1442,3 +1455,40 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("35_bw5jp")
 zone_size = Vector2(17850, 120)
+
+[node name="ReinforceGuard1" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=716941116 groups=["enemies"] instance=ExtResource("22_uln56")]
+position = Vector2(1694.1669, 615.8334)
+collision_layer = 4
+velocity = Vector2(-70, 116.66667)
+script = ExtResource("23_1ccny")
+
+[node name="ReinforceGuard2" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=1952024005 groups=["enemies"] instance=ExtResource("31_12lue")]
+position = Vector2(3497.3328, 591.8334)
+collision_layer = 4
+velocity = Vector2(-32, 116.66667)
+floor_snap_length = 6.0
+script = ExtResource("32_tq17j")
+shoot_range = 520.0
+
+[node name="ReinforceGuard3" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=1665199400 groups=["enemies"] instance=ExtResource("15_06sgs")]
+position = Vector2(5297.334, 594.6667)
+collision_layer = 4
+velocity = Vector2(-32, 133.33333)
+floor_snap_length = 6.0
+script = ExtResource("16_i6db8")
+shoot_range = 620.0
+shoot_interval = 2.1
+projectile_speed = 300.0
+gravity = 1600.0
+contact_damage = 25
+
+[node name="ReinforceGuard4" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=1550502260 groups=["enemies"] instance=ExtResource("24_cjo3b")]
+position = Vector2(14339.334, 623.9961)
+collision_layer = 4
+script = ExtResource("25_jskbe")
+
+[node name="ReinforceGuard5" type="CharacterBody2D" parent="LevelTwentythreeGenerated" unique_id=2034804895 groups=["enemies"] instance=ExtResource("22_uln56")]
+position = Vector2(15544.165, 615.8334)
+collision_layer = 4
+velocity = Vector2(-70, 116.66667)
+script = ExtResource("23_1ccny")

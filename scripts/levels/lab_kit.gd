@@ -24,7 +24,40 @@ const CEILING_THICKNESS := 30.0
 static func start(level: Node2D, node_name: String, width: float) -> Node2D:
 	var world := LevelKit.begin(level, node_name)
 	TowerKit.sky(world, Rect2(-300.0, -300.0, width + 600.0, 1400.0), SKY)
+	backdrop(world, width)
 	return world
+
+
+## Decorado de laboratorio al fondo (sin colisión): paneles con ventanas
+## iluminadas y tuberías. Va detrás de todo (z -10, `DrawLayers`: decorado <= -6).
+static func backdrop(world: Node2D, width: float) -> void:
+	var x := 120.0
+	var index := 0
+	while x < width:
+		var panel_node := Polygon2D.new()
+		panel_node.name = "DecorPanel%d" % index
+		panel_node.z_index = -10
+		panel_node.color = Color(0.08, 0.2, 0.25, 0.85)
+		var w := 260.0 + float((index * 37) % 5) * 30.0
+		panel_node.polygon = PackedVector2Array([Vector2(x, 190.0), Vector2(x + w, 190.0), Vector2(x + w, 520.0), Vector2(x, 520.0)])
+		world.add_child(panel_node)
+		for lamp in 3:
+			var light := Polygon2D.new()
+			light.name = "DecorLight%d_%d" % [index, lamp]
+			light.z_index = -9
+			light.color = Color(0.35, 0.95, 0.85, 0.35 + 0.15 * float((index + lamp) % 3))
+			var lx := x + 30.0 + float(lamp) * (w - 60.0) / 2.0 - 14.0
+			light.polygon = PackedVector2Array([Vector2(lx, 230.0), Vector2(lx + 28.0, 230.0), Vector2(lx + 28.0, 250.0), Vector2(lx, 250.0)])
+			world.add_child(light)
+		x += w + 180.0 + float((index * 53) % 4) * 40.0
+		index += 1
+	var pipe := Line2D.new()
+	pipe.name = "DecorPipe"
+	pipe.z_index = -11
+	pipe.width = 16.0
+	pipe.default_color = Color(0.2, 0.38, 0.45, 0.8)
+	pipe.points = PackedVector2Array([Vector2(-200.0, 150.0), Vector2(width + 200.0, 150.0)])
+	world.add_child(pipe)
 
 
 static func finish(level: Node2D, world: Node2D, width: float, spawn: Vector2, portal: Vector2, route: PackedVector2Array) -> void:
@@ -132,6 +165,7 @@ static func seg_gate(world: Node2D, x0: float, tag: String, tier: int) -> void:
 	spikes(world, x0 + 60.0, 3)
 	laser_v(world, x0 + 250.0, EMITTER_Y, GROUND, "%sGateA" % tag, 0.0, tier)
 	laser_v(world, x0 + 700.0, EMITTER_Y, GROUND, "%sGateB" % tag, 1.9, tier)
+	spikes(world, x0 + 850.0, 3)
 
 
 ## Alterna vallas bajas (hay que saltarlas) y láseres de techo (no hay que
@@ -148,6 +182,7 @@ static func seg_turret(world: Node2D, x0: float, tag: String, tier: int) -> void
 	spikes(world, x0 + 60.0, 3)
 	panel(world, Vector2(x0 + 640.0, GROUND - 170.0 + 12.0), Vector2(240.0, 24.0), "%sTurretLedge" % tag)
 	turret(world, "%sTurret" % tag, x0 + 700.0, GROUND - 170.0)
+	spikes(world, x0 + 860.0, 3)
 	if tier >= 2:
 		laser_v(world, x0 + 240.0, GROUND - 100.0, GROUND, "%sTurretFence" % tag, 0.8, tier)
 	panel(world, Vector2(x0 + 330.0, GROUND - 130.0 + 12.0), Vector2(150.0, 24.0), "%sCover" % tag)
@@ -157,6 +192,7 @@ static func seg_turret(world: Node2D, x0: float, tag: String, tier: int) -> void
 static func seg_drone(world: Node2D, x0: float, tag: String, tier: int) -> void:
 	spikes(world, x0 + 60.0, 3)
 	LevelKit.saw(world, Vector2(x0 + 300.0, GROUND - 30.0), 50.0, 1.4).name = "%sSaw" % tag
+	spikes(world, x0 + 620.0, 3)
 	drone(world, "%sDrone" % tag, x0 + 500.0, GROUND - 210.0, 200.0)
 	laser_v(world, x0 + 880.0, GROUND - 100.0, GROUND, "%sDroneFence" % tag, 0.5, tier)
 	if tier >= 3:
@@ -167,6 +203,7 @@ static func seg_drone(world: Node2D, x0: float, tag: String, tier: int) -> void:
 static func seg_electric(world: Node2D, x0: float, tag: String, tier: int) -> void:
 	var left := x0 + 200.0
 	spikes(world, x0 + 40.0, 3)
+	spikes(world, x0 + 900.0, 3)
 	electric(world, left + 320.0, GROUND, 640.0, "%sShock" % tag, 0.0, tier)
 	for index in 4:
 		panel(world, Vector2(left + 80.0 + 160.0 * float(index), GROUND - 110.0 + 12.0), Vector2(110.0, 24.0), "%sStone%d" % [tag, index])
@@ -199,9 +236,9 @@ static func seg_rest(world: Node2D, x0: float, tag: String, _tier: int) -> void:
 ## cerca del control: reparte ~1,3 enemigos por 1000 px junto a torretas y drones.
 static func fillers(world: Node2D, kinds: Array, first_x: float, prefix: String, checkpoint_slot: int) -> void:
 	for index in kinds.size():
-		if absi(index - checkpoint_slot) <= 0:
+		if index == checkpoint_slot or ["gravity", "rest", "calm"].has(String(kinds[index])):
 			continue
-		var x := first_x + SLOT * float(index) + 1000.0
+		var x := first_x + SLOT * float(index) + 1030.0
 		var node_name := "%sFiller%d" % [prefix, index]
 		match index % 4:
 			0:
@@ -219,6 +256,7 @@ static func fillers(world: Node2D, kinds: Array, first_x: float, prefix: String,
 ## salir por el otro lado sobre suelo seguro. Necesita el techo (`ceiling`).
 static func seg_gravity(world: Node2D, x0: float, tag: String, tier: int) -> void:
 	var left := x0 + 200.0
+	LevelKit.spearman(world, "%sGuard" % tag, x0 + 70.0, GROUND)
 	var zone := FortressKit.gravity_zone(world, Rect2(left, CEILING_Y + CEILING_THICKNESS, 650.0, GROUND - CEILING_Y - CEILING_THICKNESS), "%sGravity" % tag)
 	zone.set("zone_size", Vector2(650.0, GROUND - CEILING_Y - CEILING_THICKNESS))
 	electric(world, left + 325.0, GROUND, 600.0, "%sShock" % tag, 0.0, tier)

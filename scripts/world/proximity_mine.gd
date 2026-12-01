@@ -103,7 +103,9 @@ func _circle_points(radius: float, count: int) -> PackedVector2Array:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
-	if state == State.IDLE and _trigger_area != null:
+	# `monitoring` se reactiva en diferido al reaparecer (2026-12-01): sin esta
+	# comprobación se pedían solapes con la vigilancia apagada (error de motor).
+	if state == State.IDLE and _trigger_area != null and _trigger_area.monitoring:
 		for body in _trigger_area.get_overlapping_bodies():
 			if body is Player and not (body as Player).health.is_dead:
 				trigger()
@@ -133,7 +135,7 @@ func _on_reset() -> void:
 
 func _explode() -> void:
 	Sfx.play("bomb", -4.0)
-	for body in _trigger_area.get_overlapping_bodies():
+	for body in (_trigger_area.get_overlapping_bodies() if _trigger_area.monitoring else []):
 		if body is Player and global_position.distance_to((body as Player).global_position) <= blast_radius:
 			(body as Player).take_damage(damage, self)
 	if _blast_tween != null and _blast_tween.is_valid():

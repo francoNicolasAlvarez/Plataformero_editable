@@ -1867,3 +1867,26 @@ se añaden al final con el número siguiente.
     - Un punto de control en el piso 2. `world6_smoke_test` recorre las
       transiciones (resorte hasta el piso 1, puerta, puente, escaleras, gravedad,
       pared, botón final y pozo).
+
+100. **Zona 7 LABORATORIO (niveles 31-35), mecánicas, enemigos y métricas
+     (2026-12-01)**. Rollback previo:
+     `git reset --hard rollback/2026-12-01-07-antes-zona7`.
+     - **Mecánicas** (cada una con escena y prueba en `lab_smoke_test`):
+       `LaserBeam` (láser con ciclo, aviso 0,9 s), `LinkedPortal` (parejas con
+       bloqueo de 0,6 s), `ElectricFloor`, zonas de gravedad por tramos
+       (reutilizan `GravityZone`) y regla de un solo golpe (`Player.one_hit`,
+       `LevelRules.one_hit`, `LevelDesignRules.min_herbs`).
+     - **Enemigos**: `TurretEnemy` (apunta con línea roja y bloquea 0,3 s antes
+       de disparar) y `PatrolDrone` (luz roja 0,8 s y bomba vertical).
+     - **Niveles**: 31 LÁSERES, 32 PORTALES, 33 GRAVEDAD, 34 CORTOCIRCUITO, 35
+       NÚCLEO (un solo golpe), generados con segmentos de 1050 px de `LabKit` y
+       horneados. El 30 lleva ahora al 31; el final del juego pasa al 35.
+     - **Métricas**: `tools/level_metrics.gd` mide los 35 niveles; la tabla de
+       referencia (1-25) y las reglas prácticas de largo/densidad están en
+       `DISENO_NIVELES.md`. `tools/add_enemies.gd` refuerza niveles con pocos
+       enemigos: niveles 19 (+1) y 23 (+6) (el 13 se revirtió: sus enemigos nuevos caían sobre las rocas).
+     - `tools/soak_levels.gd` corre cada nivel con el jugador avanzando para
+       detectar errores de ejecución. Encontró un error real: la mina de
+       proximidad pedía solapes con la vigilancia apagada al reaparecer (niveles
+       25, 27, 28 y 29); corregido en `proximity_mine.gd`.
+     - Instrucciones del menú: sección LABORATORIO.

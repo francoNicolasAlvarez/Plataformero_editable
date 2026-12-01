@@ -165,19 +165,52 @@ llevan escudo (`ChannelLock`) y las rocas sujetables los derriban.
 | 29 | CATAPULTAS | Franja amplia | Tres catapultas, tres muros, rocas para derribar soldados. | No |
 | 30 | SALA DEL TRONO | Torre de 3 pisos (3600 px de ancho, 1200 de subida) | Botones = cambio inmediato (resorte que aparece, puerta, puente, gravedad, portal); palancas = cambio mayor (escalera de plataformas, pared). El botón final, arriba, abre el portal del suelo. | No |
 
-### Mundo 7 — LABORATORIO Y TECNOLOGÍA (31-35)
+### Mundo 7 — LABORATORIO Y TECNOLOGÍA (31-35) · construido (2026-12-01)
 
-Tema: laboratorio, cintas, láseres, portales. Mecánicas: zonas de gravedad,
-rayos láser, portales enlazados, cintas. Enemigos nuevos: dron patrulla
-(vuela en línea recta), robot centinela de suelo.
+Tema: laboratorio. Mecánicas nuevas (cada una con escena en `scenes/world/` o
+`scenes/enemies/` y prueba en `lab_smoke_test`): **láser con ciclo**
+(`LaserBeam`, aviso de 0,9 s que parpadea cada vez más rápido), **portales
+enlazados** (`LinkedPortal`, parejas por `link_id`, bloqueo de 0,6 s),
+**suelo eléctrico** (`ElectricFloor`, se esquiva saltando a >10 px), **zonas
+de gravedad por tramos** (`GravityZone` sobre suelo eléctrico y techo con
+vallas láser) y la **regla de un solo golpe** (`Player.one_hit`,
+`LevelRules.one_hit`: vida máxima 1; sin hierbas, ver `min_herbs()`).
+Enemigos nuevos: **torreta** (`TurretEnemy`: el cañón sigue al jugador, una
+línea roja avisa, se bloquea 0,3 s y dispara a ese punto) y **dron
+bombardero** (`PatrolDrone`: patrulla, se para con luz roja 0,8 s y suelta una
+bomba vertical). Los niveles se componen de SEGMENTOS de 1050 px de `LabKit`
+(`gate`, `fences`, `turret`, `drone`, `electric`, `wall_portal`, `pit_portal`,
+`gravity`, `rest`, `calm`) con un enemigo de suelo entre ranuras.
 
-| N.º | Nombre | Estructura | Idea nueva | No lineal |
+| N.º | Nombre | Largo | Idea (tal como está construido) | No lineal |
 | --- | --- | --- | --- | --- |
-| 31 | CINTAS | Franja | Cintas en ambos sentidos y sierras. | No |
-| 32 | LÁSERES | Franja con salas | Láseres con ciclo y salas de descanso. | No |
-| 33 | PORTALES | Hub y radios | Portales enlazados y regla: un solo golpe de vida. | Sí |
-| 34 | GRAVEDAD | Descenso/ascenso | Zonas de gravedad invertida. | Sí |
-| 35 | NÚCLEO | Arena + bifurcación | Combina láseres, portales y gravedad. | Sí |
+| 31 | LÁSERES | 14 500 | Láseres verticales desfasados, vallas bajas (se saltan) y de techo (no se salta), torretas y drones. | No |
+| 32 | PORTALES | 14 500 | Muros de 460 px que solo cruza el par de portales y fosos de 470 px con isla (el portal es el atajo). | No |
+| 33 | GRAVEDAD | 13 600 | Zonas de gravedad por tramos: se vuela al techo, se camina por él saltando vallas y se cae al salir. | No |
+| 34 | CORTOCIRCUITO | 15 500 | Tramos de suelo eléctrico de 640 px con piedras de apoyo a 110 px, drones y torretas. | No |
+| 35 | NÚCLEO | 13 700 | Un solo golpe: láseres, portales, suelo eléctrico, torretas y drones; control en el centro. | No |
+
+#### Métricas de referencia (niveles 1-25, `tools/level_metrics.gd`)
+
+Para estimar un nivel nuevo se midieron los 30 niveles anteriores (ruta en px,
+enemigos, trampas = ciclo + sierras + pinchos, plataformas, hierbas):
+
+| Zona | Ruta media | Enemigos / 1000 px | Trampas / 1000 px | Plataformas / 1000 px | Hierbas |
+| --- | --- | --- | --- | --- | --- |
+| 1 Praderas | 15 560 | 2,3 | 10,6 | 2,5 | 4,6 |
+| 2 Ruinas | 17 240 | 1,4 | 13,3 | 3,1 | 4,8 |
+| 3 Desierto | 16 400 | 1,0 | 9,4 | 2,3 | 2,4 |
+| 4 Cavernas | 15 400 | 0,9 | 8,3 | 1,8 | 2,6 |
+| 5 Torres | 17 000 | 0,9 | 9,6 | 1,9 | 2,6 |
+| 6 Fortaleza | 9 270 | 1,9 | 8,3 | 1,8 | 2,2 |
+
+Reglas prácticas: un nivel lineal mide ~15 000 px (28 s corriendo; con los
+70 s de margen sobra tiempo para esperar trampas); ~1,0-1,5 enemigos por 1000 px
+(más en niveles cortos); ~6-10 trampas por 1000 px contando pinchos sueltos
+(un láser o suelo eléctrico pesa como 3 pinchos); ~2 plataformas por 1000 px;
+2-3 hierbas y un control a mitad. Los niveles verticales (22, 30) miden la
+ruta, no el ancho. `lab_smoke_test` exige para 31-35: 13 000-16 000 px, 0,9-2,6
+enemigos y >= 3,4 trampas por 1000 px.
 
 ### Mundo 8 — VOLCÁN Y FINAL (36-40)
 

@@ -312,6 +312,24 @@ Salida bloqueada: algunos niveles cierran el portal hasta reunir las llaves, act
 Si sales de la pantalla visible mueres."
 autowrap_mode = 3
 
+[node name="LabTitle" type="Label" parent="InstructionsPanel/PanelMargin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.9, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+text = "LABORATORIO: LÁSERES, PORTALES Y ELECTRICIDAD"
+
+[node name="LabText" type="Label" parent="InstructionsPanel/PanelMargin/VBox/Scroll/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(700, 0)
+theme_override_colors/font_color = Color(0.87, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Láser: la línea roja parpadea cada vez más rápido y después dispara el haz; cruza cuando está apagado. Las vallas bajas se saltan; las de techo no (no saltes).
+Suelo eléctrico: salta de piedra en piedra o cruza cuando se apaga; las chispas amarillas avisan.
+Portales enlazados: entra en uno y sales por el otro (se bloquean 0,6 s).
+Torreta: una línea roja marca su puntería; cuando deja de moverse y parpadea, dispara: muévete. Dron: su luz roja parpadea antes de soltar una bomba vertical.
+Un solo golpe (nivel 7-5): cualquier golpe te derrota y las hierbas no sirven."
+autowrap_mode = 3
+
 [node name="BackButton" type="Button" parent="InstructionsPanel/PanelMargin/VBox"]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2

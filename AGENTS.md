@@ -22,17 +22,19 @@ Videojuego 2D de plataformas **lineal y contrarreloj** hecho con **Godot 4.7
 (GL Compatibility) y GDScript puro** (sin librerías externas). Inspirado en
 Super Mario Bros.: saltos, enemigos, trampas, controles (banderas) y final.
 
-- **30 niveles jugables** en 6 zonas de 5 niveles; la hoja de ruta llega a
+- **35 niveles jugables** en 7 zonas de 5 niveles; la hoja de ruta llega a
   40 niveles en 8 zonas. Zonas: 1 PRADERAS Y COLINAS (1-5), 2 RUINAS ANTIGUAS
   (6-10), 3 DESIERTO (11-15), 4 CAVERNAS Y MINAS (16-20), 5 TORRES Y ALTURAS
-  (21-25), 6 FORTALEZA MEDIEVAL (26-30), 7 LABORATORIO Y TECNOLOGÍA (31-35,
-  sin construir), 8 VOLCÁN Y FINAL (36-40, sin construir).
+  (21-25), 6 FORTALEZA MEDIEVAL (26-30), 7 LABORATORIO Y TECNOLOGÍA (31-35),
+  8 VOLCÁN Y FINAL (36-40, sin construir).
 - Los niveles se nombran siempre "zona-nivel" (3-4) en los textos del jugador.
 - **Juego sin combate del jugador**: no hay ataque ni objetos utilizables.
   El jugador esquiva; los enemigos solo se derrotan con rocas lanzadas en la
   zona 6.
-- Todos los niveles se probaron a mano y se completan dentro de los 70 s
+- Los niveles 1-30 se probaron a mano y se completan dentro de los 70 s
   (2026-11-27). Ajustes puntuales de 21-30: pendientes de las notas del usuario.
+  Los niveles 31-35 (2026-12-01) solo pasaron las pruebas automáticas: falta
+  jugarlos y ajustar a mano.
 
 **Proyecto editable**: esta carpeta (`Juego_Editable`) es una copia de `Juego`
 en la que **los niveles son escenas normales editables en el editor**
@@ -47,7 +49,7 @@ Motor (no está en el PATH):
 - Editor: ejecutar el exe y abrir la carpeta. Juego: `--path . res://scenes/ui/main_menu.tscn`
 - Tras crear/renombrar scripts o escenas (class_name, .uid): `--headless --path . --import`
 - **Suite de tests** (todos deben pasar antes de cerrar un cambio):
-  `powershell -File tools/run_tests.ps1 -Jobs 4` (~3 min, 68+ tests).
+  `powershell -File tools/run_tests.ps1 -Jobs 4` (~3 min, 70+ tests).
   Opciones: `-Filter "*enemy*"`, `-NoRetry`. Reintenta en serie los fallos y
   marca INTERMITENTE los que solo fallan en paralelo; informe en
   `tests/last_run.txt`. Un test suelto:
@@ -151,8 +153,8 @@ objetos apoyados -1 (su base queda tapada), suelo/plataformas/jugador/enemigos 0
 
 ## 6. Estado actual
 
-- 30 niveles jugables (zonas 1-6), todos de 70 s, probados a mano.
-- Suite verde (68+ smoke tests). Redes de seguridad sobre todos los niveles:
+- 35 niveles jugables (zonas 1-7), todos de 70 s; 1-30 probados a mano.
+- Suite verde (70+ smoke tests). Redes de seguridad sobre todos los niveles:
   `project_integrity`, `all_levels`, `critical_path` (incluye las reglas
   R1-R10), `performance_budget` y `platform_spacing`.
 - Rendimiento: ningún nivel añade más de ~0,6 ms por fotograma (headless).
@@ -162,10 +164,11 @@ objetos apoyados -1 (su base queda tapada), suelo/plataformas/jugador/enemigos 0
 ## 7. Próximos pasos
 
 1. **Ajustes puntuales de los niveles 21-30** según las notas del usuario.
-2. **Zona 7 — LABORATORIO (31-35)**: primero sus mecánicas (láser con ciclo,
-   portales enlazados, zonas de gravedad por tramos, regla de un solo golpe),
-   cada una con escena, test y comprobación en `LevelDesignRules`; después los
-   niveles (ver `DISENO_NIVELES.md`).
+2. **Zona 7 — LABORATORIO (31-35)**: construida (2026-12-01) con `LabKit`;
+   falta jugarla y ajustarla a mano (tiempos de láser, dificultad, variedad).
+   Herramientas: `tools/level_metrics.gd` (métricas por nivel),
+   `tools/soak_levels.gd` (corre cada nivel buscando errores) y
+   `tools/add_enemies.gd` (refuerza niveles con pocos enemigos).
 3. **Zona 8 — VOLCÁN (36-40)**: lava ascendente, géiseres, plataformas que se
    hunden, persecución.
 4. **Publicación**: créditos ampliados y re-exportar `dist/` al cerrar cada zona.

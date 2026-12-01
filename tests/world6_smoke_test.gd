@@ -62,6 +62,7 @@ func _test_pendings() -> void:
 	for sound in ["button", "grab", "throw", "cannon", "unlock", "gravity"]:
 		_check(Sfx._get_sound(sound) != null and Sfx._get_sound(sound) != Sfx._get_sound("nope"), "sonido propio: %s" % sound)
 	var scene_text := FileAccess.get_file_as_string("res://scenes/ui/main_menu.tscn")
+	_check(scene_text.contains("LabText") and scene_text.contains("Torreta") and scene_text.contains("Un solo golpe"), "instrucciones: explican láseres, portales, torretas y un solo golpe")
 	_check(scene_text.contains("FortressText") and scene_text.contains("botón de suelo") and scene_text.contains("Resorte") and scene_text.contains("llaves"), "instrucciones: explican botones, objetos y llaves")
 
 
