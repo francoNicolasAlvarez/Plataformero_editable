@@ -247,7 +247,8 @@ func reset_to_start() -> void:
 	thrown = false
 	_spent = false
 	charges = 3
-	visible = true
+	# Un objeto que aún no ha aparecido (`ChannelReveal`) sigue oculto.
+	visible = not bool(get_meta("channel_hidden", false))
 	rotation = 0.0
 	velocity = Vector2.ZERO
 	position = _start

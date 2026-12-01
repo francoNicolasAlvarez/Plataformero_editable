@@ -1845,3 +1845,25 @@ se añaden al final con el número siguiente.
       `FortressKit.item` también usa 8 s.
     - `world6_smoke_test` comprueba la longitud, los muros altos (no se superan
       con caja, sí con resorte) y la reposición por defecto.
+
+99. **Nivel 6-5 convertido en torre y `ChannelReveal` (2026-12-01)**. Rollback
+    previo: `git reset --hard rollback/2026-12-01-06-antes-nivel30-torre`.
+    - **Nivel 30**: de una arena de una pantalla a una torre de 3 600 px de ancho
+      y tres pisos sobre el suelo (1 200 px de subida, el triple que antes). El
+      portal, en el suelo, se abre con el botón final de lo alto; se baja por un
+      pozo a la derecha. Se rehorneó desde `level_thirty_layout.gd` con `--force`
+      (se descartan ediciones manuales previas de esa escena).
+    - **Convención**: botón = cambio inmediato; palancas (varias) = cambio mayor.
+      Suelo: botón A hace aparecer un resorte que sube por el hueco del piso 1.
+      Piso 1: botón D (puerta), botón B (puente levadizo, se queda abajo), dos
+      palancas S (aparece la escalera al piso 2). Piso 2: botón G enciende una
+      zona de gravedad invertida que lleva al techo; se sale andando y se cae al
+      piso 3. Piso 3: dos palancas W (desaparece la pared y cae el élite con
+      escudo) y botón final T (abre el portal).
+    - **Mecánica nueva `ChannelReveal`** (`scripts/world/channel_reveal.gd`,
+      escena en `scenes/world/`): al cumplirse su canal, los nodos de `targets`
+      aparecen (o desaparecen con `disappear`); ocultos no se ven, no colisionan
+      ni se procesan. `GrabItem.reset_to_start` respeta el estado oculto.
+    - Un punto de control en el piso 2. `world6_smoke_test` recorre las
+      transiciones (resorte hasta el piso 1, puerta, puente, escaleras, gravedad,
+      pared, botón final y pozo).

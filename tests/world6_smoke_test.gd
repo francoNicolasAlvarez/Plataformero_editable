@@ -390,25 +390,100 @@ func _test_level_30() -> void:
 	_check(player.stats.dash_speed > 100.0 and player.stats.dash_cooldown < 5.0, "30: el impulso está disponible")
 	var shared := load("res://resources/player/player_stats.tres") as PlayerStats
 	_check(shared.dash_speed > 100.0, "30: el recurso compartido de estadísticas no se contamina")
-	_check(portal.locked and victory.progress() == Vector2i(0, 2), "30: el portal empieza bloqueado (0/2 botones)")
-	var enemies := get_nodes_in_group("arena_enemies")
-	_check(enemies.size() == 6, "30: seis enemigos en la arena (%d)" % enemies.size())
-	_check(level.find_children("ThroneLock*", "Node2D", true, false).size() == 2 and get_nodes_in_group("channel_locks").size() == 2, "30: dos élites con escudo")
-	# Botón del techo: gravedad invertida y aterrizar sobre él.
-	var ceiling_button := level.find_child("ThroneButtonCeiling", true, false) as FloorButton
-	var zone := level.find_child("ThroneGravity", true, false) as GravityZone
-	await _place_player(level, Vector2(ceiling_button.global_position.x, 500.0))
-	await _wait_physics(90)
-	_check(ceiling_button.is_on, "30: el botón del techo se activa con la gravedad invertida")
-	var high_button := level.find_child("ThroneButtonHigh", true, false) as FloorButton
-	high_button.activate()
+	# Torre (2026-12-01): el triple de subida y más ancha.
+	_check((level.get_node("Camera") as Camera2D).limit_right >= 3600, "30: el nivel es más ancho (3600 px)")
+	_check(LevelThirtyLayout.G - LevelThirtyLayout.F3 >= 3.0 * 370.0, "30: hay que subir al menos el triple (%d px)" % int(LevelThirtyLayout.G - LevelThirtyLayout.F3))
+	_check(portal.locked and victory.progress() == Vector2i(0, 1), "30: el portal empieza bloqueado (0/1 botón)")
+
+	# Botón A (cambio inmediato): aparece el resorte.
+	var spring := level.find_child("ThroneSpring", true, false) as GrabItem
+	var button_a := level.find_child("ThroneButtonSpring", true, false) as FloorButton
+	_check(not spring.visible and not spring.can_process(), "30: el resorte empieza oculto")
+	spring.reset_to_start()
+	_check(not spring.visible, "30: reponer un objeto oculto no lo muestra")
+	button_a.activate()
+	await _wait_physics(5)
+	_check(spring.visible and spring.can_process(), "30: el botón A hace aparecer el resorte")
+	# Con el resorte se sube por el hueco del piso 1.
+	await _wait_physics(30)
+	await _place_player(level, spring.global_position)
+	await _wait_physics(10)
+	_check(player.held_item == spring, "30: se agarra el resorte")
+	player.global_position = Vector2(1240.0, 616.0)
+	player.velocity = Vector2.ZERO
+	await _wait_physics(20)
+	Input.action_press("jump")
+	for frame in 110:
+		await _wait_physics(1)
+		if frame == 20:
+			Input.action_release("jump")
+		if frame == 22:
+			Input.action_press("jump")
+		if frame == 50:
+			Input.action_release("jump")
+		if frame == 30:
+			Input.action_press("move_right")
+		if frame == 70:
+			Input.action_release("move_right")
+	_check(player.global_position.y < LevelThirtyLayout.F1 and player.global_position.y > LevelThirtyLayout.F1 - 60.0, "30: con el resorte se llega al piso 1 (y=%d)" % int(player.global_position.y))
+	player.held_item = null
+	spring.reset_to_start()
+
+	# Botón D: la puerta desaparece. Botón B: el puente baja y se queda abajo.
+	var door := level.find_child("ThroneDoor", true, false) as SwitchGate
+	var bridge := level.find_child("ThroneBridge", true, false) as Drawbridge
+	_check(not door.is_open and not bridge.is_down, "30: puerta cerrada y puente levantado al empezar")
+	(level.find_child("ThroneButtonDoor", true, false) as FloorButton).activate()
+	(level.find_child("ThroneButtonBridge", true, false) as FloorButton).activate()
 	await _wait_physics(40)
-	var left := 0
-	for enemy in enemies:
-		if is_instance_valid(enemy) and not (enemy as TrainingDummy).health.is_dead:
-			left += 1
-	_check(left == 4, "30: los dos botones eliminan a los dos élites (quedan %d)" % left)
-	_check(victory.mode == VictoryCondition.Mode.CHANNEL and victory.is_fulfilled and not portal.locked, "30: al pisar los dos botones el portal se abre (aunque queden soldados)")
+	_check(door.is_open and bridge.is_down, "30: los botones abren la puerta y bajan el puente")
+	_check(bridge.raise_after == 0.0, "30: el puente se queda abajo")
+
+	# Palancas S (cambio mayor): hacen falta las dos para que aparezca la escalera.
+	var stairs := level.find_child("ThroneStairs0", true, false) as Platform
+	var lever_a := level.find_child("ThroneLeverStairsA", true, false) as LeverSwitch
+	var lever_b := level.find_child("ThroneLeverStairsB", true, false) as LeverSwitch
+	_check(not stairs.visible, "30: la escalera empieza oculta")
+	lever_a.activate()
+	await _wait_physics(5)
+	_check(not stairs.visible, "30: con una palanca de dos no aparece la escalera")
+	lever_b.activate()
+	await _wait_physics(5)
+	_check(stairs.visible and stairs.can_process(), "30: con las dos palancas aparece la escalera")
+
+	# Botón G: aparece la zona de gravedad; flotar hasta el techo y salir andando.
+	var zone := level.find_child("ThroneGravity", true, false) as GravityZone
+	_check(not zone.visible and not zone.can_process(), "30: la zona de gravedad empieza apagada")
+	(level.find_child("ThroneButtonGravity", true, false) as FloorButton).activate()
+	await _wait_physics(5)
+	_check(zone.visible and zone.can_process(), "30: el botón G enciende la zona de gravedad invertida")
+	await _place_player(level, Vector2(2200.0, LevelThirtyLayout.F2 - 30.0))
+	await _wait_physics(120)
+	_check(player.inverted_gravity and player.global_position.y < LevelThirtyLayout.CEILING_TOP + 80.0, "30: en la zona se cae hacia el techo (y=%d)" % int(player.global_position.y))
+	Input.action_press("move_right")
+	await _wait_physics(100)
+	Input.action_release("move_right")
+	await _wait_physics(90)
+	_check(not player.inverted_gravity and player.is_on_floor() and absf(player.global_position.y - (LevelThirtyLayout.F3 - 24.0)) < 40.0, "30: al salir de la zona se cae sobre el piso 3 (y=%d)" % int(player.global_position.y))
+
+	# Palancas W: la pared desaparece y el élite cae; botón T abre el portal.
+	var wall := level.find_child("ThroneWall", true, false) as SwitchGate
+	var elite := level.find_child("ThroneEliteA", true, false) as TrainingDummy
+	_check(not wall.is_open and get_nodes_in_group("channel_locks").size() == 1, "30: la pared y el élite empiezan cerrados")
+	(level.find_child("ThroneLeverWallA", true, false) as LeverSwitch).activate()
+	await _wait_physics(5)
+	_check(not wall.is_open, "30: con una palanca de dos la pared sigue")
+	(level.find_child("ThroneLeverWallB", true, false) as LeverSwitch).activate()
+	await _wait_physics(40)
+	_check(wall.is_open and (not is_instance_valid(elite) or elite.health.is_dead), "30: con las dos palancas desaparece la pared y cae el élite")
+	_check(portal.locked, "30: el portal sigue cerrado hasta el botón final")
+	(level.find_child("ThroneButtonFinal", true, false) as FloorButton).activate()
+	await _wait_physics(20)
+	_check(victory.is_fulfilled and not portal.locked, "30: el botón final abre el portal")
+	# Pozo de bajada hasta el suelo, junto al portal.
+	await _place_player(level, Vector2(3450.0, LevelThirtyLayout.F3 - 40.0))
+	await _wait_physics(240)
+	_check(player.global_position.y > 500.0, "30: el pozo baja hasta el portal del suelo (y=%d)" % int(player.global_position.y))
 	await _unload(level)
 
 

@@ -163,7 +163,7 @@ llevan escudo (`ChannelLock`) y las rocas sujetables los derriban.
 | 27 | MURALLAS | Torre + cruce | Cañones de pared y pasillo de techo con gravedad invertida. | Parcial |
 | 28 | MAZMORRA | Hub | Tres llaves en celdas, rastrillos con palanca/botón, resorte; el portal se abre con las llaves. | Sí |
 | 29 | CATAPULTAS | Franja amplia | Tres catapultas, tres muros, rocas para derribar soldados. | No |
-| 30 | SALA DEL TRONO | Arena | Dos botones (uno en el techo, con gravedad invertida) abren el portal. | No |
+| 30 | SALA DEL TRONO | Torre de 3 pisos (3600 px de ancho, 1200 de subida) | Botones = cambio inmediato (resorte que aparece, puerta, puente, gravedad, portal); palancas = cambio mayor (escalera de plataformas, pared). El botón final, arriba, abre el portal del suelo. | No |
 
 ### Mundo 7 — LABORATORIO Y TECNOLOGÍA (31-35)
 

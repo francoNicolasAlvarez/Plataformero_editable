@@ -78,6 +78,7 @@ Motor (no está en el PATH):
 | Desbloqueo | La zona n+1 se abre al completar todos los niveles de la zona n seguidos en una pasada. `SaveGame.DEV_UNLOCK_ALL` abre todo solo al ejecutar desde el editor |
 | Movimiento | Corre siempre (532 px/s); salto 125 px + doble salto siempre disponible (~312 px con ambos); S/abajo: caída rápida (clavado si se mantiene al aterrizar) |
 | Impulso (Ctrl) | 0,135 s (~154 px), enfriamiento 0,4 s; no gasta el doble salto; atraviesa enemigos y proyectiles (intangible + 0,15 s), no trampas ni pozos |
+| Botones y palancas (zona 6) | Funcionan igual (canal `channel`). Convención: un BOTÓN para un cambio inmediato (puerta, resorte que aparece, puente que baja, gravedad, portal) y varias PALANCAS para un cambio mayor (pared, grupo de plataformas). `ChannelReveal` hace aparecer/desaparecer nodos (`targets`) al cumplirse un canal |
 | Objetos sujetables (zona 6) | Caja (peldaño), roca (Ctrl la lanza), resorte (salto x1,55 tres veces). Los gastados (roca lanzada, resorte agotado) reaparecen a los 8 s (`respawn_time`) |
 | Unidad | 1 J = 48 px (altura del jugador; ancho 30 px), `GameUnits` |
 

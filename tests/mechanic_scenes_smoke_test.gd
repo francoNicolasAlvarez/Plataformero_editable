@@ -24,6 +24,7 @@ const SCENES := {
 	"res://scenes/world/key_pickup.tscn": "KeyPickup",
 	"res://scenes/world/victory_condition.tscn": "VictoryCondition",
 	"res://scenes/world/channel_lock.tscn": "ChannelLock",
+	"res://scenes/world/channel_reveal.tscn": "ChannelReveal",
 	"res://scenes/world/grab_item.tscn": "GrabItem",
 	"res://scenes/world/rockfall_spawner.tscn": "RockfallSpawner",
 	"res://scenes/world/wind_field.tscn": "WindField",
