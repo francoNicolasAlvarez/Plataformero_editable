@@ -49,7 +49,7 @@ level_variant = 22
 next_level_path = "res://scenes/levels/level_twentythree.tscn"
 level_name = "NIVEL 5-2"
 baked = true
-route_points = PackedVector2Array(150, 2276, 1940, 2276, 1940, 1810, 260, 1856, 260, 1390, 1940, 1436, 1940, 970, 260, 1016, 260, 550, 2050, 596)
+route_points = PackedVector2Array(150, 2276, 1940, 2276, 1940, 1810, 260, 1856, 260, 1390, 1940, 1436, 1940, 970, 260, 1016, 260, 550, 1940, 596, 1940, 130, 260, 176, 260, -290, 2050, -244)
 gold_medal_time = 26.5
 silver_medal_time = 33.5
 metadata/start_point = Vector2(150, 2270)
@@ -68,7 +68,7 @@ color = Color(0.0705882, 0.105882, 0.156863, 1)
 visible = false
 z_index = -16
 scroll_scale = Vector2(0.3, 1)
-screen_offset = Vector2(353.0323, 198.58063)
+screen_offset = Vector2(353.0323, 1553.4194)
 
 [node name="Hill1" type="Polygon2D" parent="BackgroundDecor" unique_id=446025803]
 position = Vector2(250, 640)
@@ -144,7 +144,8 @@ script = ExtResource("4_5ecc8")
 stats = ExtResource("5_sgdcw")
 
 [node name="ExitPortal" type="Area2D" parent="." unique_id=7851264 instance=ExtResource("6_2g3av")]
-position = Vector2(2050, 560)
+z_index = -1
+position = Vector2(2050, -280)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("7_hs87r")
@@ -153,7 +154,7 @@ script = ExtResource("7_hs87r")
 position = Vector2(150, 2270)
 zoom = Vector2(0.62, 0.62)
 limit_left = 0
-limit_top = 0
+limit_top = -840
 limit_right = 2200
 limit_bottom = 2400
 limit_smoothed = true
@@ -175,7 +176,7 @@ script = ExtResource("12_no17k")
 [node name="SkyBackdrop" type="TextureRect" parent="LevelTwentytwoGenerated" unique_id=317784044]
 z_index = -30
 offset_left = -300.0
-offset_top = -200.0
+offset_top = -1120.0
 offset_right = 2500.0
 offset_bottom = 2700.0
 mouse_filter = 2
@@ -681,11 +682,11 @@ script = ExtResource("15_dmskp")
 zone_size = Vector2(260, 800)
 
 [node name="BellDraft4" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=489980351]
-position = Vector2(260, 630)
+position = Vector2(260, 640)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("15_dmskp")
-zone_size = Vector2(260, 820)
+zone_size = Vector2(260, 800)
 
 [node name="BellCrusher0_0" type="Node2D" parent="LevelTwentytwoGenerated" unique_id=452244945]
 position = Vector2(560, 1960)
@@ -827,7 +828,7 @@ collision_layer = 4
 script = ExtResource("20_kgdu3")
 
 [node name="BellSlug2" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1877391671 groups=["enemies"] instance=ExtResource("17_kw5qg")]
-position = Vector2(1019, 1444)
+position = Vector2(1419, 1444)
 collision_layer = 4
 script = ExtResource("18_fhtw6")
 
@@ -957,6 +958,7 @@ move_range = 60.0
 move_speed = 1.5
 
 [node name="BellCeiling0Spikes" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=225842011 groups=["spikes", "traps"] instance=ExtResource("27_8i6ui")]
+z_index = -1
 position = Vector2(1700, 1525)
 rotation = 3.1415927
 scale = Vector2(1.1428572, 2.5)
@@ -965,6 +967,7 @@ collision_mask = 2
 script = ExtResource("28_33m6q")
 
 [node name="BellCeiling1Spikes" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=268857041 groups=["spikes", "traps"] instance=ExtResource("27_8i6ui")]
+z_index = -1
 position = Vector2(1260, 1525)
 rotation = 3.1415927
 scale = Vector2(0.85714287, 2.5)
@@ -973,6 +976,7 @@ collision_mask = 2
 script = ExtResource("28_33m6q")
 
 [node name="BellCeiling2Spikes" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=246004103 groups=["spikes", "traps"] instance=ExtResource("27_8i6ui")]
+z_index = -1
 position = Vector2(500, 1105)
 rotation = 3.1415927
 scale = Vector2(1.1428572, 2.5)
@@ -981,6 +985,7 @@ collision_mask = 2
 script = ExtResource("28_33m6q")
 
 [node name="BellCeiling3Spikes" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=1406375060 groups=["spikes", "traps"] instance=ExtResource("27_8i6ui")]
+z_index = -1
 position = Vector2(940, 1105)
 rotation = 3.1415927
 scale = Vector2(0.85714287, 2.5)
@@ -989,6 +994,7 @@ collision_mask = 2
 script = ExtResource("28_33m6q")
 
 [node name="BellCeiling4Spikes" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=1425906589 groups=["spikes", "traps"] instance=ExtResource("27_8i6ui")]
+z_index = -1
 position = Vector2(1700, 685)
 rotation = 3.1415927
 scale = Vector2(1.1428572, 2.5)
@@ -997,6 +1003,7 @@ collision_mask = 2
 script = ExtResource("28_33m6q")
 
 [node name="BellCeiling5Spikes" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=1268127684 groups=["spikes", "traps"] instance=ExtResource("27_8i6ui")]
+z_index = -1
 position = Vector2(1260, 685)
 rotation = 3.1415927
 scale = Vector2(0.85714287, 2.5)
@@ -1021,6 +1028,7 @@ platform_size = Vector2(170, 24)
 platform_color = Color(0.76862746, 0.79607844, 0.85882354, 1)
 
 [node name="HealingHerb" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=1065298946 groups=["healing_pickups"] instance=ExtResource("29_qmaqj")]
+z_index = -1
 position = Vector2(1095, 1967)
 collision_layer = 0
 collision_mask = 2
@@ -1043,12 +1051,14 @@ platform_size = Vector2(170, 24)
 platform_color = Color(0.76862746, 0.79607844, 0.85882354, 1)
 
 [node name="Area2D_90" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=828663298 groups=["healing_pickups"] instance=ExtResource("29_qmaqj")]
+z_index = -1
 position = Vector2(1255, 1127)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("30_qu37k")
 
 [node name="Checkpoint" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=705071472 instance=ExtResource("31_mn226")]
+z_index = -1
 position = Vector2(820, 1412)
 collision_layer = 0
 collision_mask = 2
@@ -1056,7 +1066,229 @@ monitorable = false
 script = ExtResource("32_kn864")
 
 [node name="Area2D_91" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=399903446 groups=["healing_pickups"] instance=ExtResource("29_qmaqj")]
+z_index = -1
 position = Vector2(1000, 1006)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("30_qu37k")
+
+[node name="BellFloor5_0" type="AnimatableBody2D" parent="LevelTwentytwoGenerated" unique_id=2104710246 instance=ExtResource("13_l5slq")]
+position = Vector2(900, 220)
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("14_lqee0")
+platform_size = Vector2(1800, 40)
+platform_color = Color(0.6039216, 0.6392157, 0.72156864, 1)
+
+[node name="BellFloor5_1" type="AnimatableBody2D" parent="LevelTwentytwoGenerated" unique_id=1803831872 instance=ExtResource("13_l5slq")]
+position = Vector2(2140, 220)
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("14_lqee0")
+platform_size = Vector2(120, 40)
+platform_color = Color(0.6039216, 0.6392157, 0.72156864, 1)
+
+[node name="BellFloor6_0" type="AnimatableBody2D" parent="LevelTwentytwoGenerated" unique_id=896275 instance=ExtResource("13_l5slq")]
+position = Vector2(60, -200)
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("14_lqee0")
+platform_size = Vector2(120, 40)
+platform_color = Color(0.6039216, 0.6392157, 0.72156864, 1)
+
+[node name="BellFloor6_1" type="AnimatableBody2D" parent="LevelTwentytwoGenerated" unique_id=75684231 instance=ExtResource("13_l5slq")]
+position = Vector2(1300, -200)
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("14_lqee0")
+platform_size = Vector2(1800, 40)
+platform_color = Color(0.6039216, 0.6392157, 0.72156864, 1)
+
+[node name="BellWallLeftTop" type="AnimatableBody2D" parent="LevelTwentytwoGenerated" unique_id=86147005 instance=ExtResource("13_l5slq")]
+position = Vector2(-20, -420)
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("14_lqee0")
+platform_size = Vector2(40, 880)
+platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
+
+[node name="BellWallRightTop" type="AnimatableBody2D" parent="LevelTwentytwoGenerated" unique_id=1290999828 instance=ExtResource("13_l5slq")]
+position = Vector2(2220, -420)
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("14_lqee0")
+platform_size = Vector2(40, 880)
+platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
+
+[node name="BellDraft5" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=1833651482]
+position = Vector2(1940, 220)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_dmskp")
+zone_size = Vector2(260, 800)
+
+[node name="BellDraft6" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=1424336730]
+position = Vector2(260, -210)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_dmskp")
+zone_size = Vector2(260, 820)
+
+[node name="BellCrusher5_0" type="Node2D" parent="LevelTwentytwoGenerated" unique_id=1339641848]
+position = Vector2(650, -140)
+script = ExtResource("16_sehrj")
+drop_height = 276.0
+warning_time = 0.8
+active_time = 0.6
+cooldown_time = 1.6
+auto_cycle = false
+
+[node name="BellCrusher5_1" type="Node2D" parent="LevelTwentytwoGenerated" unique_id=1156513489]
+position = Vector2(1250, -140)
+script = ExtResource("16_sehrj")
+drop_height = 276.0
+warning_time = 0.8
+active_time = 0.6
+cooldown_time = 1.6
+auto_cycle = false
+
+[node name="BellCrusher6_0" type="Node2D" parent="LevelTwentytwoGenerated" unique_id=223341467]
+position = Vector2(750, -560)
+script = ExtResource("16_sehrj")
+drop_height = 276.0
+warning_time = 0.8
+active_time = 0.6
+cooldown_time = 1.6
+auto_cycle = false
+
+[node name="BellCrusher6_1" type="Node2D" parent="LevelTwentytwoGenerated" unique_id=1657429957]
+position = Vector2(1350, -560)
+script = ExtResource("16_sehrj")
+drop_height = 276.0
+warning_time = 0.8
+active_time = 0.6
+cooldown_time = 1.6
+auto_cycle = false
+
+[node name="BellSaw9" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=981616426 groups=["saws", "traps"] instance=ExtResource("25_odw0o")]
+position = Vector2(1050, 170)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("26_m2bru")
+move_range = 60.0
+move_speed = 1.5
+
+[node name="BellSaw10" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=601568769 groups=["saws", "traps"] instance=ExtResource("25_odw0o")]
+position = Vector2(1600, 170)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("26_m2bru")
+move_range = 50.0
+move_speed = 1.5
+
+[node name="BellSaw11" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=2129787864 groups=["saws", "traps"] instance=ExtResource("25_odw0o")]
+position = Vector2(950, -250)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("26_m2bru")
+move_range = 60.0
+move_speed = 1.5
+
+[node name="BellSaw12" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=139639752 groups=["saws", "traps"] instance=ExtResource("25_odw0o")]
+position = Vector2(1750, -250)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("26_m2bru")
+move_range = 40.0
+move_speed = 1.5
+
+[node name="BellCeiling6Spikes" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=1010948388 groups=["spikes", "traps"] instance=ExtResource("27_8i6ui")]
+z_index = -1
+position = Vector2(500, 265)
+rotation = 3.1415927
+scale = Vector2(1.1428572, 2.5)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("28_33m6q")
+
+[node name="BellCeiling7Spikes" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=1933987801 groups=["spikes", "traps"] instance=ExtResource("27_8i6ui")]
+z_index = -1
+position = Vector2(940, 265)
+rotation = 3.1415927
+scale = Vector2(0.85714287, 2.5)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("28_33m6q")
+
+[node name="BellCeiling8Spikes" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=1077826737 groups=["spikes", "traps"] instance=ExtResource("27_8i6ui")]
+z_index = -1
+position = Vector2(1700, -155)
+rotation = 3.1415927
+scale = Vector2(1.1428572, 2.5)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("28_33m6q")
+
+[node name="BellCeiling9Spikes" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=992925780 groups=["spikes", "traps"] instance=ExtResource("27_8i6ui")]
+z_index = -1
+position = Vector2(1260, -155)
+rotation = 3.1415927
+scale = Vector2(0.85714287, 2.5)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("28_33m6q")
+
+[node name="BellArcher5" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1948114151 groups=["enemies"] instance=ExtResource("23_rwb6p")]
+position = Vector2(1450, 148)
+collision_layer = 4
+floor_snap_length = 6.0
+script = ExtResource("24_w6hwh")
+shoot_range = 620.0
+shoot_interval = 2.1
+projectile_speed = 300.0
+gravity = 1600.0
+contact_damage = 25
+
+[node name="BellSpearman5" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1873942108 groups=["enemies"] instance=ExtResource("19_75enl")]
+position = Vector2(850, 170)
+collision_layer = 4
+script = ExtResource("20_kgdu3")
+
+[node name="BellMage5" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=2089246583 groups=["enemies"] instance=ExtResource("21_xpyl4")]
+position = Vector2(450, 146)
+collision_layer = 4
+floor_snap_length = 6.0
+script = ExtResource("22_c0t4d")
+shoot_range = 520.0
+
+[node name="BellSlug6" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=312471870 groups=["enemies"] instance=ExtResource("17_kw5qg")]
+position = Vector2(600, -238)
+collision_layer = 4
+script = ExtResource("18_fhtw6")
+
+[node name="BellSpearman6" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=274503855 groups=["enemies"] instance=ExtResource("19_75enl")]
+position = Vector2(1200, -250)
+collision_layer = 4
+script = ExtResource("20_kgdu3")
+
+[node name="BellMage6" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1592510484 groups=["enemies"] instance=ExtResource("21_xpyl4")]
+position = Vector2(1550, -274)
+collision_layer = 4
+floor_snap_length = 6.0
+script = ExtResource("22_c0t4d")
+shoot_range = 520.0
+
+[node name="BellHerb6" type="Area2D" parent="LevelTwentytwoGenerated" unique_id=507505059 groups=["healing_pickups"] instance=ExtResource("29_qmaqj")]
+z_index = -1
+position = Vector2(1055, -397)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("30_qu37k")
+
+[node name="BellBalconyC_Step" type="AnimatableBody2D" parent="LevelTwentytwoGenerated" unique_id=604624045 instance=ExtResource("13_l5slq")]
+position = Vector2(1055, -351)
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("14_lqee0")
+platform_size = Vector2(150, 24)
+platform_color = Color(0.76862746, 0.79607844, 0.85882354, 1)

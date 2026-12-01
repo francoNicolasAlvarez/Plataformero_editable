@@ -701,6 +701,11 @@ func _respawn_player() -> void:
 	if _completed or not player.health.is_dead:
 		return
 	game_over_label.visible = false
+	# Regla (2026-12-01): al reaparecer, enemigos y objetos vuelven otra vez a
+	# su estado inicial. El reinicio de _on_player_died no basta: durante la
+	# espera de 1,2 s los enemigos se movían (la babosa del nivel 22 llegaba al
+	# control y golpeaba al reaparecer).
+	_reset_hazards()
 	player.revive(_respawn_point)
 	camera.snap_to_target()
 	# Se reaparece con el tiempo que sobraba al activar el control (o el límite
@@ -777,14 +782,14 @@ func _on_portal_reached() -> void:
 
 func _warn_enemies_near_start() -> void:
 	## Regla general de enemigos (2026-12-01): al ejecutar desde el editor se
-	## avisa en la consola si algún enemigo incumple R1/R2 (lejos del inicio).
+	## avisa en la consola si algún enemigo incumple R1/R2/R10 (lejos del inicio y del control).
 	if not OS.has_feature("editor") or DisplayServer.get_name() == "headless":
 		return
 	for _frame in 5:
 		await get_tree().physics_frame
 	if not is_inside_tree():
 		return
-	for problem in LevelDesignRules.start_violations(self):
+	for problem in LevelDesignRules.enemy_spawn_violations(self):
 		push_warning("%s: %s" % [level_name, problem])
 
 

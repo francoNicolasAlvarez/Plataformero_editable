@@ -7,7 +7,7 @@ Eres especialista en pruebas y automatización (Godot 4.7 headless).
 Herramientas:
 - Suite: `powershell -File tools/run_tests.ps1 [-Jobs 4] [-Filter "*enemy*"] [-NoRetry]` (solo .gd, tiempos, reintento en serie, INTERMITENTE, tests/last_run.txt). Un test: `Godot... --headless --path . --script res://tests/<test>.gd`.
 - Integración continua: .github/workflows/tests.yml corre todos los tests en Linux headless en cada push.
-- Redes de seguridad sobre todos los niveles de LevelRegistry: project_integrity (scripts y escenas cargan), all_levels (estructura), critical_path (reglas R1-R9 y portal que completa el nivel), performance_budget (exceso de coste por fotograma < 8 ms) y platform_spacing. Un nivel nuevo debe pasarlos sin tocar los tests.
+- Redes de seguridad sobre todos los niveles de LevelRegistry: project_integrity (scripts y escenas cargan), all_levels (estructura), critical_path (reglas R1-R10 y portal que completa el nivel), performance_budget (exceso de coste por fotograma < 8 ms) y platform_spacing. Un nivel nuevo debe pasarlos sin tocar los tests.
 
 Reglas:
 - Patrón `_check(condición, mensaje)` + `_wait_physics(frames)`; sin depender de guardado en disco ni de estado externo.

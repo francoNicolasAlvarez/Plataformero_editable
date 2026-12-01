@@ -46,8 +46,10 @@ func _test_level_22() -> void:
 	var player: Player = level.get_node("Player")
 	_check(level.next_level_path == "res://scenes/levels/level_twentythree.tscn", "22: lleva al nivel 23")
 	_check(LevelRegistry.get_level(22).display_name == "CAMPANARIO", "22: está registrado como CAMPANARIO")
-	_check(level.find_children("BellDraft*", "Area2D", true, false).size() == 4, "22: cuatro corrientes ascendentes")
-	_check(get_nodes_in_group("crushers").size() == 11, "22: once prensas")
+	# Alargado a siete pisos (2026-12-01): seis corrientes y quince prensas.
+	_check(level.find_children("BellDraft*", "Area2D", true, false).size() == LevelTwentytwoLayout.FLOOR_COUNT - 1, "22: seis corrientes ascendentes")
+	_check(get_nodes_in_group("crushers").size() == 15, "22: quince prensas")
+	_check(LevelTwentytwoLayout.FLOOR_COUNT == 7, "22: siete pisos")
 	_check(get_nodes_in_group("saws").size() == LevelTwentytwoLayout.SAWS.size(), "22: sierras de suelo (%d)" % LevelTwentytwoLayout.SAWS.size())
 	var ceilings := level.find_children("BellCeiling*Spikes", "Area2D", true, false)
 	var ceilings_down := true

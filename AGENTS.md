@@ -7,7 +7,7 @@ historial de cambios (por qué se decidió cada cosa) está en `CHANGELOG.md`.
 Documentos relacionados:
 - `CHANGELOG.md`: historial numerado de cambios (ítems 1-90+). Añade ahí cada
   cambio terminado.
-- `DISENO_NIVELES.md`: reglas generales de diseño (R1-R9), principios,
+- `DISENO_NIVELES.md`: reglas generales de diseño (R1-R10), principios,
   mecánicas, estructuras y ficha de los niveles 21-40.
 - `GUIA_DISENO_VISUAL.md`: silueta, color, avisos de ataque, accesibilidad.
 - `EDITAR_NIVELES.md`: cómo editar niveles a mano en el editor de Godot.
@@ -69,6 +69,7 @@ Motor (no está en el PATH):
 | Vida | 3 golpes; daño normal = 1 golpe; >= 9999 = letal (pozos, cronómetro) |
 | Invulnerabilidad tras golpe | 0,5 s (`PlayerStats.invulnerability_time`) |
 | Vidas por nivel | 3. Al morir se reaparece en el último control con vida completa |
+| Reaparecer | Enemigos, proyectiles, trampas y objetos sujetables vuelven a su estado inicial al morir y otra vez al reaparecer (`_reset_hazards`). Los enemigos derrotados (zona 6) siguen derrotados |
 | Cronómetro | 70 s por nivel. Al reaparecer vuelve al tiempo que quedaba al activar el control (sin control: límite completo). El tiempo real (`elapsed`) sigue contando y decide la medalla |
 | Sin vidas | Pantalla de muerte: reintentar nivel / empezar la zona / volver a la zona 1 / menú / salir |
 | Tiempo agotado | Vuelve al nivel 1 |
@@ -112,7 +113,7 @@ scripts/
             # y sus trampas, GimmickZone y sus zonas, palancas/botones/compuertas,
             # objetos sujetables, portal, controles, rocas...
   levels/   # test_level.gd (controlador común de TODOS los niveles),
-            # level_design_rules.gd (reglas R1-R9), platform_spacing.gd,
+            # level_design_rules.gd (reglas R1-R10), platform_spacing.gd,
             # level_rules.gd (baja gravedad...), kits (level_kit, cave_kit,
             # tower_kit, fortress_kit) y generadores *_layout.gd (histórico)
   ui/ audio/ fx/ decor/ tools/ (level_baker.gd)
@@ -151,7 +152,7 @@ objetos apoyados -1 (su base queda tapada), suelo/plataformas/jugador/enemigos 0
 - 30 niveles jugables (zonas 1-6), todos de 70 s, probados a mano.
 - Suite verde (68+ smoke tests). Redes de seguridad sobre todos los niveles:
   `project_integrity`, `all_levels`, `critical_path` (incluye las reglas
-  R1-R9), `performance_budget` y `platform_spacing`.
+  R1-R10), `performance_budget` y `platform_spacing`.
 - Rendimiento: ningún nivel añade más de ~0,6 ms por fotograma (headless).
 - `dist/PlataformasRoguelite.exe` exportado el 2026-11-27 con los 30 niveles
   (local; re-exportar tras cada cambio que se quiera distribuir).
@@ -183,10 +184,10 @@ objetos apoyados -1 (su base queda tapada), suelo/plataformas/jugador/enemigos 0
 - Tests: patrón `_check(condición, mensaje)` + `_wait_physics(frames)`; al
   añadir funcionalidad, añadir/actualizar su test. Un test intermitente es un
   bug del test.
-- Niveles: cumplir las reglas R1-R9 de `DISENO_NIVELES.md` (las comprueba
+- Niveles: cumplir las reglas R1-R10 de `DISENO_NIVELES.md` (las comprueba
   `critical_path_smoke_test`) y editar la escena horneada, no el generador.
-  Regla general al crear enemigos: lejos del punto de inicio (R1 + R2,
-  `LevelDesignRules.start_violations()`; avisa también al hornear y en el
+  Regla general al crear enemigos: lejos del punto de inicio y de los
+  controles (R1 + R2 + R10, `LevelDesignRules.enemy_spawn_violations()`; avisa también al hornear y en el
   editor).
 - Al cruzar el portal el nivel se congela (`TestLevel._freeze_level`:
   enemigos, proyectiles y trampas) y `Player.goal_reached` anula los golpes.

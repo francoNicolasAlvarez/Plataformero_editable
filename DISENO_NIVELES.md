@@ -22,8 +22,8 @@ incumple una regla, la suite falla.
   centro de la pantalla) eso incluye la mitad que queda detrás de él.
 - **R2 · Salida segura**: el jugador nace apoyado y ningún enemigo nace a
   menos de 160 px de él.
-- **R1 + R2 son la regla general al crear o colocar CUALQUIER enemigo**
-  (2026-12-01): lejos del punto de inicio. `LevelDesignRules.start_violations()`
+- **R1 + R2 + R10 son la regla general al crear o colocar CUALQUIER enemigo**
+  (2026-12-01): lejos del punto de inicio y de los controles. `LevelDesignRules.enemy_spawn_violations()`
   las comprueba juntas; además de la suite, avisa con `[AVISO]` al hornear un
   nivel (`tools/bake_levels.gd`) y con un warning en la consola al ejecutar un
   nivel desde el editor (F5/F6), para detectarlo mientras se edita.
@@ -46,6 +46,10 @@ incumple una regla, la suite falla.
 - **R9 · Meta despejada**: sobre el portal y sobre el control hay hueco
   libre para el jugador (ni techo ni plataforma fija encima a menos de
   1,5 J = 72 px; las plataformas móviles que pasan por encima no cuentan).
+- **R10 · Control despejado** (2026-12-01): ningún enemigo nace a menos de
+  320 px (6,7 J) de un control. Al reaparecer, todos los enemigos y objetos
+  vuelven a su posición inicial, así que esa posición no puede estar junto
+  al punto de reaparición. Si no cabe, mover el control o quitar el enemigo.
 
 ## 1. Principios
 
@@ -140,7 +144,7 @@ temporizadas, cintas, palancas, prensas, baja gravedad.
 | N.º | Nombre | Estructura | Idea nueva | Enemigos / trampas | No lineal |
 | --- | --- | --- | --- | --- | --- |
 | 21 | LABERINTO (hecho) | Laberinto | Cámara vertical, un camino largo. | Lancero, arquero, babosa, mago, minas, lanzadores, ruedas | Sí |
-| 22 | CAMPANARIO | Torre | Corrientes ascendentes hasta el techo del piso siguiente (la losa sigue sólida). | Arquero, babosa, mago, lanceros, prensas, sierras, techos con espinas | Sí: balcones laterales con hierbas y atajos |
+| 22 | CAMPANARIO | Torre de 7 pisos (alargada el 2026-12-01) | Corrientes ascendentes hasta el techo del piso siguiente (la losa sigue sólida). | Arquero, babosa, mago, lanceros, prensas, sierras, techos con espinas | Sí: balcones laterales con hierbas y atajos |
 | 23 | PUENTES | Franja con pozo | Cintas, después un pozo mortal de 6450 px cruzado por plataformas temporizadas y dos de descanso. | Lancero, mago, arqueros, murciélagos y centinela en el tramo de cintas | No |
 | 24 | NUBES | Franja con vertical | Regla: baja gravedad; trampolín a una ruta alta con un mago por nube; todas las plataformas llevan obstáculo o enemigo; centinela aspirador. | Murciélagos, ruedas, minas, magos, arqueros | Parcial: alturas opcionales |
 | 25 | CIUDADELA | Hub y radios | Palancas: tres torres, tres palancas, cualquier orden; abren la compuerta del portal. | Mezcla (arquero, mago, bruto, prensas) | Sí |
@@ -200,4 +204,4 @@ que se hunden, persecución. Enemigos nuevos: elemental de fuego (rebota).
 Cada paso incluye: escena de cada mecánica nueva en `scenes/world/` (o
 `scenes/enemies/`), su test, layout con los kits, horneado UNA vez (después se
 edita la escena), registro en `LevelRegistry`, smoke test del nivel, reglas
-R1-R9 en verde y entrada en `CHANGELOG.md`.
+R1-R10 en verde y entrada en `CHANGELOG.md`.

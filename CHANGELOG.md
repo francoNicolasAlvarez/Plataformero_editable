@@ -1782,3 +1782,35 @@ se añaden al final con el número siguiente.
       usa en `critical_path_smoke_test`, avisa con `[AVISO]` en
       `tools/bake_levels.gd` y con un warning al ejecutar un nivel desde el
       editor.
+
+96. **Reaparición limpia, regla R10 (enemigos lejos del control) y nivel 22
+    alargado (2026-12-01)**. Rollback previo:
+    `git reset --hard rollback/2026-12-01-03-antes-reinicio-enemigos-n22`.
+    - **Reaparecer**: los enemigos ya volvían a su sitio al morir, pero en la
+      espera de 1,2 s hasta reaparecer se movían otra vez (la babosa del
+      nivel 22 llegaba al control). `_respawn_player()` vuelve a llamar a
+      `_reset_hazards()` justo antes de `revive()`: enemigos, proyectiles,
+      trampas, zonas y objetos sujetables están en su estado inicial al
+      reaparecer. `checkpoint_smoke_test` lo comprueba (falla sin el arreglo).
+    - **R10**: ningún enemigo nace a menos de 320 px de un control.
+      `LevelDesignRules.start_violations()` pasa a llamarse
+      `enemy_spawn_violations()` (R1 + R2 + R10) y mide desde la posición de
+      nacimiento (`spawn_position()`), no desde la actual.
+      Ajustes para cumplirla:
+      - Enemigos movidos: nivel 2 (CharacterBody2D_99 -250, _101 +590),
+        7 (_112 -590), 8 (_99 +600, _101 -580), 9 (_88 +120), 14
+        (CanyonOrb16 +140), 15 (StormRouteMage11 +650), 22 (BellSlug2 +400),
+        26 (MoatSpearman1 +740, MoatArcher2 -130) y 27 (BattlementArcher0
+        -180).
+      - Controles movidos: nivel 3 a x=5140, 26 a x=3140 y 30 a x=500.
+      - Enemigos quitados: nivel 1, los 2 caminantes de las plataformas sobre
+        el control (CharacterBody2D_86 y PlatformWalker29; no hay otro hueco:
+        todas las plataformas tienen enemigo); nivel 4, PlatformGuard8 (sobre
+        la plataforma móvil que pasa encima del control).
+    - **Nivel 22 alargado**: de 5 a 7 pisos. Se añaden encima los pisos 5 y 6
+      con el mismo patrón: losas con hueco alterno, corrientes BellDraft5 y 6
+      (la 4 ahora termina bajo la losa 5), 4 prensas, 4 sierras, 4 techos con
+      espinas, 6 enemigos y una repisa con hierba. El portal sube al piso 6
+      (2050, -280); cámara `limit_top` -840; ruta y medallas recalculadas.
+      Se horneó sobre la escena existente (sus ediciones se conservan) y
+      `level_twentytwo_layout.gd` se actualizó a `FLOOR_COUNT = 7`.

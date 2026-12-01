@@ -46,11 +46,11 @@ func _run() -> void:
 		else:
 			failures += 1
 			print("[FALLO] nivel %d (error %d)" % [config.number, err])
-		# Regla general de enemigos (R1/R2): avisa si alguno queda junto al
+		# Regla general de enemigos (R1/R2/R10): avisa si alguno queda junto al
 		# inicio; la cámara necesita unos frames para colocarse.
 		for _frame in 5:
 			await physics_frame
-		for problem in LevelDesignRules.start_violations(level):
+		for problem in LevelDesignRules.enemy_spawn_violations(level):
 			print("[AVISO] nivel %d: %s" % [config.number, problem])
 		root.remove_child(level)
 		level.free()

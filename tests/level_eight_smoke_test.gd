@@ -84,8 +84,11 @@ func _run() -> void:
 	var spread_originals := [1950.0, 4450.0, 6950.0, 9350.0, 11750.0]
 	var spreads := _collect_by_type(generated, "SpreadEnemy")
 	_check(spreads.size() >= 5, "El nivel 8 conserva al menos los 5 arqueros (%d)" % spreads.size())
+	# R10 (2026-12-01): el arquero junto al control (x=6450) se movió 580 px.
+	var spread_shift := {6950.0: -580.0}
 	for original_x in spread_originals:
-		_check(_has_node_at_x(spreads, LevelEightLayout.mirror_x(original_x), 616.0, 80.0, 8.0), "Arquero reflejado en x=%d" % int(LevelEightLayout.mirror_x(original_x)))
+		var expected_x: float = LevelEightLayout.mirror_x(original_x) + float(spread_shift.get(original_x, 0.0))
+		_check(_has_node_at_x(spreads, expected_x, 616.0, 80.0, 8.0), "Arquero reflejado en x=%d" % int(expected_x))
 
 	var herbs := level.get_tree().get_nodes_in_group("healing_pickups")
 	_check(herbs.size() == 6, "El nivel 8 conserva las 6 hierbas")

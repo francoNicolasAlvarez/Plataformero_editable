@@ -60,8 +60,8 @@ func _check_level(number: int, path: String) -> void:
 			close += 1
 	_check(close == 0, "%s: ningún enemigo nace a menos de %d px del jugador" % [tag, int(SPAWN_SAFE_RADIUS)])
 
-	var early := LevelDesignRules.start_violations(level)
-	_check(early.is_empty(), "%s: R1/R2 enemigos lejos del inicio %s" % [tag, str(early)])
+	var early := LevelDesignRules.enemy_spawn_violations(level)
+	_check(early.is_empty(), "%s: R1/R2/R10 enemigos lejos del inicio y del control %s" % [tag, str(early)])
 	var loose := _loose_spikes_on_platforms(level)
 	_check(loose.is_empty(), "%s: R5 sin pinchos sueltos sobre plataformas %s" % [tag, str(loose)])
 	var herbs := LevelDesignRules.count_in_level(level, "healing_pickups")

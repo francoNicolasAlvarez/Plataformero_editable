@@ -75,6 +75,23 @@ func _run() -> void:
 		"El tiempo real de la medalla no se reinicia al morir"
 	)
 
+	# Regla (2026-12-01): lo que se mueve durante la espera de la muerte vuelve
+	# a su posición inicial al reaparecer (no solo en el momento de morir).
+	var walker: TrainingDummy = null
+	for enemy in get_nodes_in_group("enemies"):
+		if enemy is WalkerEnemy and level.is_ancestor_of(enemy):
+			walker = enemy
+			break
+	await _wait_physics(70)
+	level._lives = 3  # tercera muerte del test: que no acabe en "sin vidas"
+	player.take_damage(9999)
+	await _wait_physics(10)
+	var start_spot := LevelDesignRules.spawn_position(walker)
+	walker.global_position = start_spot + Vector2(300.0, 0.0)
+	await _wait_until_alive(player)
+	_check(walker.global_position.distance_to(start_spot) < 12.0,
+		"Al reaparecer los enemigos vuelven a su posición inicial (%d px)" % int(walker.global_position.distance_to(start_spot)))
+
 	print("")
 	print("Comprobaciones: %d | Fallos: %d" % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)

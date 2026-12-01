@@ -8,14 +8,18 @@ extends RefCounted
 ## ascendente (se sube sin plataformas y se sale hacia un lado). Cada corriente
 ## llega hasta el techo del piso siguiente (la cara inferior de la losa de
 ## arriba), que sigue siendo sólida: no se atraviesa. Dos balcones opcionales
-## con hierba (escalones) aparecen fuera del camino principal. Obstáculos: prensas,
+## con hierba (escalones) aparecen fuera del camino principal.
+## Alargado (2026-12-01): siete pisos (se añadieron los pisos 5 y 6 encima,
+## con el mismo patrón) y una tercera repisa con hierba en el piso 6. La escena
+## horneada sigue siendo la fuente de verdad; estas constantes describen la
+## estructura y las usa world5_levels_smoke_test. Obstáculos: prensas,
 ## sierras de suelo, techos con espinas (pegados a la losa de arriba, junto a
 ## la salida de cada corriente: sin vigas ni cadenas) y varios enemigos por piso.
 
 const WIDTH := 2200.0
 const FLOOR_PITCH := 420.0
 const FLOOR0_TOP := 2300.0
-const FLOOR_COUNT := 5
+const FLOOR_COUNT := 7
 const SLAB_THICKNESS := 40.0
 const HOLE_WIDTH := 280.0
 const HOLE_RIGHT := [1800.0, 2080.0]
@@ -28,19 +32,21 @@ const TOP_DRAFT_HEIGHT := 400.0
 const SPIKE_HEIGHT := 50.0
 
 ## Sierras de suelo: [piso, x, recorrido].
-const SAWS := [[0, 720.0, 60.0], [0, 1450.0, 60.0], [1, 780.0, 70.0], [1, 1250.0, 60.0], [2, 540.0, 60.0], [2, 760.0, 60.0], [3, 1000.0, 60.0], [4, 500.0, 80.0], [4, 1250.0, 60.0]]
+const SAWS := [[0, 720.0, 60.0], [0, 1450.0, 60.0], [1, 780.0, 70.0], [1, 1250.0, 60.0], [2, 540.0, 60.0], [2, 760.0, 60.0], [3, 1000.0, 60.0], [4, 500.0, 80.0], [4, 1250.0, 60.0], [5, 1050.0, 60.0], [5, 1600.0, 50.0], [6, 950.0, 60.0], [6, 1750.0, 40.0]]
 ## Techos con espinas pegados a la losa de arriba, junto a la salida de cada
 ## corriente: [corriente k, ancho, separación respecto a la anterior]. Quien
 ## sale volando pegado al techo se las encuentra: hay que salir más abajo.
-const SPIKE_CEILINGS := [[1, 160.0, 20.0], [1, 120.0, 300.0], [2, 160.0, 20.0], [2, 120.0, 300.0], [3, 160.0, 20.0], [3, 120.0, 300.0]]
+const SPIKE_CEILINGS := [[1, 160.0, 20.0], [1, 120.0, 300.0], [2, 160.0, 20.0], [2, 120.0, 300.0], [3, 160.0, 20.0], [3, 120.0, 300.0], [4, 160.0, 20.0], [4, 120.0, 300.0], [5, 160.0, 20.0], [5, 120.0, 300.0]]
 
-## Crusher x por piso (0..4).
+## Crusher x por piso (0..6).
 const CRUSHERS := {
 	0: [560.0, 1250.0],
 	1: [900.0, 1500.0],
 	2: [420.0, 880.0, 1550.0],
 	3: [800.0, 1300.0],
 	4: [700.0, 1500.0],
+	5: [650.0, 1250.0],
+	6: [750.0, 1350.0],
 }
 
 
@@ -100,7 +106,8 @@ static func build(level: Node2D) -> void:
 	LevelKit.herb(world, 1000.0, floor_top(3))
 	LevelKit.place_player(level, Vector2(150.0, floor_top(0) - 30.0))
 	TowerKit.portal(level, Vector2(WIDTH - 150.0, floor_top(FLOOR_COUNT - 1) - 60.0))
-	TowerKit.camera(level, Rect2(0.0, 0.0, WIDTH, float(LIMIT_BOTTOM)), true)
+	var top := floor_top(FLOOR_COUNT - 1) - 620.0
+	TowerKit.camera(level, Rect2(0.0, top, WIDTH, float(LIMIT_BOTTOM) - top), true)
 	level.call("set_route", route())
 
 
@@ -130,6 +137,12 @@ static func _build_enemies(world: Node2D) -> void:
 	LevelKit.spearman(world, "BellSpearman4", 950.0, floor_top(4))
 	LevelKit.archer(world, "BellArcher4", 1100.0, floor_top(4))
 	LevelKit.mage(world, "BellMage4", 1650.0, floor_top(4))
+	LevelKit.archer(world, "BellArcher5", 1450.0, floor_top(5))
+	LevelKit.spearman(world, "BellSpearman5", 850.0, floor_top(5))
+	LevelKit.mage(world, "BellMage5", 450.0, floor_top(5))
+	LevelKit.slug(world, "BellSlug6", 600.0, floor_top(6))
+	LevelKit.spearman(world, "BellSpearman6", 1200.0, floor_top(6))
+	LevelKit.mage(world, "BellMage6", 1550.0, floor_top(6))
 
 
 ## Sierras de suelo y techos con espinas.
@@ -165,3 +178,6 @@ static func _build_balconies(world: Node2D) -> void:
 	TowerKit.block(world, Rect2(1000.0, floor_b - 143.0, 150.0, 24.0), "BellBalconyB_Step", TowerKit.STONE_LIGHT)
 	TowerKit.block(world, Rect2(1170.0, floor_b - 299.0, 170.0, 24.0), "BellBalconyB_Ledge", TowerKit.STONE_LIGHT)
 	LevelKit.herb(world, 1255.0, floor_b - 299.0)
+	var floor_c := floor_top(6)
+	TowerKit.block(world, Rect2(980.0, floor_c - 143.0, 150.0, 24.0), "BellBalconyC_Step", TowerKit.STONE_LIGHT)
+	LevelKit.herb(world, 1055.0, floor_c - 143.0)
