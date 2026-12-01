@@ -227,6 +227,17 @@ static func seg_pit_portal(world: Node2D, x0: float, tag: String, tier: int, gro
 	LevelKit.saw(world, Vector2(x0 + 60.0, GROUND - 30.0), 40.0, 1.3).name = "%sSaw" % tag
 
 
+## Cinta transportadora de 600 px que sustituye al suelo (alterna sentido por
+## ranura: en contra frena, a favor acelera) con un láser encima y pinchos al
+## final; el suelo fijo de antes y de después lo pone `ground_with_gaps`.
+static func seg_belt(world: Node2D, x0: float, tag: String, tier: int, ground_gap: Array) -> void:
+	ground_gap.append([x0 + 220.0, x0 + 820.0])
+	var belt := LevelKit.platform(world, Vector2(x0 + 520.0, GROUND + 40.0), Vector2(600.0, 80.0), PANEL_DARK, Platform.Kind.STATIC, "%sBelt" % tag)
+	belt.conveyor_speed = -260.0 if int(x0 / SLOT) % 2 == 0 else 260.0
+	laser_v(world, x0 + 520.0, EMITTER_Y, GROUND, "%sBeltLaser" % tag, 0.4, tier)
+	spikes(world, x0 + 900.0, 3)
+
+
 ## Tramo de descanso: hierba y una roca (sin trampas).
 static func seg_rest(world: Node2D, x0: float, tag: String, _tier: int) -> void:
 	LevelKit.herb(world, x0 + 520.0, GROUND)
@@ -289,6 +300,8 @@ static func sequence(world: Node2D, kinds: Array, first_x: float, tag_prefix: St
 				seg_pit_portal(world, x0, tag, level_tier, gaps)
 			"gravity":
 				seg_gravity(world, x0, tag, level_tier)
+			"belt":
+				seg_belt(world, x0, tag, level_tier, gaps)
 			"rest":
 				seg_rest(world, x0, tag, level_tier)
 			"calm":

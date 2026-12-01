@@ -1890,3 +1890,5 @@ se añaden al final con el número siguiente.
        proximidad pedía solapes con la vigilancia apagada al reaparecer (niveles
        25, 27, 28 y 29); corregido en `proximity_mine.gd`.
      - Instrucciones del menú: sección LABORATORIO.
+     - Segmento `belt` (cinta transportadora de 600 px con láser encima, alterna
+       sentido) en los niveles 34 y 35; nivel 20 +1 enemigo con `add_enemies.gd`.

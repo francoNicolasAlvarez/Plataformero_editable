@@ -9,7 +9,7 @@ extends RefCounted
 const WIDTH := 13700.0
 const G := LabKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["gate", "wall_portal", "electric", "turret", "calm", "fences", "pit_portal", "drone", "electric", "gate", "turret"]
+const KINDS := ["gate", "wall_portal", "electric", "turret", "calm", "fences", "pit_portal", "drone", "electric", "belt", "turret"]
 const CHECKPOINT_SLOT := 4
 const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)
 

@@ -189,7 +189,12 @@ func _test_levels() -> void:
 				_check(LevelDesignRules.count_in_level(level, "gravity_zones") >= 4, "33: zonas de gravedad por tramos")
 				_check(level.get_node_or_null("LevelThirtythreeGenerated/LabCeiling") != null, "33: techo continuo")
 			34:
-				_check(LevelDesignRules.count_in_level(level, "electric_floors") >= 5, "34: suelos eléctricos")
+				_check(LevelDesignRules.count_in_level(level, "electric_floors") >= 3, "34: suelos eléctricos")
+				var belts := 0
+				for node in level.find_children("*Belt", "Platform", true, false):
+					if absf((node as Platform).conveyor_speed) > 100.0:
+						belts += 1
+				_check(belts >= 2, "34: cintas transportadoras (%d)" % belts)
 			35:
 				var player := level.get_node("Player") as Player
 				_check(player.health.max_health == 1, "35: regla de un solo golpe")

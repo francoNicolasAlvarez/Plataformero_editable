@@ -180,7 +180,7 @@ línea roja avisa, se bloquea 0,3 s y dispara a ese punto) y **dron
 bombardero** (`PatrolDrone`: patrulla, se para con luz roja 0,8 s y suelta una
 bomba vertical). Los niveles se componen de SEGMENTOS de 1050 px de `LabKit`
 (`gate`, `fences`, `turret`, `drone`, `electric`, `wall_portal`, `pit_portal`,
-`gravity`, `rest`, `calm`) con un enemigo de suelo entre ranuras.
+`gravity`, `belt`, `rest`, `calm`) con un enemigo de suelo entre ranuras.
 
 | N.º | Nombre | Largo | Idea (tal como está construido) | No lineal |
 | --- | --- | --- | --- | --- |

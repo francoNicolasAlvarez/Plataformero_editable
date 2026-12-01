@@ -2,13 +2,13 @@ class_name LevelThirtyfourLayout
 extends RefCounted
 ## Nivel 34 (2026-12-01): "CORTOCIRCUITO" (7-4). Suelo eléctrico en tramos de
 ## 640 px con piedras de apoyo a 110 px (se salta de piedra en piedra o se
-## cruza al apagarse), drones bombarderos, torretas y láseres. El más largo
+## cruza al apagarse), cintas con láser, drones bombarderos, torretas y láseres. El más largo
 ## del mundo: 15 500 px.
 
 const WIDTH := 15500.0
 const G := LabKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["electric", "drone", "electric", "fences", "turret", "electric", "rest", "drone", "electric", "gate", "electric", "turret", "drone"]
+const KINDS := ["electric", "drone", "belt", "fences", "turret", "electric", "rest", "drone", "belt", "gate", "electric", "turret", "drone"]
 const CHECKPOINT_SLOT := 6
 const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)
 
@@ -19,8 +19,8 @@ static func route() -> PackedVector2Array:
 
 static func build(level: Node2D) -> void:
 	var world := LabKit.start(level, "LevelThirtyfourGenerated", WIDTH)
-	LevelKit.ground(world, 0.0, WIDTH, LabKit.FLOOR)
-	LabKit.sequence(world, KINDS, FIRST_X, "Short", 2)
+	var gaps := LabKit.sequence(world, KINDS, FIRST_X, "Short", 2)
+	LabKit.ground_with_gaps(world, WIDTH, gaps)
 	LabKit.fillers(world, KINDS, FIRST_X, "Short", CHECKPOINT_SLOT)
 	LevelKit.checkpoint(world, FIRST_X + LabKit.SLOT * float(CHECKPOINT_SLOT) + 525.0, G)
 	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 3.0 + 525.0, G)
