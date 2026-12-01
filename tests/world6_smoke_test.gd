@@ -351,12 +351,33 @@ func _test_level_28() -> void:
 func _test_level_29() -> void:
 	var level := await _load(29)
 	_check(get_nodes_in_group("hazards").size() >= 3, "29: tres catapultas")
-	_check(level.find_children("CatapultWall*", "Node", true, false).size() == 3, "29: tres muros que exigen caja o resorte")
+	_check(level.find_children("CatapultWall*", "Node", true, false).size() == 5, "29: cinco muros (tres con caja o resorte y dos altos solo con resorte)")
+	_check(get_nodes_in_group("checkpoints").is_empty(), "29: sin punto de control")
+	_check(get_nodes_in_group("hazards").size() >= 4, "29: cuatro catapultas")
 	var kinds := {}
 	for item in get_nodes_in_group("grab_items"):
 		kinds[(item as GrabItem).kind] = true
 	_check(kinds.has(GrabItem.Kind.CRATE) and kinds.has(GrabItem.Kind.SPRING) and kinds.has(GrabItem.Kind.ROCK), "29: hay cajas, resortes y rocas")
+	var length := (level.get_node("ExitPortal") as Node2D).global_position.x
+	_check(length >= 10500.0, "29: el nivel es un 20 %% más largo (portal en x=%d)" % int(length))
+	# Muros altos (2026-12-01): sin resorte no se pasan (la caja no basta) y con él sí.
+	for wall_name in ["CatapultWall3", "CatapultWall4"]:
+		var wall := level.find_child(wall_name, true, false) as Platform
+		var wall_top: float = wall.global_position.y - wall.platform_size.y * 0.5
+		_check(616.0 - wall_top > 312.0 + 38.0 + 8.0, "29: %s no se supera con caja + doble salto (%d px)" % [wall_name, int(616.0 - wall_top)])
+		var spring := level.find_child("CatapultItem%s" % wall_name.right(1), true, false) as GrabItem
+		_check(spring != null and spring.kind == GrabItem.Kind.SPRING, "29: %s tiene su resorte delante" % wall_name)
+		await _place_player(level, spring.global_position)
+		await _wait_physics(5)
+		var rise := await _max_rise(level, Vector2(spring.global_position.x + 10.0, 616.0))
+		_check(rise >= 616.0 - (wall_top - 24.0) + 5.0, "29: con el resorte se pasa %s (subida %d px)" % [wall_name, int(rise)])
+		spring.reset_to_start()
 	await _unload(level)
+
+	# Los objetos que se gastan reaparecen (2026-12-01).
+	var probe := GrabItem.new()
+	_check(probe.respawn_time > 0.0, "objetos: la reposición está activada por defecto")
+	probe.free()
 
 
 # --- Nivel 30 -------------------------------------------------------------

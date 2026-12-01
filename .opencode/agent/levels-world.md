@@ -13,7 +13,7 @@ Reglas generales R1-R10 (DISENO_NIVELES.md sección 0, `LevelDesignRules`, compr
 - R1 ningún enemigo en la primera mitad de la pantalla inicial (en hubs, también detrás del jugador).
 - R2 salida apoyada y sin enemigos a < 160 px. R3 espaciado PlatformSpacing (en diagonal basta un hueco). R4 portal y control apoyados, dentro de la cámara, escena siguiente existente.
 - R5 clavos sobre plataformas = Platform.Kind.SPIKED; pinchos sueltos solo sobre el suelo.
-- R6 al menos una hierba curativa. R7 exactamente un control (bandera). R8 avisos de trampas >= 0,4 s. R9 hueco libre sobre el portal y el control.
+- R6 al menos una hierba curativa. R7 exactamente un control (bandera), salvo niveles 28 y 29 (sin control). R8 avisos de trampas >= 0,4 s. R9 hueco libre sobre el portal y el control.
 - R10 ningún enemigo nace a menos de 320 px de un control.
 - Al crear o recolocar enemigos: respeta R1, R2, R10 (`enemy_spawn_violations()`, avisa al hornear y en el editor) y 200 px entre enemigos; si no caben, quítalos y dilo.
 

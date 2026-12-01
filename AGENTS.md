@@ -70,6 +70,7 @@ Motor (no está en el PATH):
 | Invulnerabilidad tras golpe | 0,5 s (`PlayerStats.invulnerability_time`) |
 | Vidas por nivel | 3. Al morir se reaparece en el último control con vida completa |
 | Reaparecer | Enemigos, proyectiles, trampas y objetos sujetables vuelven a su estado inicial al morir y otra vez al reaparecer (`_reset_hazards`). Los enemigos derrotados (zona 6) siguen derrotados |
+| Puntos de control | Un control por nivel, salvo 6-3 (nivel 28) y 6-4 (nivel 29), que no tienen (`LevelDesignRules.NO_CHECKPOINT_LEVELS`): ahí se reaparece en el inicio |
 | Cronómetro | 70 s por nivel. Al activar un control, si quedan menos de 30 s la cuenta sube a 30 s. Al reaparecer vuelve al tiempo que quedaba al activar el control (sin control: límite completo). El tiempo real (`elapsed`) sigue contando y decide la medalla |
 | Sin vidas | Pantalla de muerte: reintentar nivel / empezar la zona / volver a la zona 1 / menú / salir |
 | Tiempo agotado | Vuelve al nivel 1 |
@@ -77,7 +78,7 @@ Motor (no está en el PATH):
 | Desbloqueo | La zona n+1 se abre al completar todos los niveles de la zona n seguidos en una pasada. `SaveGame.DEV_UNLOCK_ALL` abre todo solo al ejecutar desde el editor |
 | Movimiento | Corre siempre (532 px/s); salto 125 px + doble salto siempre disponible (~312 px con ambos); S/abajo: caída rápida (clavado si se mantiene al aterrizar) |
 | Impulso (Ctrl) | 0,135 s (~154 px), enfriamiento 0,4 s; no gasta el doble salto; atraviesa enemigos y proyectiles (intangible + 0,15 s), no trampas ni pozos |
-| Objetos sujetables (zona 6) | Caja (peldaño), roca (Ctrl la lanza), resorte (salto x1,55 tres veces) |
+| Objetos sujetables (zona 6) | Caja (peldaño), roca (Ctrl la lanza), resorte (salto x1,55 tres veces). Los gastados (roca lanzada, resorte agotado) reaparecen a los 8 s (`respawn_time`) |
 | Unidad | 1 J = 48 px (altura del jugador; ancho 30 px), `GameUnits` |
 
 Controles (reconfigurables en Opciones): A/D o flechas mover · Espacio saltar

@@ -36,7 +36,7 @@ incumple una regla, la suite falla.
   (`Platform.Kind.SPIKED`); nunca un pincho suelto encima de una plataforma.
   Los pinchos sueltos solo van sobre el suelo.
 - **R6 · Curación**: al menos una hierba curativa por nivel.
-- **R7 · Un control**: exactamente un control (bandera) por nivel, a mitad
+- **R7 · Un control**: exactamente un control (bandera) por nivel (salvo 6-3 y 6-4, sin control desde 2026-12-01), a mitad
   del recorrido (en niveles no lineales, en el centro de la estructura).
 - **R8 · Aviso suficiente**: toda trampa con ciclo avisa al menos **0,4 s**
   antes de dañar (0,8 s si el golpe es pesado: prensas, catapultas, rocas);

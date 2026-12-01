@@ -8,7 +8,8 @@ extends CharacterBody2D
 ##    enemigos sin candado (`ChannelLock`) y se rompe al chocar.
 ##  - SPRING (resorte): mientras se lleva, los saltos son un 55 % más altos;
 ##    gasta una carga por salto (3) y desaparece al agotarse.
-## `respawn_time` > 0 repone el objeto en su sitio tras gastarse. Al morir el
+## `respawn_time` (8 s por defecto, 2026-12-01; 0 = no se repone) repone el
+## objeto en su sitio tras gastarse (roca lanzada, resorte agotado). Al morir el
 ## jugador todos vuelven a su posición inicial (`reset_to_start`).
 
 enum Kind { CRATE, ROCK, SPRING }
@@ -19,7 +20,7 @@ const ROCK_DAMAGE := 99
 const SPRING_BOOST := 1.55
 
 @export var kind: Kind = Kind.CRATE
-@export_range(0.0, 60.0, 0.5) var respawn_time: float = 0.0
+@export_range(0.0, 60.0, 0.5) var respawn_time: float = 8.0
 
 var held_by: Player = null
 var placed: bool = false

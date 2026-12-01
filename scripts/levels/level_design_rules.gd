@@ -19,7 +19,9 @@ extends RefCounted
 ## R5 Los clavos sobre plataformas usan `Platform.Kind.SPIKED` (clavos en los
 ##    bordes, centro libre), nunca un pincho suelto encima.
 ## R6 Al menos una hierba curativa por nivel. -> `count_in_level()`
-## R7 Exactamente un control (bandera) por nivel. -> `count_in_level()`
+## R7 Exactamente un control (bandera) por nivel, salvo los niveles de
+##    `NO_CHECKPOINT_LEVELS` (6-3 y 6-4, sin control desde 2026-12-01).
+##    -> `count_in_level()`, `expected_checkpoints()`
 ## R8 Toda trampa con ciclo avisa >= 0,4 s antes de dañar (>= 0,8 s si el golpe
 ##    es pesado: prensas y catapultas). -> `short_warnings()`
 ## R10 Ningún enemigo nace a menos de 320 px de un control (2026-12-01): al
@@ -109,6 +111,15 @@ static func enemy_spawn_violations(level: Node2D) -> Array[String]:
 			if node != null and level.is_ancestor_of(node) and spawn_position(node).distance_to(at) < CHECKPOINT_SAFE_RADIUS:
 				problems.append("R10 %s a %d px del control" % [node.name, int(spawn_position(node).distance_to(at))])
 	return problems
+
+
+## Niveles sin punto de control por diseño (2026-12-01): 28 (6-3) y 29 (6-4).
+const NO_CHECKPOINT_LEVELS := [28, 29]
+
+
+## Controles que debe tener el nivel `number` (R7).
+static func expected_checkpoints(number: int) -> int:
+	return 0 if number in NO_CHECKPOINT_LEVELS else 1
 
 
 static func count_in_level(level: Node, group: String) -> int:

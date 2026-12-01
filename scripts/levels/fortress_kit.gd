@@ -101,7 +101,7 @@ static func gravity_zone(world: Node2D, rect: Rect2, node_name: String) -> Gravi
 	return node
 
 
-static func item(world: Node2D, kind: GrabItem.Kind, position: Vector2, node_name: String, respawn: float = 0.0) -> GrabItem:
+static func item(world: Node2D, kind: GrabItem.Kind, position: Vector2, node_name: String, respawn: float = 8.0) -> GrabItem:
 	var node := GrabItem.new()
 	node.name = node_name
 	node.kind = kind

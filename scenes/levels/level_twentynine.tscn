@@ -53,7 +53,7 @@ level_variant = 29
 next_level_path = "res://scenes/levels/level_thirty.tscn"
 level_name = "NIVEL 6-4"
 baked = true
-route_points = PackedVector2Array(150, 616, 2420, 616, 2500, 286, 5120, 616, 5200, 286, 7920, 616, 8000, 286, 8800, 616)
+route_points = PackedVector2Array(150, 616, 2420, 616, 2500, 286, 5120, 616, 5200, 286, 7270, 616, 7350, 216, 8270, 616, 8350, 216, 9720, 616, 9800, 286, 10600, 616)
 gold_medal_time = 24.0
 silver_medal_time = 30.5
 metadata/start_point = Vector2(150, 610)
@@ -148,7 +148,7 @@ script = ExtResource("4_tsn3i")
 stats = ExtResource("5_u3xdm")
 
 [node name="ExitPortal" type="Area2D" parent="." unique_id=826850953 instance=ExtResource("6_04rql")]
-position = Vector2(8800, 580)
+position = Vector2(10600, 580)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("7_a0cqo")
@@ -158,7 +158,7 @@ position = Vector2(150, 360)
 zoom = Vector2(0.62, 0.62)
 limit_left = 0
 limit_top = 0
-limit_right = 9000
+limit_right = 10800
 limit_bottom = 720
 limit_smoothed = true
 script = ExtResource("9_y4wxy")
@@ -179,7 +179,7 @@ script = ExtResource("12_mmr4h")
 z_index = -30
 offset_left = -300.0
 offset_top = -300.0
-offset_right = 9300.0
+offset_right = 11100.0
 offset_bottom = 1100.0
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_b5v4q")
@@ -447,7 +447,7 @@ polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.
 [node name="Node2D_60" type="Node2D" parent="LevelTwentynineGenerated" unique_id=1364733489]
 modulate = Color(1, 1, 1, 0.85)
 z_index = -20
-position = Vector2(7170, 1000)
+position = Vector2(8970, 1000)
 scale = Vector2(1.3, 1.3)
 
 [node name="Polygon2D_61" type="Polygon2D" parent="LevelTwentynineGenerated/Node2D_60" unique_id=269167620]
@@ -473,7 +473,7 @@ polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.
 [node name="Node2D_66" type="Node2D" parent="LevelTwentynineGenerated" unique_id=809263086]
 modulate = Color(1, 1, 1, 0.85)
 z_index = -20
-position = Vector2(7903, 141)
+position = Vector2(9703, 141)
 scale = Vector2(1.55, 1.55)
 
 [node name="Polygon2D_67" type="Polygon2D" parent="LevelTwentynineGenerated/Node2D_66" unique_id=1960637364]
@@ -499,7 +499,7 @@ polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.
 [node name="Node2D_72" type="Node2D" parent="LevelTwentynineGenerated" unique_id=576458734]
 modulate = Color(1, 1, 1, 0.85)
 z_index = -20
-position = Vector2(8636, 682)
+position = Vector2(10436, 682)
 scale = Vector2(0.8, 0.8)
 
 [node name="Polygon2D_73" type="Polygon2D" parent="LevelTwentynineGenerated/Node2D_72" unique_id=60551575]
@@ -705,11 +705,11 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Platform" type="AnimatableBody2D" parent="LevelTwentynineGenerated" unique_id=910007826 instance=ExtResource("13_0ggv1")]
-position = Vector2(4500, 680)
+position = Vector2(5400, 680)
 collision_mask = 0
 sync_to_physics = false
 script = ExtResource("14_oqkin")
-platform_size = Vector2(9000, 80)
+platform_size = Vector2(10800, 80)
 platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
 
 [node name="Catapult0" type="Node2D" parent="LevelTwentynineGenerated" unique_id=173066897]
@@ -733,10 +733,10 @@ initial_delay = 0.8
 
 [node name="Catapult2" type="Node2D" parent="LevelTwentynineGenerated" unique_id=43601241]
 z_index = 2
-position = Vector2(7400, 640)
+position = Vector2(9200, 640)
 script = ExtResource("15_ajpu0")
-min_x = 6300.0
-max_x = 8700.0
+min_x = 8100.0
+max_x = 10500.0
 warning_time = 1.6
 active_time = 1.0
 initial_delay = 1.6
@@ -816,7 +816,7 @@ kind = 1
 respawn_time = 8.0
 
 [node name="CatapultWall2" type="AnimatableBody2D" parent="LevelTwentynineGenerated" unique_id=849794461 instance=ExtResource("13_0ggv1")]
-position = Vector2(8000, 475)
+position = Vector2(9800, 475)
 collision_mask = 0
 sync_to_physics = false
 script = ExtResource("14_oqkin")
@@ -824,17 +824,17 @@ platform_size = Vector2(60, 330)
 platform_color = Color(0.34509805, 0.3137255, 0.41568628, 1)
 
 [node name="CatapultItem2" type="CharacterBody2D" parent="LevelTwentynineGenerated" unique_id=885829928]
-position = Vector2(7580, 621)
+position = Vector2(9380, 621)
 collision_layer = 0
 script = ExtResource("16_4v7lf")
 
 [node name="CatapultSpearman2" type="CharacterBody2D" parent="LevelTwentynineGenerated" unique_id=1824417988 groups=["enemies"] instance=ExtResource("17_wnkei")]
-position = Vector2(8500, 610)
+position = Vector2(10300, 610)
 collision_layer = 4
 script = ExtResource("18_bcjo4")
 
 [node name="CatapultArcher2" type="CharacterBody2D" parent="LevelTwentynineGenerated" unique_id=1485101481 groups=["enemies"] instance=ExtResource("19_vb100")]
-position = Vector2(8900, 588)
+position = Vector2(10700, 588)
 collision_layer = 4
 floor_snap_length = 6.0
 script = ExtResource("20_epn15")
@@ -845,7 +845,7 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="CatapultRock2" type="CharacterBody2D" parent="LevelTwentynineGenerated" unique_id=2012039783]
-position = Vector2(8250, 626)
+position = Vector2(10050, 626)
 collision_layer = 0
 script = ExtResource("16_4v7lf")
 kind = 1
@@ -888,12 +888,12 @@ script = ExtResource("22_6a1q0")
 shoot_range = 520.0
 
 [node name="CatapultSpearman5" type="CharacterBody2D" parent="LevelTwentynineGenerated" unique_id=136322736 groups=["enemies"] instance=ExtResource("17_wnkei")]
-position = Vector2(6900, 610)
+position = Vector2(8700, 610)
 collision_layer = 4
 script = ExtResource("18_bcjo4")
 
 [node name="CatapultMage3" type="CharacterBody2D" parent="LevelTwentynineGenerated" unique_id=1565930845 groups=["enemies"] instance=ExtResource("21_dfn3g")]
-position = Vector2(8200, 586)
+position = Vector2(10000, 586)
 collision_layer = 4
 floor_snap_length = 6.0
 script = ExtResource("22_6a1q0")
@@ -1034,7 +1034,7 @@ cooldown_time = 1000000000.0
 auto_cycle = false
 
 [node name="Catapult1High3" type="AnimatableBody2D" parent="LevelTwentynineGenerated" unique_id=354615073 instance=ExtResource("13_0ggv1")]
-position = Vector2(7150, 431)
+position = Vector2(8950, 431)
 collision_mask = 0
 sync_to_physics = false
 script = ExtResource("14_oqkin")
@@ -1042,7 +1042,7 @@ platform_size = Vector2(220, 24)
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
 [node name="Catapult1High3Archer" type="CharacterBody2D" parent="LevelTwentynineGenerated" unique_id=892150892 groups=["enemies"] instance=ExtResource("19_vb100")]
-position = Vector2(7106, 367)
+position = Vector2(8906, 367)
 collision_layer = 4
 floor_snap_length = 6.0
 script = ExtResource("20_epn15")
@@ -1053,14 +1053,14 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="Catapult1High4" type="AnimatableBody2D" parent="LevelTwentynineGenerated" unique_id=1521192818 instance=ExtResource("13_0ggv1")]
-position = Vector2(7600, 262)
+position = Vector2(9400, 262)
 collision_mask = 0
 sync_to_physics = false
 script = ExtResource("14_oqkin")
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
 [node name="Catapult1High4Mage" type="CharacterBody2D" parent="LevelTwentynineGenerated" unique_id=1620862574 groups=["enemies"] instance=ExtResource("21_dfn3g")]
-position = Vector2(7560, 196)
+position = Vector2(9360, 196)
 collision_layer = 4
 floor_snap_length = 6.0
 script = ExtResource("22_6a1q0")
@@ -1091,19 +1091,12 @@ move_range = 80.0
 move_speed = 1.0
 
 [node name="CatapultAerialSaw3" type="Area2D" parent="LevelTwentynineGenerated" unique_id=609932559 groups=["saws", "traps"] instance=ExtResource("29_jlvn3")]
-position = Vector2(7800, 540)
+position = Vector2(9600, 540)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("30_t30ll")
 move_range = 80.0
 move_speed = 1.0
-
-[node name="Checkpoint" type="Area2D" parent="LevelTwentynineGenerated" unique_id=2095035893 instance=ExtResource("31_e08h5")]
-position = Vector2(4700, 592)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("32_6rcd1")
 
 [node name="HealingHerb" type="Area2D" parent="LevelTwentynineGenerated" unique_id=2128824534 groups=["healing_pickups"] instance=ExtResource("33_p7mjr")]
 position = Vector2(3600, 606)
@@ -1117,9 +1110,75 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("34_n62wa")
 
+[node name="Catapult3" type="Node2D" parent="LevelTwentynineGenerated"]
+z_index = 2
+position = Vector2(7000, 640)
+script = ExtResource("15_ajpu0")
+min_x = 6300.0
+max_x = 8500.0
+warning_time = 1.6
+active_time = 1.0
+initial_delay = 0.8
+
+[node name="CatapultWall3" type="AnimatableBody2D" parent="LevelTwentynineGenerated" instance=ExtResource("13_0ggv1")]
+position = Vector2(7350, 440)
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("14_oqkin")
+platform_size = Vector2(60, 400)
+platform_color = Color(0.34509805, 0.3137255, 0.41568628, 1)
+
+[node name="CatapultItem3" type="CharacterBody2D" parent="LevelTwentynineGenerated"]
+position = Vector2(6950, 621)
+collision_layer = 0
+script = ExtResource("16_4v7lf")
+kind = 2
+respawn_time = 10.0
+
+[node name="CatapultRock3" type="CharacterBody2D" parent="LevelTwentynineGenerated"]
+position = Vector2(7600, 626)
+collision_layer = 0
+script = ExtResource("16_4v7lf")
+kind = 1
+respawn_time = 8.0
+
+[node name="CatapultSpearman6" type="CharacterBody2D" parent="LevelTwentynineGenerated" groups=["enemies"] instance=ExtResource("17_wnkei")]
+position = Vector2(7750, 610)
+collision_layer = 4
+script = ExtResource("18_bcjo4")
+
+[node name="CatapultWall4" type="AnimatableBody2D" parent="LevelTwentynineGenerated" instance=ExtResource("13_0ggv1")]
+position = Vector2(8350, 440)
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("14_oqkin")
+platform_size = Vector2(60, 400)
+platform_color = Color(0.34509805, 0.3137255, 0.41568628, 1)
+
+[node name="CatapultItem4" type="CharacterBody2D" parent="LevelTwentynineGenerated"]
+position = Vector2(7950, 621)
+collision_layer = 0
+script = ExtResource("16_4v7lf")
+kind = 2
+respawn_time = 10.0
+
+[node name="CatapultAerialSaw4" type="Area2D" parent="LevelTwentynineGenerated" groups=["saws", "traps"] instance=ExtResource("29_jlvn3")]
+position = Vector2(7700, 540)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("30_t30ll")
+move_range = 80.0
+move_speed = 1.0
+
+[node name="HealingHerb3" type="Area2D" parent="LevelTwentynineGenerated" groups=["healing_pickups"] instance=ExtResource("33_p7mjr")]
+position = Vector2(8150, 606)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("34_n62wa")
+
 [node name="FallZone" type="Area2D" parent="LevelTwentynineGenerated" unique_id=2038245075 instance=ExtResource("35_d3qm7")]
-position = Vector2(4500, 780)
+position = Vector2(5400, 780)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("36_lsrry")
-zone_size = Vector2(9800, 120)
+zone_size = Vector2(11600, 120)

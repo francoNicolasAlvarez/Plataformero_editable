@@ -1821,3 +1821,27 @@ se añaden al final con el número siguiente.
       sube a 30 s (`TestLevel.CHECKPOINT_MIN_TIME`). Ese valor es también el
       que se restaura al reaparecer. El tiempo real (`elapsed`) y la medalla no
       cambian. `checkpoint_smoke_test` lo comprueba.
+
+98. **Zona 6: sin control en 6-3 y 6-4, 6-4 un 20 % más largo, catapultas
+    rediseñadas, muros altos y objetos que se reponen (2026-12-01)**. Rollback
+    previo: `git reset --hard rollback/2026-12-01-05-antes-zona6-ajustes`.
+    - **Sin control**: se quita la bandera de los niveles 28 (6-3) y 29 (6-4).
+      R7 pasa a "un control por nivel salvo `LevelDesignRules.NO_CHECKPOINT_LEVELS`
+      = [28, 29]" (`expected_checkpoints()`); `critical_path` y `all_levels` lo
+      comprueban. Sin control se reaparece en el inicio con el tiempo completo.
+    - **Nivel 29 un 20 % más largo**: de 9000 a 10800 px. Se insertan 1800 px a
+      partir de x=6750 (todo lo posterior se desplaza); suelo, pozo, cielo,
+      cámara, portal y ruta (medallas recalculadas) se ajustan. Contenido nuevo:
+      cuarta catapulta, dos muros altos solo con resorte (CatapultWall3 y 4, 400
+      px: la caja + doble salto llega a ~350), sus resortes, una roca, una
+      lanza, una sierra aérea y una hierba.
+    - **Catapultas**: dibujo nuevo (ruedas, armazón en A, contrapeso, brazo con
+      cuchara que se tensa y dispara con latigazo y mira hacia su objetivo); la
+      marca de impacto se rellena según se acerca el disparo y una línea de puntos
+      muestra la trayectoria del peñasco; apuntan algo más lejos del jugador
+      (`min_ahead` 140, `max_ahead` 440).
+    - **Objetos que se gastan**: `GrabItem.respawn_time` pasa a 8 s por defecto
+      (rocas lanzadas y resortes agotados reaparecen en su sitio); 0 lo desactiva.
+      `FortressKit.item` también usa 8 s.
+    - `world6_smoke_test` comprueba la longitud, los muros altos (no se superan
+      con caja, sí con resorte) y la reposición por defecto.

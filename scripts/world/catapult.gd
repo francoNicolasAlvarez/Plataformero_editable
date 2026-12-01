@@ -6,17 +6,22 @@ extends Hazard
 ## jugador, dentro de [`min_x`, `max_x`] (la franja donde puede caer). El
 ## peñasco quita un golpe al tocar al jugador y se rompe contra el suelo. El
 ## nodo está sobre la base de la catapulta; `ground_y` es la superficie.
+## Rediseño (2026-12-01): la marca se rellena según se acerca el disparo, una
+## línea de puntos dibuja la trayectoria del peñasco y la catapulta (ruedas,
+## armazón, contrapeso y brazo con cuchara) se vuelve hacia su objetivo, se
+## tensa durante el aviso y dispara con un latigazo del brazo.
 
 const LAUNCH_ANGLE := deg_to_rad(55.0)
 
 @export var ground_y: float = 640.0
 @export var min_x: float = 0.0
 @export var max_x: float = 6000.0
-@export var min_ahead: float = 60.0
-@export var max_ahead: float = 360.0
+@export var min_ahead: float = 140.0
+@export var max_ahead: float = 440.0
 @export var gravity: float = 1200.0
 
 var target_x: float = 0.0
+var _facing: float = 1.0
 var _marker_visible: bool = false
 var _time: float = 0.0
 
@@ -38,6 +43,7 @@ func _on_state_entered(new_state: int) -> void:
 	match new_state:
 		State.WARNING:
 			target_x = _pick_target()
+			_facing = 1.0 if target_x >= global_position.x else -1.0
 			_marker_visible = true
 		State.ACTIVE:
 			_launch()
@@ -85,20 +91,71 @@ func _launch() -> void:
 
 
 func _draw() -> void:
-	# Base de madera y brazo (se levanta al cargar y cae al disparar).
-	var arm_angle := -0.6
-	if state == State.WARNING:
-		arm_angle = lerpf(-0.6, 0.9, warning_progress())
-	elif state == State.ACTIVE:
-		arm_angle = -0.9
-	draw_rect(Rect2(-34.0, -22.0, 68.0, 22.0), Color("#7a5230"), true)
-	draw_rect(Rect2(-34.0, -22.0, 68.0, 22.0), Color.BLACK, false, 3.0)
-	var tip := Vector2(0.0, -34.0) + Vector2.from_angle(arm_angle - PI * 0.5) * 62.0
-	draw_line(Vector2(0.0, -34.0), tip, Color("#4d3319"), 8.0)
-	draw_circle(tip, 11.0, Color("#8d8f99"))
-	# Marcador de impacto en el suelo (coordenadas locales).
-	if _marker_visible:
-		var local := Vector2(target_x - global_position.x, ground_y - global_position.y)
-		var blink := 0.35 + 0.35 * (0.5 + 0.5 * sin(_time * 14.0))
-		draw_circle(local + Vector2(0.0, -3.0), 46.0, Color(1.0, 0.15, 0.1, blink * 0.5))
-		draw_arc(local + Vector2(0.0, -3.0), 46.0, 0.0, TAU, 32, Color(1.0, 0.2, 0.15, 0.4 + blink), 3.0)
+	var sx := _facing
+	# Brazo: reposo atrás y abajo, se tensa durante el aviso, latigazo al disparar
+	# y vuelve despacio al reposo.
+	var rest := deg_to_rad(150.0)
+	var cocked := deg_to_rad(176.0)
+	var released := deg_to_rad(-52.0)
+	var arm_angle := rest
+	match state:
+		State.WARNING:
+			arm_angle = lerpf(rest, cocked, warning_progress())
+		State.ACTIVE:
+			arm_angle = lerpf(cocked, released, clampf(_state_time / 0.18, 0.0, 1.0))
+		State.COOLDOWN:
+			arm_angle = lerpf(released, rest, clampf(_state_time / maxf(cooldown_time, 0.01), 0.0, 1.0))
+	var pivot := Vector2(0.0, -62.0)
+	var long_end := pivot + Vector2(sx * cos(arm_angle), sin(arm_angle)) * 78.0
+	var short_end := pivot - Vector2(sx * cos(arm_angle), sin(arm_angle)) * 26.0
+	# Ruedas y viga base.
+	for wheel_x in [-26.0, 26.0]:
+		var center := Vector2(wheel_x, -13.0)
+		draw_circle(center, 13.0, Color("#3b2a18"))
+		draw_circle(center, 13.0, Color.BLACK, false, 2.5)
+		for spoke in 4:
+			var angle := PI * 0.25 * float(spoke) + float(wheel_x) * 0.01
+			draw_line(center - Vector2.from_angle(angle) * 11.0, center + Vector2.from_angle(angle) * 11.0, Color("#8a6238"), 2.0)
+		draw_circle(center, 3.5, Color("#c9a063"))
+	draw_rect(Rect2(-42.0, -30.0, 84.0, 14.0), Color("#7a5230"), true)
+	draw_rect(Rect2(-42.0, -30.0, 84.0, 14.0), Color.BLACK, false, 3.0)
+	# Armazón en A.
+	for foot in [-30.0, 30.0]:
+		draw_line(Vector2(foot, -30.0), pivot, Color("#5a3b1f"), 7.0)
+		draw_line(Vector2(foot, -30.0), pivot, Color("#8a6238"), 3.0)
+	# Brazo, contrapeso y cuchara.
+	draw_line(short_end, long_end, Color.BLACK, 11.0)
+	draw_line(short_end, long_end, Color("#a77b45"), 7.0)
+	draw_rect(Rect2(short_end - Vector2(13.0, 13.0), Vector2(26.0, 26.0)), Color("#4a4d57"), true)
+	draw_rect(Rect2(short_end - Vector2(13.0, 13.0), Vector2(26.0, 26.0)), Color.BLACK, false, 3.0)
+	draw_circle(long_end, 13.0, Color("#5c4630"))
+	draw_circle(long_end, 13.0, Color.BLACK, false, 3.0)
+	if state != State.ACTIVE and state != State.COOLDOWN or (state == State.ACTIVE and _state_time < 0.18):
+		draw_circle(long_end + Vector2(0.0, -9.0), 11.0, Color("#8d8f99"))  # peñasco cargado
+		draw_circle(long_end + Vector2(0.0, -9.0), 11.0, Color.BLACK, false, 2.0)
+	draw_circle(pivot, 5.0, Color("#c9a063"))
+	if not _marker_visible:
+		return
+	# Marca de impacto: el aro es fijo y el disco se llena hasta el disparo.
+	var local := Vector2(target_x - global_position.x, ground_y - global_position.y)
+	var blink := 0.35 + 0.35 * (0.5 + 0.5 * sin(_time * 14.0))
+	var fill := warning_progress() if state == State.WARNING else 1.0
+	draw_circle(local + Vector2(0.0, -3.0), 46.0 * maxf(fill, 0.05), Color(1.0, 0.15, 0.1, 0.25 + 0.3 * fill))
+	draw_arc(local + Vector2(0.0, -3.0), 46.0, 0.0, TAU, 32, Color(1.0, 0.2, 0.15, 0.4 + blink), 3.0)
+	draw_line(local + Vector2(-14.0, -3.0), local + Vector2(14.0, -3.0), Color(1.0, 0.85, 0.7, 0.7), 2.0)
+	draw_line(local + Vector2(0.0, -17.0), local + Vector2(0.0, 11.0), Color(1.0, 0.85, 0.7, 0.7), 2.0)
+	# Trayectoria en puntos (la misma parábola que seguirá el peñasco).
+	var origin_local := Vector2(0.0, -70.0)
+	var target_world := Vector2(target_x, ground_y - ThrownBoulder.DIAMETER * 0.5)
+	var speed := launch_speed(global_position + origin_local, target_world)
+	var velocity := Vector2(sx * cos(LAUNCH_ANGLE), -sin(LAUNCH_ANGLE)) * speed
+	var step := 0.09
+	var t := step
+	var count := 0
+	while t < 4.0 and count < 40:
+		var point := origin_local + velocity * t + Vector2(0.0, 0.5 * gravity * t * t)
+		if point.y > local.y - ThrownBoulder.DIAMETER * 0.5:
+			break
+		draw_circle(point, 3.0, Color(1.0, 0.75, 0.55, 0.35 + 0.35 * fill))
+		t += step
+		count += 1
