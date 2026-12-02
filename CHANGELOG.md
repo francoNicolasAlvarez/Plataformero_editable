@@ -1927,3 +1927,20 @@ se añaden al final con el número siguiente.
        (mueve el enemigo, acorta su patrulla, mueve la trampa suelta o, en 26 y
        27, quita un enemigo). `tools/overlap_report.gd` lista los solapes.
      - `level_eight_smoke_test` acepta los arqueros desplazados (hasta 800 px).
+
+103. **Zona 8 VOLCÁN (niveles 36-40) con la filosofía de la zona 7 (2026-12-02)**.
+     Rollback previo: `git reset --hard rollback/2026-12-02-04-antes-zona8`.
+     - **Mecánicas** (escena y prueba en `volcano_smoke_test`): `Geyser`,
+       `SinkingPlatform`, `LavaFloor` (hereda de `ElectricFloor`: tramo de fuego
+       con aspecto de lava) y `ChaseLava` (muro de lava que persigue). **Enemigo**:
+       `FireElemental` (rebota con aviso). **Fondo**: `RidgeLayer` (volcán y
+       crestas con lava, dos capas con parallax).
+     - **Niveles**: 36 GÉISERES, 37 HUNDIMIENTO, 38 ELEMENTALES, 39 CASCADA DE
+       ROCAS, 40 CORAZÓN DEL VOLCÁN (persecución). Generados con segmentos de
+       `VolcanoKit` y horneados. Cada uno cumple R1-R12 y las métricas (13-16 mil
+       px, ~1 enemigo y 3+ trampas ponderadas por 1000 px). Tramos de lava de 3 200
+       px, una plataforma segura central y 1..5 amenazas por nivel (8-1: 1).
+     - El final del juego pasa al nivel 40; el 35 lleva al 36. Los 40 niveles
+       del registro están implementados: los tests de registro y menú ya no usan
+       un "nivel pendiente".
+     - Instrucciones del menú: sección VOLCÁN.

@@ -175,6 +175,9 @@ static func trap_rect(trap: Node2D) -> Rect2:
 		var beam := trap as LaserBeam
 		var end := at + Vector2.from_angle(beam.global_rotation) * beam.beam_length
 		return Rect2(Vector2(minf(at.x, end.x), minf(at.y, end.y)), Vector2(absf(end.x - at.x), absf(end.y - at.y))).grow(beam.beam_width * 0.5 + 20.0)
+	if trap is Geyser:
+		var vent := trap as Geyser
+		return Rect2(at + Vector2(-vent.column_width * 0.5 - 18.0, -vent.column_height - 20.0), Vector2(vent.column_width + 36.0, vent.column_height + 50.0))
 	if trap is ElectricFloor:
 		var strip := trap as ElectricFloor
 		return Rect2(at + Vector2(-strip.floor_width * 0.5, -60.0), Vector2(strip.floor_width, 90.0))

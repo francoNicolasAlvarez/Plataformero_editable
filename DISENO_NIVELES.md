@@ -227,18 +227,28 @@ Reglas prácticas: un nivel lineal mide ~15 000 px (28 s corriendo; con los
 ruta, no el ancho. `lab_smoke_test` exige para 31-35: 13 000-16 000 px, 0,9-2,6
 enemigos y >= 3,4 trampas por 1000 px.
 
-### Mundo 8 — VOLCÁN Y FINAL (36-40)
+### Mundo 8 — VOLCÁN Y FINAL (36-40) · construido (2026-12-02)
 
-Tema: lava, ceniza, final. Mecánicas: lava ascendente, géiseres, plataformas
-que se hunden, persecución. Enemigos nuevos: elemental de fuego (rebota).
+Misma filosofía que el mundo 7 (segmentos de 1050 px en `VolcanoKit`, tramos de
+fuego, R11/R12, métricas de referencia). El "fuego" es ahora lava (`LavaFloor`,
+hereda de `ElectricFloor`): tramos de 3 200 px con UNA plataforma segura más
+alta en el centro, sin piedras de apoyo, y amenazas de tipos distintos encima
+(géiseres, lluvia de rocas con marca, murciélagos, torretas altas, drones): 1 en
+el 8-1 y +1 en cada nivel (8-5: las 5). Mecánicas nuevas, cada una con escena y
+prueba en `volcano_smoke_test`: **géiser** (`Geyser`, columna de 330 px con
+aviso), **plataforma que se hunde** (`SinkingPlatform`, tiembla y cae), **suelo
+de lava** y **muro de lava que persigue** (`ChaseLava`, 200 px/s, arranca 1500
+px detrás; al reaparecer vuelve atrás). Enemigo nuevo: **elemental de fuego**
+(`FireElemental`, se agacha con aviso y salta en arco). Fondo: volcán y crestas
+con ríos de lava en dos capas con parallax (`RidgeLayer`).
 
-| N.º | Nombre | Estructura | Idea nueva | No lineal |
+| N.º | Nombre | Largo | Idea (tal como está construido) | No lineal |
 | --- | --- | --- | --- | --- |
-| 36 | CENIZA | Franja | Regla: sin doble salto; plataformas que se hunden. | No |
-| 37 | GÉISERES | Franja con vertical | Géiseres y controles invertidos por zonas. | Parcial |
-| 38 | ASCENSO DE LAVA | Persecución | La lava sube: ruta vertical que no se puede frenar. | No |
-| 39 | CRÁTER | Hub y radios | Tres cámaras alrededor del cráter, palancas y lava. | Sí |
-| 40 | CORAZÓN DEL VOLCÁN | Persecución + arena | Final: sin control intermedio, lava, géiseres y prensas. | Parcial |
+| 36 | GÉISERES | 14 500 | Géiseres, lluvia de rocas y el primer tramo de lava (1 amenaza). | No |
+| 37 | HUNDIMIENTO | 14 500 | Fosos de 650 px con plataformas que se hunden, elementales y lava con 2 amenazas. | No |
+| 38 | ELEMENTALES | 14 500 | Elementales de fuego, hundimientos y lava con 3 amenazas. | No |
+| 39 | CASCADA DE ROCAS | 15 500 | Rocas, hundimientos y DOS tramos de lava con 4 amenazas. | No |
+| 40 | CORAZÓN DEL VOLCÁN | 13 700 | Final con persecución: el muro de lava avanza detrás mientras se cruzan hundimientos, elementales y un tramo de lava con 5 amenazas. | No |
 
 ## 6. Orden de construcción
 

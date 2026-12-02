@@ -330,6 +330,24 @@ Torreta: una línea roja marca su puntería; cuando deja de moverse y parpadea, 
 Un solo golpe (nivel 7-5): cualquier golpe te derrota y las hierbas no sirven."
 autowrap_mode = 3
 
+[node name="VolcanoTitle" type="Label" parent="InstructionsPanel/PanelMargin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.25, 1)
+theme_override_font_sizes/font_size = 14
+text = "VOLCÁN: LAVA, GÉISERES Y PERSECUCIÓN"
+
+[node name="VolcanoText" type="Label" parent="InstructionsPanel/PanelMargin/VBox/Scroll/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(700, 0)
+theme_override_colors/font_color = Color(0.87, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Lava: el suelo naranja que brilla se enciende tras unos segundos; en los tramos largos descansa en la plataforma alta del centro.
+Géiser: burbujas y un chorro corto avisan; la columna es más alta que tu doble salto, cruza cuando esté apagado.
+Plataforma que se hunde: tiembla un instante y cae; no te quedes encima.
+Elemental de fuego: se agacha y brilla antes de saltar en arco.
+Muro de lava (nivel 8-5): avanza sin parar desde atrás; si te alcanza mueres."
+autowrap_mode = 3
+
 [node name="BackButton" type="Button" parent="InstructionsPanel/PanelMargin/VBox"]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2

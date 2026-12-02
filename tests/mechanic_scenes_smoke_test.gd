@@ -24,6 +24,10 @@ const SCENES := {
 	"res://scenes/world/key_pickup.tscn": "KeyPickup",
 	"res://scenes/world/victory_condition.tscn": "VictoryCondition",
 	"res://scenes/world/channel_lock.tscn": "ChannelLock",
+	"res://scenes/world/geyser.tscn": "Geyser",
+	"res://scenes/world/lava_floor.tscn": "LavaFloor",
+	"res://scenes/world/sinking_platform.tscn": "SinkingPlatform",
+	"res://scenes/world/chase_lava.tscn": "ChaseLava",
 	"res://scenes/world/channel_reveal.tscn": "ChannelReveal",
 	"res://scenes/world/grab_item.tscn": "GrabItem",
 	"res://scenes/world/rockfall_spawner.tscn": "RockfallSpawner",
@@ -33,7 +37,7 @@ const SCENES := {
 }
 ## Sin hijos propios a propósito: solo vigilan o generan cuando toca, o se
 ## dibujan con `_draw()` (cañón y catapulta).
-const MAY_BE_EMPTY := ["VictoryCondition", "RockfallSpawner", "FlyingSpawner", "WindField", "WallCannon", "Catapult"]
+const MAY_BE_EMPTY := ["VictoryCondition", "RockfallSpawner", "FlyingSpawner", "WindField", "WallCannon", "Catapult", "Geyser", "LavaFloor", "ChaseLava"]
 
 var _failures: int = 0
 var _checks: int = 0

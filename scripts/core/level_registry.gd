@@ -59,6 +59,11 @@ const IMPLEMENTED_LEVELS := {
 	33: {"name": "GRAVEDAD", "mood": "GRAVEDAD", "path": "res://scenes/levels/level_thirtythree.tscn"},
 	34: {"name": "CORTOCIRCUITO", "mood": "CORTOCIRCUITO", "path": "res://scenes/levels/level_thirtyfour.tscn"},
 	35: {"name": "NÚCLEO", "mood": "NÚCLEO", "path": "res://scenes/levels/level_thirtyfive.tscn"},
+	36: {"name": "GÉISERES", "mood": "GÉISERES", "path": "res://scenes/levels/level_thirtysix.tscn"},
+	37: {"name": "HUNDIMIENTO", "mood": "HUNDIMIENTO", "path": "res://scenes/levels/level_thirtyseven.tscn"},
+	38: {"name": "ELEMENTALES", "mood": "ELEMENTALES", "path": "res://scenes/levels/level_thirtyeight.tscn"},
+	39: {"name": "CASCADA DE ROCAS", "mood": "CASCADA DE ROCAS", "path": "res://scenes/levels/level_thirtynine.tscn"},
+	40: {"name": "CORAZÓN DEL VOLCÁN", "mood": "CORAZÓN DEL VOLCÁN", "path": "res://scenes/levels/level_forty.tscn"},
 }
 
 static var _worlds: Array[WorldConfig] = []
