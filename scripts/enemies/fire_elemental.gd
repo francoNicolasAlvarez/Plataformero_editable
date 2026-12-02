@@ -30,6 +30,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _is_dead:
 		return
+	_contact_now()
 	if not is_on_floor():
 		velocity.y += gravity * delta
 	else:
@@ -45,7 +46,23 @@ func _physics_process(delta: float) -> void:
 			_rest = rest_time
 			_squash(0.0)
 	move_and_slide()
+	_contact_now()
 	_check_contact_damage()
+
+
+## Daño INMEDIATO al contacto (2026-12-02): no espera a que el área de daño
+## detecte el solape (tardaba un fotograma y el jugador, sólido, se paraba antes
+## de entrar en ella). Se comparan las cajas del elemental y del jugador.
+func _contact_now() -> void:
+	if _is_dead:
+		return
+	var target := EnemySenses.player(self) as Player
+	if target == null or target.health.is_dead:
+		return
+	var mine := Rect2(global_position + Vector2(-26.0, -26.0), Vector2(52.0, 52.0))
+	var theirs := Rect2(target.global_position + Vector2(-19.0, -28.0), Vector2(38.0, 56.0))
+	if mine.intersects(theirs):
+		target.take_damage(_damage_against(target), self)
 
 
 func _process(delta: float) -> void:

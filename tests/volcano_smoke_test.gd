@@ -122,9 +122,32 @@ func _test_mechanics() -> void:
 	chase.reset()
 	_check(chase.front_x <= chase._start_front, "persecución: al reaparecer el muro vuelve atrás")
 	chase.queue_free()
+
+	# Llamaradas del suelo de fuego (cada 2,5 s): aviso, columna y daño.
+	var flames := VolcanoKit.lava(level, 2000.0, 640.0, 3200.0, "TestFlames", 1)
+	_check(is_equal_approx(flames.flame_interval, 2.5), "llamaradas: una cada 2,5 s por defecto")
+	var plain := LabKit.electric(level, 5000.0, 640.0, 3200.0, "TestPlainElectric")
+	_check(is_equal_approx(plain.flame_interval, 2.5), "llamaradas: el suelo eléctrico del mundo 7 también las lanza")
+	plain.queue_free()
+	flames.flame_interval = 0.3
+	flames.safe_half_width = 0.0
+	player = level.get_node("Player") as Player
+	player.set_physics_process(true)
+	player.global_position = Vector2(1800.0, 616.0)
+	await _wait(50)
+	var seen_warning := false
+	var seen_burst := false
+	for _frame in 200:
+		await _wait(1)
+		for flame in flames._flames:
+			seen_warning = seen_warning or float(flame["age"]) < 0.7
+			seen_burst = seen_burst or float(flame["age"]) >= 0.7
+	_check(seen_warning and seen_burst, "llamaradas: avisan 0,7 s y después suben la columna")
+	_check(flames.flame_touches(Vector2(2000.0, 500.0), 0.0) and not flames.flame_touches(Vector2(2200.0, 500.0), 0.0), "llamaradas: la columna solo daña a quien está encima")
+	flames.queue_free()
 	await _unload(level)
 
-	# Elemental de fuego: se agacha (aviso) y salta en arco.
+	# Elemental de fuego: daño inmediato al contacto; se agacha (aviso) y salta en arco.
 	level = await _load(2)
 	player = level.get_node("Player") as Player
 	player.set_physics_process(false)
@@ -134,6 +157,18 @@ func _test_mechanics() -> void:
 			(enemy as Node).process_mode = Node.PROCESS_MODE_DISABLED
 	var camera := level.get_node("Camera") as Camera2D
 	camera.global_position = player.global_position
+	# Daño inmediato: al solaparse con el jugador le quita un golpe en el mismo fotograma.
+	var contact := VolcanoKit.elemental(level, "TestContact", 700.0, 640.0, 20.0)
+	await _wait(8)
+	player.set_physics_process(true)
+	await _wait(45)
+	player.set_physics_process(false)
+	player.global_position = contact.global_position + Vector2(10.0, 0.0)
+	var hearts_before := player.health.current_health
+	await _wait(1)
+	_check(player.health.current_health == hearts_before - 1, "elemental: daño inmediato al contacto (en 1 fotograma)")
+	contact.queue_free()
+	player.global_position = Vector2(300.0, 100.0)
 	var elemental := VolcanoKit.elemental(level, "TestElemental", 2000.0, 640.0, 120.0)
 	await _wait(10)
 	var floor_y := elemental.global_position.y
@@ -173,10 +208,25 @@ func _test_levels() -> void:
 		var lava_count := LevelDesignRules.count_in_level(level, "lava_floors")
 		_check(lava_count == (2 if number == 39 else 1), "%d: tramos de lava (%d)" % [number, lava_count])
 		_check_fire(level, number - 35)
+		# Muchas más rocas (2026-12-02): varias zonas de lluvia y ritmos de 1,5 s o menos.
+		var spawners := get_nodes_in_group("rockfall_spawners")
+		var fastest := 99.0
+		for spawner in spawners:
+			if level.is_ancestor_of(spawner):
+				fastest = minf(fastest, (spawner as RockfallSpawner).interval)
+		_check(spawners.size() >= 3 and fastest <= 1.5, "%d: lluvia densa de rocas (%d zonas, cada %.1f s)" % [number, spawners.size(), fastest])
 		match number:
 			36:
 				_check(LevelDesignRules.count_in_level(level, "geysers") >= 9, "36: géiseres")
-				_check(LevelDesignRules.count_in_level(level, "rockfall_spawners") >= 1, "36: lluvia de rocas")
+				# Sección larga de plataformas sobre lava: el 25 % del largo del nivel.
+				var pit := level.find_children("*LavaWayPit", "Polygon2D", true, false)
+				_check(pit.size() == 1, "36: una sección de plataformas sobre lava")
+				if pit.size() == 1:
+					var points := (pit[0] as Polygon2D).polygon
+					var share := (points[1].x - points[0].x) / width
+					_check(absf(share - 0.25) < 0.01, "36: la sección ocupa el 25 %% del nivel (%.1f %%)" % (share * 100.0))
+					var way := level.find_children("*Way*", "Platform", true, false).size() + level.find_children("*WaySink*", "Hazard", true, false).size()
+					_check(way >= 10, "36: muchas plataformas sobre la lava (%d)" % way)
 			37:
 				_check(LevelDesignRules.count_in_level(level, "sinking_platforms") >= 9, "37: plataformas que se hunden")
 			38:

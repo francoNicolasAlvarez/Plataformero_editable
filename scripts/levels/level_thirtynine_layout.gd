@@ -8,9 +8,9 @@ extends RefCounted
 const WIDTH := 15500.0
 const G := VolcanoKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["rocks", "sink", "fire", "fire_cont", "fire_cont", "fire_cont", "rest", "elementals", "fire", "fire_cont", "fire_cont", "fire_cont", "geysers"]
+const KINDS := ["rocks", "fire", "fire_cont", "fire_cont", "fire_cont", "rest", "sink", "elementals", "fire", "fire_cont", "fire_cont", "fire_cont", "geysers"]
 const FIRE_THREATS := 4
-const CHECKPOINT_SLOT := 6
+const CHECKPOINT_SLOT := 5
 const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)
 
 
@@ -19,11 +19,11 @@ static func route() -> PackedVector2Array:
 
 
 static func build(level: Node2D) -> void:
-	var world := VolcanoKit.start(level, "LevelThirtynineGenerated", WIDTH)
-	var gaps := VolcanoKit.sequence(world, KINDS, FIRST_X, "Ash", 1, FIRE_THREATS, 3)
+	var world := VolcanoKit.start(level, "LevelThirtynineGenerated", WIDTH, 3)
+	var gaps := VolcanoKit.sequence(world, KINDS, FIRST_X, "Ash", 1, FIRE_THREATS, 3, WIDTH)
 	LabKit.ground_with_gaps(world, WIDTH, gaps, VolcanoKit.FLOOR)
 	LabKit.fillers(world, KINDS, FIRST_X, "Ash", CHECKPOINT_SLOT)
 	LevelKit.checkpoint(world, FIRST_X + LabKit.SLOT * float(CHECKPOINT_SLOT) + 525.0, G)
-	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 1.0 + 100.0, G)
-	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 8.0 + 100.0, G)
+	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 0.0 + 400.0, G)
+	VolcanoKit.ambient_rocks(world, KINDS, FIRST_X)
 	LabKit.finish(level, world, WIDTH, Vector2(150.0, G - 30.0), PORTAL_POSITION, route())

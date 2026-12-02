@@ -1944,3 +1944,16 @@ se añaden al final con el número siguiente.
        del registro están implementados: los tests de registro y menú ya no usan
        un "nivel pendiente".
      - Instrucciones del menú: sección VOLCÁN.
+
+104. **Volcán más variado y ajustes pedidos (2026-12-02)**. Rollback previo:
+     `git reset --hard rollback/2026-12-02-05-antes-cambios-volcan`.
+     - Los nombres no salían a partir del nivel 31 (el HUD usaba un diccionario
+       que llegaba al 30): ahora salen del registro (`_mood_name()`).
+     - `FireElemental` daña en el mismo instante del contacto.
+     - Suelos de fuego (`ElectricFloor` y `LavaFloor`): llamarada cada 2,5 s con
+       aviso de 0,7 s (`flame_interval`, `safe_half_width`).
+     - Muchas más rocas en 36-40 (`ambient_rocks`, intervalos 1,0-1,5 s).
+     - 8-1: sección de plataformas sobre lava del 25 % del largo
+       (`VolcanoKit.seg_lavaway`).
+     - Los cinco niveles del volcán ya no comparten esqueleto: cada uno tiene
+       orden de segmentos, posición del control, paleta y cordillera propios.

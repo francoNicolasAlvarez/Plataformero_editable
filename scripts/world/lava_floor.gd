@@ -35,3 +35,4 @@ func _draw() -> void:
 			draw_colored_polygon(flame, Color(1.0, 0.5, 0.1, 0.9))
 			draw_colored_polygon(PackedVector2Array([Vector2(x - 5.0, -6.0), Vector2(x + sway * 0.4, -22.0), Vector2(x + 6.0, -6.0)]), Color(1.0, 0.9, 0.4, 0.95))
 	draw_rect(Rect2(-half, -6.0, floor_width, 10.0), Color.BLACK, false, 2.0)
+	_draw_flames()

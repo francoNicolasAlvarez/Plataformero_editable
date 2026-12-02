@@ -292,7 +292,7 @@ static func seg_rest(world: Node2D, x0: float, tag: String, _tier: int) -> void:
 ## cerca del control: reparte ~1,3 enemigos por 1000 px junto a torretas y drones.
 static func fillers(world: Node2D, kinds: Array, first_x: float, prefix: String, checkpoint_slot: int) -> void:
 	for index in kinds.size():
-		if index == checkpoint_slot or ["gravity", "rest", "calm", "fire", "fire_cont"].has(String(kinds[index])):
+		if index == checkpoint_slot or ["gravity", "rest", "calm", "fire", "fire_cont", "lavaway", "lavaway_cont"].has(String(kinds[index])):
 			continue
 		var x := first_x + SLOT * float(index) + 1023.0
 		var node_name := "%sFiller%d" % [prefix, index]

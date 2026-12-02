@@ -239,12 +239,16 @@ prueba en `volcano_smoke_test`: **géiser** (`Geyser`, columna de 330 px con
 aviso), **plataforma que se hunde** (`SinkingPlatform`, tiembla y cae), **suelo
 de lava** y **muro de lava que persigue** (`ChaseLava`, 200 px/s, arranca 1500
 px detrás; al reaparecer vuelve atrás). Enemigo nuevo: **elemental de fuego**
-(`FireElemental`, se agacha con aviso y salta en arco). Fondo: volcán y crestas
+(`FireElemental`, se agacha con aviso y salta en arco; daña en el mismo instante
+del contacto). Los suelos de fuego (7 y 8) lanzan además una **llamarada cada
+2,5 s** (0,7 s de aviso, columna de 280 px, nunca sobre la plataforma segura).
+Lluvia de rocas densa en todo el mundo 8. Cada nivel tiene su paleta, cordillera
+y orden de segmentos (`VolcanoKit.PALETTES`). Fondo: volcán y crestas
 con ríos de lava en dos capas con parallax (`RidgeLayer`).
 
 | N.º | Nombre | Largo | Idea (tal como está construido) | No lineal |
 | --- | --- | --- | --- | --- |
-| 36 | GÉISERES | 14 500 | Géiseres, lluvia de rocas y el primer tramo de lava (1 amenaza). | No |
+| 36 | GÉISERES | 14 500 | Géiseres, SECCIÓN LARGA de plataformas sobre lava (25 % del nivel), lluvia de rocas y el primer tramo de lava (1 amenaza). | No |
 | 37 | HUNDIMIENTO | 14 500 | Fosos de 650 px con plataformas que se hunden, elementales y lava con 2 amenazas. | No |
 | 38 | ELEMENTALES | 14 500 | Elementales de fuego, hundimientos y lava con 3 amenazas. | No |
 | 39 | CASCADA DE ROCAS | 15 500 | Rocas, hundimientos y DOS tramos de lava con 4 amenazas. | No |

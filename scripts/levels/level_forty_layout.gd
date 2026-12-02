@@ -8,9 +8,9 @@ extends RefCounted
 const WIDTH := 13700.0
 const G := VolcanoKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["elementals", "sink", "fire", "fire_cont", "fire_cont", "fire_cont", "rest", "geysers", "sink", "elementals", "rocks"]
+const KINDS := ["geysers", "sink", "elementals", "rest", "rocks", "fire", "fire_cont", "fire_cont", "fire_cont", "sink", "elementals", "rocks"]
 const FIRE_THREATS := 5
-const CHECKPOINT_SLOT := 6
+const CHECKPOINT_SLOT := 3
 const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)
 
 
@@ -19,13 +19,13 @@ static func route() -> PackedVector2Array:
 
 
 static func build(level: Node2D) -> void:
-	var world := VolcanoKit.start(level, "LevelFortyGenerated", WIDTH)
-	var gaps := VolcanoKit.sequence(world, KINDS, FIRST_X, "Core", 1, FIRE_THREATS, 4)
+	var world := VolcanoKit.start(level, "LevelFortyGenerated", WIDTH, 4)
+	var gaps := VolcanoKit.sequence(world, KINDS, FIRST_X, "Core", 1, FIRE_THREATS, 4, WIDTH)
 	LabKit.ground_with_gaps(world, WIDTH, gaps, VolcanoKit.FLOOR)
 	LabKit.fillers(world, KINDS, FIRST_X, "Core", CHECKPOINT_SLOT)
 	LevelKit.checkpoint(world, FIRST_X + LabKit.SLOT * float(CHECKPOINT_SLOT) + 525.0, G)
-	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 1.0 + 100.0, G)
-	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 8.0 + 100.0, G)
+	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 4.0 + 400.0, G)
+	VolcanoKit.ambient_rocks(world, KINDS, FIRST_X)
 	# Muro de lava que persigue (8-5): arranca 1500 px detrás del inicio y avanza a 200 px/s.
 	var chase := ChaseLava.new()
 	chase.name = "ChaseLava"

@@ -176,7 +176,7 @@ func _ready() -> void:
 	var level_config := LevelRegistry.get_level(level_variant)
 	if level_config != null:
 		level_name = "NIVEL %s" % level_config.code()
-	HudLayout.apply($HUD, "%s · %s" % [level_name, MOODS.get(level_variant, "")])
+	HudLayout.apply($HUD, "%s · %s" % [level_name, _mood_name()])
 	_calibrate_medals()
 	_update_timer_label()
 	_update_medal_label()
@@ -220,7 +220,11 @@ func _connect_checkpoints() -> void:
 			checkpoint.activated.connect(_on_checkpoint_activated)
 
 
-const MOODS := {1: "DÍA", 2: "ATARDECER", 3: "NOCHE", 4: "ABISMO", 5: "CIELO", 6: "FORTALEZA", 7: "INVERSO", 8: "ESPEJO", 9: "RUINAS", 10: "TEMPLO", 11: "VIENTO", 12: "DUNAS", 13: "OASIS", 14: "CAÑÓN", 15: "TORMENTA", 16: "GRUTA", 17: "MINA", 18: "CRISTALES", 19: "GALERÍA", 20: "DERRUMBE", 21: "LABERINTO", 22: "CAMPANARIO", 23: "PUENTES", 24: "NUBES", 25: "CIUDADELA", 26: "FOSO", 27: "MURALLAS", 28: "MAZMORRA", 29: "CATAPULTAS", 30: "SALA DEL TRONO"}
+## Nombre del nivel para el cartel y el HUD: sale del registro (así los niveles
+## 31-40 también lo muestran; antes un diccionario solo llegaba al 30).
+func _mood_name() -> String:
+	var config := LevelRegistry.get_level(level_variant)
+	return config.display_name if config != null and config.is_implemented() else ""
 
 
 ## Cartel del nivel al comenzar: aparece centrado y se desvanece solo.
@@ -230,7 +234,7 @@ func _show_level_banner() -> void:
 		return
 	var banner := Label.new()
 	banner.name = "LevelBanner"
-	banner.text = "%s · %s" % [level_name, MOODS.get(level_variant, "")]
+	banner.text = "%s · %s" % [level_name, _mood_name()]
 	banner.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	banner.offset_top = 108.0
 	banner.offset_bottom = 150.0
@@ -707,7 +711,7 @@ func _show_game_over_choice() -> void:
 	var screen := GameOverScreen.new()
 	screen.build(
 		config.code() if config != null else str(level_variant),
-		str(MOODS.get(level_variant, "")).capitalize(),
+		str(_mood_name()).capitalize(),
 		config.world_number if config != null else 1,
 		config.index_in_world if config != null else level_variant,
 		SaveGame.format_time_precise(_timer.elapsed),

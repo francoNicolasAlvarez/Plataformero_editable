@@ -11,25 +11,35 @@ extends RefCounted
 
 const GROUND := 640.0
 const SLOT := LabKit.SLOT
+## Paletas por nivel (2026-12-02): cada nivel tiene su cielo y cordillera para no
+## parecer el mismo. [cielo, color cresta lejana, color cresta media, semilla]
+const PALETTES := [
+	[{"top": Color("#1b0a0c"), "mid": Color("#5a1d14"), "bottom": Color("#d0661f"), "cloud": Color("#4a2a22")}, Color("#2b1512"), Color("#3a1b15"), 0],
+	[{"top": Color("#14060f"), "mid": Color("#4a1030"), "bottom": Color("#b8402a"), "cloud": Color("#3a1a2a")}, Color("#26101e"), Color("#3a1628"), 40],
+	[{"top": Color("#1d1a1a"), "mid": Color("#4a3b36"), "bottom": Color("#a8773f"), "cloud": Color("#5a4a44")}, Color("#2e2926"), Color("#3f3631"), 80],
+	[{"top": Color("#070405"), "mid": Color("#2a0f0f"), "bottom": Color("#e0551a"), "cloud": Color("#2a1818")}, Color("#160b0b"), Color("#241010"), 120],
+	[{"top": Color("#2a0d08"), "mid": Color("#8a2a10"), "bottom": Color("#ffb347"), "cloud": Color("#7a3a22")}, Color("#4a1c10"), Color("#5e2814"), 160],
+]
 const SKY := {"top": Color("#1b0a0c"), "mid": Color("#5a1d14"), "bottom": Color("#d0661f"), "cloud": Color("#4a2a22")}
 const ROCK := Color("#4a3430")
 const FLOOR := Color("#3a2622")
 const FIRE_THREATS := ["geyser", "rocks", "bats", "turret", "drone"]
 
 
-static func start(level: Node2D, node_name: String, width: float) -> Node2D:
+static func start(level: Node2D, node_name: String, width: float, palette: int = 0) -> Node2D:
 	var world := LevelKit.begin(level, node_name)
-	TowerKit.sky(world, Rect2(-300.0, -300.0, width + 600.0, 1400.0), SKY)
-	backdrop(world)
+	var colors: Array = PALETTES[clampi(palette, 0, PALETTES.size() - 1)]
+	TowerKit.sky(world, Rect2(-300.0, -300.0, width + 600.0, 1400.0), colors[0])
+	backdrop(world, colors[1], colors[2], int(colors[3]))
 	return world
 
 
 ## Cordillera de fondo en dos capas con parallax (volcán lejano y crestas con
 ## ríos de lava). Va detrás del nivel (z -16 y -13).
-static func backdrop(world: Node2D) -> void:
+static func backdrop(world: Node2D, far_color: Color = Color("#2b1512"), mid_color: Color = Color("#3a1b15"), seed_offset: int = 0) -> void:
 	var layers := [
-		["RidgeFar", 0.12, -16, Color("#2b1512"), 260.0, 480.0, true, 0.35, 5],
-		["RidgeMid", 0.3, -13, Color("#3a1b15"), 170.0, 360.0, false, 0.3, 17],
+		["RidgeFar", 0.12, -16, far_color, 260.0, 480.0, true, 0.35, 5 + seed_offset],
+		["RidgeMid", 0.3, -13, mid_color, 170.0, 360.0, false, 0.3, 17 + seed_offset],
 	]
 	for data in layers:
 		var parallax := Parallax2D.new()
@@ -101,6 +111,9 @@ static func seg_geysers(world: Node2D, x0: float, tag: String, tier: int) -> voi
 	LabKit.spikes(world, x0 + 110.0)
 	for index in 3:
 		geyser(world, x0 + 330.0 + 230.0 * float(index), "%sGeyser%d" % [tag, index], 1.1 * float(index), tier)
+	# Dos soldados entre las columnas, con patrulla corta (R12).
+	LevelKit.spearman(world, "%sVentGuard" % tag, x0 + 445.0, GROUND, true).patrol_distance = 20.0
+	LevelKit.mage(world, "%sVentMage" % tag, x0 + 675.0, GROUND).set("patrol_distance", 20.0)
 
 
 ## Dos elementales que rebotan, con pinchos antes.
@@ -115,9 +128,13 @@ static func seg_elementals(world: Node2D, x0: float, tag: String, tier: int) -> 
 ## Lluvia de rocas con aviso (RockfallSpawner) sobre toda la ranura.
 static func seg_rocks(world: Node2D, x0: float, tag: String, tier: int) -> void:
 	LabKit.spikes(world, x0 + 110.0)
-	var spawner := LevelKit.rockfall(world, x0, x0 + SLOT - 40.0, [2.8, 2.4, 2.0][clampi(tier - 1, 0, 2)])
+	# Lluvia densa (2026-12-02): una roca cada 1,4-1,0 s y doble con frecuencia.
+	var spawner := LevelKit.rockfall(world, x0, x0 + SLOT - 40.0, [1.4, 1.2, 1.0][clampi(tier - 1, 0, 2)])
+	spawner.double_chance = 0.55
 	spawner.name = "%sRocks" % tag
 	LabKit.spikes(world, x0 + 700.0)
+	elemental(world, "%sRockElemental0" % tag, x0 + 450.0, GROUND, 90.0)
+	elemental(world, "%sRockElemental1" % tag, x0 + 890.0, GROUND, 50.0)
 
 
 ## Foso de 650 px cruzado por tres plataformas que se hunden al posarse.
@@ -161,9 +178,11 @@ static func _fire_threat(world: Node2D, kind: String, left: float, right: float,
 				geyser(world, left + length * [0.2, 0.64, 0.8][n], "%sThreatGeyser%d" % [tag, n], 1.2 * float(n), tier)
 		"rocks":
 			# Dos zonas que dejan libre la plataforma central (las rocas caen 80-480 px por delante).
-			var first := LevelKit.rockfall(world, left, center - 560.0, 2.4)
+			var first := LevelKit.rockfall(world, left, center - 560.0, 1.2)
+			first.double_chance = 0.5
 			first.name = "%sThreatRocksA" % tag
-			var second := LevelKit.rockfall(world, center + 260.0, right, 2.4)
+			var second := LevelKit.rockfall(world, center + 260.0, right, 1.2)
+			second.double_chance = 0.5
 			second.name = "%sThreatRocksB" % tag
 		"bats":
 			var spawner := LevelKit.bats(world, 2.6, 1.0 + float(index))
@@ -180,8 +199,64 @@ static func _fire_threat(world: Node2D, kind: String, left: float, right: float,
 				LabKit.drone(world, "%sThreatDrone%d" % [tag, n], left + length * [0.12, 0.4, 0.88][n], GROUND - 300.0 - float(n % 2) * 50.0, 160.0)
 
 
+## SECCIÓN LARGA DE PLATAFORMAS SOBRE LAVA (2026-12-02): el suelo desaparece
+## en `length` px (en el 8-1, el 25 % del nivel) y se cruza saltando de plataforma
+## en plataforma (anchos 140-210 px, huecos 120-190 px, alturas hasta 110 px).
+## Una de cada cuatro se hunde y tres géiseres salen de la lava entre ellas. El
+## fondo mata (pozo de lava). Devuelve el número de plataformas.
+static func seg_lavaway(world: Node2D, x_start: float, length: float, tag: String, tier: int, ground_gap: Array) -> int:
+	var x_end := x_start + length
+	ground_gap.append([x_start, x_end])
+	var pit := Polygon2D.new()
+	pit.name = "%sLavaWayPit" % tag
+	pit.z_index = -2
+	pit.color = Color(1.0, 0.4, 0.1, 0.85)
+	pit.polygon = PackedVector2Array([Vector2(x_start, 720.0), Vector2(x_end, 720.0), Vector2(x_end, 800.0), Vector2(x_start, 800.0)])
+	world.add_child(pit)
+	var widths := [180.0, 150.0, 200.0, 140.0, 170.0, 190.0, 150.0, 210.0]
+	var gaps := [130.0, 170.0, 120.0, 190.0, 150.0, 140.0, 180.0, 125.0]
+	var heights := [0.0, -45.0, -90.0, -50.0, 0.0, -60.0, -100.0, -40.0]
+	var x := x_start + 110.0
+	var index := 0
+	var count := 0
+	while x + float(widths[index % 8]) < x_end - 110.0:
+		var width: float = widths[index % 8]
+		var top: float = GROUND + float(heights[index % 8])
+		var center := Vector2(x + width * 0.5, top + 12.0)
+		if index % 4 == 3:
+			sinking(world, center, width, "%sWaySink%d" % [tag, index], tier)
+		else:
+			LevelKit.platform(world, center, Vector2(width, 24.0), ROCK, Platform.Kind.STATIC, "%sWayRock%d" % [tag, index])
+			# Dos arqueros apostados en las rocas más anchas.
+			if index == 2 or index == 8:
+				LevelKit.archer(world, "%sWayArcher%d" % [tag, index], center.x, top).set("patrol_distance", 20.0)
+		var gap: float = gaps[index % 8]
+		if index % 3 == 1:
+			geyser(world, x + width + gap * 0.5, "%sWayGeyser%d" % [tag, index], 0.9 * float(count % 3), tier).position.y = GROUND + 60.0
+		x += width + gap
+		index += 1
+		count += 1
+	return count
+
+
+## Lluvia de rocas de fondo en los tramos de suelo (no en el fuego ni el descanso).
+static func ambient_rocks(world: Node2D, kinds: Array, first_x: float, interval: float = 1.5) -> void:
+	var start := -1
+	var made := 0
+	for index in range(kinds.size() + 1):
+		var rocky := index < kinds.size() and ["geysers", "elementals", "sink", "rocks"].has(String(kinds[index]))
+		if rocky and start < 0:
+			start = index
+		elif not rocky and start >= 0:
+			var spawner := LevelKit.rockfall(world, first_x + SLOT * float(start), first_x + SLOT * float(index) - 40.0, interval)
+			spawner.double_chance = 0.45
+			spawner.name = "AmbientRocks%d" % made
+			made += 1
+			start = -1
+
+
 ## Construye una secuencia de segmentos; devuelve los huecos de suelo.
-static func sequence(world: Node2D, kinds: Array, first_x: float, tag_prefix: String, tier: int, fire_threats: int = 1, fire_rotation: int = 0) -> Array:
+static func sequence(world: Node2D, kinds: Array, first_x: float, tag_prefix: String, tier: int, fire_threats: int = 1, fire_rotation: int = 0, level_width: float = 0.0) -> Array:
 	var gaps: Array = []
 	var fire_count := 0
 	for index in kinds.size():
@@ -200,6 +275,8 @@ static func sequence(world: Node2D, kinds: Array, first_x: float, tag_prefix: St
 			"fire":
 				seg_fire(world, x0, tag, level_tier, fire_threats, fire_rotation + fire_count)
 				fire_count += 1
+			"lavaway":
+				seg_lavaway(world, x0 + 300.0, roundf(level_width * 0.25), tag, level_tier, gaps)
 			"rest":
 				seg_rest(world, x0, tag, level_tier)
 	return gaps
