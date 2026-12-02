@@ -23,6 +23,10 @@ const PALETTES := [
 const SKY := {"top": Color("#1b0a0c"), "mid": Color("#5a1d14"), "bottom": Color("#d0661f"), "cloud": Color("#4a2a22")}
 const ROCK := Color("#4a3430")
 const FLOOR := Color("#3a2622")
+## Géiseres a menos de esta distancia forman un mismo grupo de pilares, y los
+## magos se cuentan hasta este margen a cada lado.
+const VENT_CLUSTER_GAP := 600.0
+const VENT_MARGIN := 450.0
 const FIRE_THREATS := ["geyser", "rocks", "bats", "turret", "drone"]
 
 
@@ -263,6 +267,48 @@ static func ambient_rocks(world: Node2D, kinds: Array, first_x: float, interval:
 			spawner.name = "AmbientRocks%d" % made
 			made += 1
 			start = -1
+
+
+## Junto a los pilares de fuego nunca hay dos magos (2026-12-02): agrupa los
+## géiseres cercanos y deja un solo mago en cada grupo (los demás se quitan).
+## Llamar después de colocar segmentos y enemigos de relleno.
+static func limit_vent_mages(world: Node2D) -> void:
+	var columns: Array[float] = []
+	var mages: Array[Node2D] = []
+	for child in world.get_children():
+		if child is Geyser:
+			columns.append((child as Node2D).position.x)
+		elif child is RangedEnemy and not (child is SpreadEnemy):
+			mages.append(child as Node2D)
+	columns.sort()
+	mages.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.position.x < b.position.x)
+	var first := 0
+	for index in columns.size():
+		if index + 1 < columns.size() and columns[index + 1] - columns[index] < VENT_CLUSTER_GAP:
+			continue
+		var kept := false
+		for mage in mages:
+			if is_instance_valid(mage) and mage.get_parent() == world and mage.position.x >= columns[first] - VENT_MARGIN and mage.position.x <= columns[index] + VENT_MARGIN:
+				if kept:
+					world.remove_child(mage)
+					mage.queue_free()
+				kept = true
+		first = index + 1
+
+
+## Plataformas extra a 170 px de altura en los tramos sin fuego (8-2).
+static func extra_platforms(world: Node2D, kinds: Array, first_x: float) -> void:
+	var spots := {"geysers": [445.0, 675.0], "elementals": [260.0, 640.0], "rocks": [260.0, 860.0], "sink": [525.0, 720.0], "rest": [200.0, 860.0]}
+	for index in kinds.size():
+		var kind := String(kinds[index])
+		if not spots.has(kind):
+			continue
+		var x0 := first_x + SLOT * float(index)
+		var number := 0
+		for offset in spots[kind]:
+			var width := 120.0 if kind == "geysers" or kind == "sink" else 150.0
+			LevelKit.platform(world, Vector2(x0 + float(offset), GROUND - 170.0 + 12.0), Vector2(width, 24.0), ROCK, Platform.Kind.STATIC, "Extra%d_%d" % [index, number])
+			number += 1
 
 
 ## Construye una secuencia de segmentos; devuelve los huecos de suelo.

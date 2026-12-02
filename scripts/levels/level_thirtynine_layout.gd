@@ -23,6 +23,7 @@ static func build(level: Node2D) -> void:
 	var gaps := VolcanoKit.sequence(world, KINDS, FIRST_X, "Ash", 1, FIRE_THREATS, 3, WIDTH)
 	LabKit.ground_with_gaps(world, WIDTH, gaps, VolcanoKit.FLOOR)
 	LabKit.fillers(world, KINDS, FIRST_X, "Ash", CHECKPOINT_SLOT)
+	VolcanoKit.limit_vent_mages(world)
 	LevelKit.checkpoint(world, FIRST_X + LabKit.SLOT * float(CHECKPOINT_SLOT) + 525.0, G)
 	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 0.0 + 400.0, G)
 	VolcanoKit.ambient_rocks(world, KINDS, FIRST_X)

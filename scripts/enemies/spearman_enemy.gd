@@ -20,8 +20,9 @@ signal thrust_started
 
 enum State { PATROL, WINDUP, THRUST, RECOVER }
 
-const REACH := 180.0
-const REACH_NARROW := 225.0
+## Alcance del barrido: un 15 % menor desde el 2026-12-02 (antes 180 / 225 px).
+const REACH := 153.0
+const REACH_NARROW := 191.25
 const SWEEP_ANGLE_DEG := 90.0
 const FAN_ORIGIN := Vector2(18.0, -2.0)
 ## Posición local de la lanza durante el barrido (la mano).

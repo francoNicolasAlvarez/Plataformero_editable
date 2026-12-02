@@ -135,7 +135,7 @@ func _run() -> void:
 	spearman.position = Vector2(0.0, 610.0)
 	world.add_child(spearman)
 	await _wait_physics(3)
-	_check(is_equal_approx(SpearmanEnemy.REACH, 180.0) and is_equal_approx(SpearmanEnemy.REACH_NARROW, 225.0), "El alcance sube un 50 % (180 / 225 px)")
+	_check(is_equal_approx(SpearmanEnemy.REACH, 180.0 * 0.85) and is_equal_approx(SpearmanEnemy.REACH_NARROW, 225.0 * 0.85), "El alcance es un 15 % menor (153 / 191 px)")
 	var points := spearman.fan_points(spearman.reach)
 	_check(points[0] == Vector2.ZERO and absf(rad_to_deg(points[1].angle()) + 90.0) < 0.1 and absf(rad_to_deg(points[points.size() - 1].angle())) < 0.1, "La estocada es un abanico de 90 grados (de la horizontal a la vertical)")
 	_check(spearman.get_node_or_null("FanIndicator") != null, "El lancero tiene el indicador del abanico")

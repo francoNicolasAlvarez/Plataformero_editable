@@ -23,6 +23,10 @@ static func build(level: Node2D) -> void:
 	var gaps := VolcanoKit.sequence(world, KINDS, FIRST_X, "Sink", 1, FIRE_THREATS, 1, WIDTH)
 	LabKit.ground_with_gaps(world, WIDTH, gaps, VolcanoKit.FLOOR)
 	LabKit.fillers(world, KINDS, FIRST_X, "Sink", CHECKPOINT_SLOT)
+	VolcanoKit.limit_vent_mages(world)
+	VolcanoKit.extra_platforms(world, KINDS, FIRST_X)
+	# Centinela del ojo en el rincón superior derecho de la pantalla.
+	LevelKit.sentry(world).top_margin = 160.0  # por debajo de la barra superior
 	LevelKit.checkpoint(world, FIRST_X + LabKit.SLOT * float(CHECKPOINT_SLOT) + 525.0, G)
 	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 10.0 + 400.0, G)
 	VolcanoKit.ambient_rocks(world, KINDS, FIRST_X)

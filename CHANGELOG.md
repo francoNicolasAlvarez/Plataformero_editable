@@ -1979,3 +1979,13 @@ se añaden al final con el número siguiente.
        460 px; se añadió un apoyo final (`seg_lavaway`). Lo vigilan
        `volcano_smoke_test` y `crossable_floor_smoke_test` (niveles 31-40).
      - `EDITAR_NIVELES.md`: tabla de los objetos de los mundos 7 y 8.
+
+106. **8-2 y lanceros (2026-12-02)**. Rollback previo:
+     `git reset --hard rollback/2026-12-02-09-antes-8-2-lanzas`.
+     - 8-2: plataformas extra a 170 px en los tramos sin fuego
+       (`VolcanoKit.extra_platforms`) y centinela del ojo (`SkySentry`) en la
+       esquina superior derecha de la pantalla.
+     - Zona 8: como mucho un mago junto a cada grupo de pilares de fuego
+       (`VolcanoKit.limit_vent_mages`).
+     - Lanceros (todos los niveles): alcance del barrido -15 % (180 -> 153 px;
+       estrecho 225 -> 191 px).

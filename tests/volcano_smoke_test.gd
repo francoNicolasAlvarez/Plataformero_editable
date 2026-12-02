@@ -212,6 +212,7 @@ func _test_levels() -> void:
 		var lava_count := LevelDesignRules.count_in_level(level, "lava_floors")
 		_check(lava_count == (2 if number == 39 else 1), "%d: tramos de lava (%d)" % [number, lava_count])
 		_check_fire(level, number - 35)
+		_check_vent_mages(level, number)
 		# Muchas más rocas (2026-12-02): varias zonas de lluvia y ritmos de 1,5 s o menos.
 		var spawners := get_nodes_in_group("rockfall_spawners")
 		var fastest := 99.0
@@ -234,6 +235,9 @@ func _test_levels() -> void:
 					_check_crossable(level, points[0].x, points[1].x)
 			37:
 				_check(LevelDesignRules.count_in_level(level, "sinking_platforms") >= 9, "37: plataformas que se hunden")
+				var extra := level.find_children("Extra*", "Platform", true, false).size()
+				_check(extra >= 12, "37: más plataformas (%d extra)" % extra)
+				_check(LevelDesignRules.count_in_level(level, "sky_sentries") == 1, "37: centinela del ojo en el rincón derecho")
 			38:
 				_check(_count(level, FireElemental) >= 6, "38: elementales de fuego (%d)" % _count(level, FireElemental))
 			40:
@@ -264,6 +268,29 @@ func _check_crossable(level: Node, from_x: float, to_x: float) -> void:
 		widest = maxf(widest, pieces[index][0] - pieces[index - 1][1])
 		highest = maxf(highest, pieces[index - 1][2] - pieces[index][2])
 	_check(widest <= 250.0 and highest <= 115.0, "36: la sección sobre lava se cruza (hueco máximo %d px, subida máxima %d px)" % [int(widest), int(highest)])
+
+
+## Nunca dos magos junto a un mismo grupo de pilares de fuego (2026-12-02).
+func _check_vent_mages(level: Node, number: int) -> void:
+	var columns: Array[float] = []
+	for node in get_nodes_in_group("geysers"):
+		if level.is_ancestor_of(node):
+			columns.append((node as Node2D).global_position.x)
+	columns.sort()
+	var worst := 0
+	var first := 0
+	for index in columns.size():
+		if index + 1 < columns.size() and columns[index + 1] - columns[index] < VolcanoKit.VENT_CLUSTER_GAP:
+			continue
+		var count := 0
+		for enemy in get_nodes_in_group("enemies"):
+			if level.is_ancestor_of(enemy) and enemy is RangedEnemy and not (enemy is SpreadEnemy):
+				var x := LevelDesignRules.spawn_position(enemy as Node2D).x
+				if x >= columns[first] - VolcanoKit.VENT_MARGIN and x <= columns[index] + VolcanoKit.VENT_MARGIN:
+					count += 1
+		worst = maxi(worst, count)
+		first = index + 1
+	_check(worst <= 1, "%d: como mucho un mago junto a cada grupo de pilares de fuego (%d)" % [number, worst])
 
 
 ## Tramos de lava: 3200 px, una única plataforma segura central y elevada, sin
