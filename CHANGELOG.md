@@ -1907,3 +1907,5 @@ se añaden al final con el número siguiente.
        capas con parallax (rascacielos lejanos, edificios medios y bloques
        cercanos) con pisos, ventanas encendidas/apagadas y azoteas con antenas.
        Se aplica a los cinco niveles del laboratorio (se rehornearon).
+     - Se quitó la capa de edificios más cercana a la cámara (`CityNear`): quedan
+       dos capas (lejana y media).

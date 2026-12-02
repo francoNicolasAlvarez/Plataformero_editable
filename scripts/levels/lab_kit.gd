@@ -28,16 +28,14 @@ static func start(level: Node2D, node_name: String, width: float) -> Node2D:
 	return world
 
 
-## Ciudad de fondo (2026-12-02): tres capas de edificios con parallax (rascacielos
-## lejanos casi sin ventanas, edificios medios y bloques cercanos con pisos y
-## ventanas encendidas) y una tubería. Todo va detrás del nivel (z -16 a -11;
+## Ciudad de fondo (2026-12-02): dos capas (la cercana se quitó a petición) de edificios con parallax (rascacielos
+## lejanos casi sin ventanas y edificios medios con pisos y ventanas) y una tubería. Todo va detrás del nivel (z -16 a -11;
 ## `DrawLayers`: decorado <= -6) y no colisiona.
 static func backdrop(world: Node2D, _width: float) -> void:
 	var layers := [
 		# [nombre, scroll, z, color de pared, alto min, alto max, ventanas, lit, semilla, ancho min, ancho max]
 		["CityFar", 0.12, -16, Color("#0f2f39"), 380.0, 560.0, false, 0.0, 11, 90.0, 170.0],
 		["CityMid", 0.28, -14, Color("#14414c"), 260.0, 460.0, true, 0.18, 23, 120.0, 220.0],
-		["CityNear", 0.5, -12, Color("#1b5360"), 170.0, 380.0, true, 0.4, 37, 150.0, 260.0],
 	]
 	for data in layers:
 		var parallax := Parallax2D.new()

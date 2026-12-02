@@ -178,7 +178,7 @@ func _test_levels() -> void:
 				_check(LevelDesignRules.count_in_level(level, "lasers") >= 20, "31: muchos láseres")
 				_check(_count(level, TurretEnemy) >= 2 and _count(level, PatrolDrone) >= 8, "31: torretas y muchos drones (%d)" % _count(level, PatrolDrone))
 				_check(get_nodes_in_group("flying_spawners").size() >= 2, "31: murciélagos voladores")
-				_check(level.find_children("City*", "CityLayer", true, false).size() == 3, "31: tres capas de ciudad de fondo")
+				_check(level.find_children("City*", "CityLayer", true, false).size() == 2, "31: dos capas de ciudad de fondo")
 			32:
 				var links := {}
 				for portal in get_nodes_in_group("linked_portals"):
