@@ -231,6 +231,7 @@ func _test_levels() -> void:
 					_check(absf(share - 0.25) < 0.01, "36: la sección ocupa el 25 %% del nivel (%.1f %%)" % (share * 100.0))
 					var way := level.find_children("*Way*", "Platform", true, false).size() + level.find_children("*WaySink*", "Hazard", true, false).size()
 					_check(way >= 10, "36: muchas plataformas sobre la lava (%d)" % way)
+					_check_crossable(level, points[0].x, points[1].x)
 			37:
 				_check(LevelDesignRules.count_in_level(level, "sinking_platforms") >= 9, "37: plataformas que se hunden")
 			38:
@@ -241,6 +242,28 @@ func _test_levels() -> void:
 				var player := level.get_node("Player") as Player
 				_check(player.global_position.x - chase.global_position.x >= 1000.0, "40: el muro arranca a 1000 px o más detrás del jugador")
 		await _unload(level)
+
+
+## La sección sobre lava se puede cruzar: huecos que caben en un salto simple
+## (~250 px) y subidas por debajo de la altura de un salto (125 px).
+func _check_crossable(level: Node, from_x: float, to_x: float) -> void:
+	var pieces: Array = []
+	for node in level.find_children("*Way*", "Node2D", true, false):
+		if node is Platform:
+			var platform := node as Platform
+			pieces.append([platform.global_position.x - platform.platform_size.x * 0.5, platform.global_position.x + platform.platform_size.x * 0.5, platform.global_position.y - 12.0])
+		elif node is SinkingPlatform:
+			var sink := node as SinkingPlatform
+			pieces.append([sink.global_position.x - sink.platform_size.x * 0.5, sink.global_position.x + sink.platform_size.x * 0.5, sink.global_position.y - 12.0])
+	pieces.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	pieces.push_front([from_x, from_x, 640.0])
+	pieces.append([to_x, to_x, 640.0])
+	var widest := 0.0
+	var highest := 0.0
+	for index in range(1, pieces.size()):
+		widest = maxf(widest, pieces[index][0] - pieces[index - 1][1])
+		highest = maxf(highest, pieces[index - 1][2] - pieces[index][2])
+	_check(widest <= 250.0 and highest <= 115.0, "36: la sección sobre lava se cruza (hueco máximo %d px, subida máxima %d px)" % [int(widest), int(highest)])
 
 
 ## Tramos de lava: 3200 px, una única plataforma segura central y elevada, sin

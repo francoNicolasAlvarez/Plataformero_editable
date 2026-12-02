@@ -107,11 +107,27 @@ alto y ~300 px de largo.
   Inspector. Los efectos de pantalla están en `scripts/fx/`.
 - Medallas y tiempo: raíz del nivel (Inspector).
 
+## Objetos de los mundos 7 y 8 (arrastrar desde `scenes/`)
+
+| Escena | Qué hace | Propiedades útiles |
+| --- | --- | --- |
+| `world/laser_beam` | Láser con ciclo; gíralo 90° para que apunte hacia abajo | `beam_length`, `warning_time`, `cooldown_time`, `initial_delay` |
+| `world/linked_portal` | Portal enlazado: pon dos con el mismo `link_id` | `link_id`, `exit_offset` (dónde aparece) |
+| `world/electric_floor`, `world/lava_floor` | Suelo de fuego (el sólido debajo lo pones tú) | `floor_width`, `flame_interval` (0 = sin llamaradas), `safe_half_width` |
+| `world/geyser` | Columna de lava | `column_height`, `warning_time` |
+| `world/sinking_platform` | Plataforma que se hunde (pon un foso debajo) | `platform_size`, `sink_delay` |
+| `world/chase_lava` | Muro de lava que persigue; su posición x es el frente inicial | `speed`, `start_delay`, `lead` |
+| `world/channel_reveal` | Aparece/desaparece al activar un canal | `channel`, `targets`, `disappear` |
+| `enemies/turret_enemy`, `enemies/patrol_drone`, `enemies/fire_elemental` | Torreta, dron bombardero, elemental | `patrol_distance`, tiempos |
+
+Para comprobar las reglas mientras editas, ejecuta el nivel desde el editor: la
+consola avisa de las reglas R1, R2, R10, R11 y R12.
+
 ## Pruebas
 
 La suite de pruebas (`powershell -File tools/run_tests.ps1 -Jobs 4`) comprueba
 los niveles horneados. Si mueves objetos a mano, `critical_path_smoke_test`
-revisa las reglas generales de diseño (R1-R9: ningún enemigo en la primera
+revisa las reglas generales de diseño (R1-R12: ningún enemigo en la primera
 mitad de la pantalla inicial, salida segura, una hierba y un control, portal
 apoyado y despejado, clavos sobre plataformas con `Kind = Spiked`...) y otras
 pruebas el espaciado entre plataformas o los enemigos sobre rocas. Si alguna

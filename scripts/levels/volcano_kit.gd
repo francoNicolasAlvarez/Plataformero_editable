@@ -219,6 +219,7 @@ static func seg_lavaway(world: Node2D, x_start: float, length: float, tag: Strin
 	var x := x_start + 110.0
 	var index := 0
 	var count := 0
+	var last_right := x_start
 	while x + float(widths[index % 8]) < x_end - 110.0:
 		var width: float = widths[index % 8]
 		var top: float = GROUND + float(heights[index % 8])
@@ -233,8 +234,17 @@ static func seg_lavaway(world: Node2D, x_start: float, length: float, tag: Strin
 		var gap: float = gaps[index % 8]
 		if index % 3 == 1:
 			geyser(world, x + width + gap * 0.5, "%sWayGeyser%d" % [tag, index], 0.9 * float(count % 3), tier).position.y = GROUND + 60.0
+		last_right = x + width
 		x += width + gap
 		index += 1
+		count += 1
+	# Último apoyo antes de volver al suelo: sin él quedaba un salto de hasta
+	# 460 px (lo encontró volcano_smoke_test el 2026-12-02).
+	var leftover := x_end - last_right
+	if leftover > 220.0:
+		var final_width := maxf(90.0, leftover - 240.0)
+		var center_x := last_right + leftover * 0.5
+		LevelKit.platform(world, Vector2(center_x, GROUND + 12.0), Vector2(final_width, 24.0), ROCK, Platform.Kind.STATIC, "%sWayLanding" % tag)
 		count += 1
 	return count
 

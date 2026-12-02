@@ -1975,3 +1975,7 @@ se añaden al final con el número siguiente.
      - **Zona 7**: cada nivel tiene su paleta de cielo y ciudad, y 32-35 cambian
        el orden de segmentos, la posición del control y las hierbas.
      - **Agentes** (`.opencode/agent/`): reglas y lecciones de las zonas 7-8.
+     - **Bug grave**: la sección sobre lava del 8-1 terminaba con un salto de
+       460 px; se añadió un apoyo final (`seg_lavaway`). Lo vigilan
+       `volcano_smoke_test` y `crossable_floor_smoke_test` (niveles 31-40).
+     - `EDITAR_NIVELES.md`: tabla de los objetos de los mundos 7 y 8.
