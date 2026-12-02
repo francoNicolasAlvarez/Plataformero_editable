@@ -35,7 +35,9 @@ func _ready() -> void:
 		var head := get_node_or_null("HeadShape") as CollisionShape2D
 		if head != null:
 			head.position.y = -head.position.y
-		damage_shape.position.y = -damage_shape.position.y
+
+	if not is_flying():
+		_setup_torso_hitbox()
 
 	health.died.connect(_on_died)
 	damage_area.body_entered.connect(_on_damage_area_body_entered)
@@ -48,6 +50,79 @@ func _record_start() -> void:
 	if not _start_recorded and is_inside_tree():
 		_start_position = position
 		_start_recorded = true
+
+
+## Franja superior del cuerpo que no daña (la cabeza).
+const HEAD_SAFE := 10.0
+
+
+## Los voladores (murciélago, dron, orbe) conservan su zona de daño completa.
+func is_flying() -> bool:
+	return false
+
+
+## Altura (y local, gravedad normal) de la coronilla sobre la que se puede pisar.
+## Los enemigos con figura humana la tienen más alta que su cuerpo físico.
+func head_top() -> float:
+	return _body_top()
+
+
+func _body_top() -> float:
+	var rectangle := collision_shape.shape as RectangleShape2D
+	var half := rectangle.size.y * 0.5 if rectangle != null else 24.0
+	return collision_shape.position.y - half
+
+
+## Zona de daño con forma de TORSO (2026-12-02): hombros anchos y cintura algo
+## más estrecha, desde `HEAD_SAFE` px por debajo de la coronilla del cuerpo hasta
+## los pies. La parte superior no hace daño: el jugador puede pararse en la cabeza.
+## Sobresale unos px a los lados porque el cuerpo es sólido y detiene al jugador.
+func _setup_torso_hitbox() -> void:
+	var rectangle := collision_shape.shape as RectangleShape2D
+	if rectangle == null:
+		return
+	var half_width := rectangle.size.x * 0.5
+	var current := damage_shape.shape as RectangleShape2D
+	if current != null:
+		half_width = maxf(half_width, current.size.x * 0.5 - 4.0)
+	var top := _body_top() + HEAD_SAFE
+	var bottom := _body_top() + rectangle.size.y
+	var waist := (top + bottom) * 0.5
+	var points := PackedVector2Array([
+		Vector2(-half_width - 4.0, top), Vector2(half_width + 4.0, top),
+		Vector2(half_width + 4.0, waist), Vector2(half_width + 2.0, bottom),
+		Vector2(-half_width - 2.0, bottom), Vector2(-half_width - 4.0, waist),
+	])
+	var flip := -1.0 if inverted_gravity else 1.0
+	for index in points.size():
+		points[index].y *= flip
+	var torso := ConvexPolygonShape2D.new()
+	torso.points = points
+	damage_shape.shape = torso
+	damage_shape.position = Vector2.ZERO
+	# Coronilla pisable para quien no la tenga ya (el sombrero del patrullero).
+	if get_node_or_null("HeadShape") == null and head_top() < _body_top() - 0.5:
+		var head := CollisionShape2D.new()
+		head.name = "HeadShape"
+		var cap := RectangleShape2D.new()
+		cap.size = Vector2(rectangle.size.x, 6.0)
+		head.shape = cap
+		head.position = Vector2(0.0, (head_top() + 3.0) * flip)
+		head.one_way_collision = true  # se pisa desde arriba; no estorba por los lados
+		head.rotation = PI if inverted_gravity else 0.0
+		add_child(head)
+
+
+## Caja del torso en coordenadas globales (para comprobaciones inmediatas).
+func torso_rect() -> Rect2:
+	var shape := damage_shape.shape as ConvexPolygonShape2D
+	if shape == null:
+		return Rect2()
+	var rect := Rect2(shape.points[0], Vector2.ZERO)
+	for point in shape.points:
+		rect = rect.expand(point)
+	rect.position += global_position + damage_shape.position
+	return rect
 
 
 ## Devuelve al enemigo a su posición y estado iniciales (al morir el jugador).

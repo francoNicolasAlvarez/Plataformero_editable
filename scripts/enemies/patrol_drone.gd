@@ -24,6 +24,10 @@ var _rotor: Node2D
 var _time: float = 0.0
 
 
+func is_flying() -> bool:
+	return true
+
+
 func _ready() -> void:
 	super._ready()
 	_origin_x = position.x

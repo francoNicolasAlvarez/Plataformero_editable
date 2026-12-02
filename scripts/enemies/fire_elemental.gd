@@ -59,8 +59,9 @@ func _contact_now() -> void:
 	var target := EnemySenses.player(self) as Player
 	if target == null or target.health.is_dead:
 		return
-	var mine := Rect2(global_position + Vector2(-26.0, -26.0), Vector2(52.0, 52.0))
-	var theirs := Rect2(target.global_position + Vector2(-19.0, -28.0), Vector2(38.0, 56.0))
+	# Solo el torso (2026-12-02): la parte de arriba se puede pisar.
+	var mine := torso_rect()
+	var theirs := Rect2(target.global_position + Vector2(-17.0, -24.0), Vector2(34.0, 48.0))
 	if mine.intersects(theirs):
 		target.take_damage(_damage_against(target), self)
 

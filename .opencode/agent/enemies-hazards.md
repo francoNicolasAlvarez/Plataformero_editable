@@ -23,6 +23,8 @@ Mecánicas y enemigos de las zonas 7-8:
 - Usa `EnemySenses.player(self)` (caché) y no redibujes fuera de pantalla (`EnemySenses.on_screen`).
 - Aviso >= 0,4 s (R8) en todo ataque y trampa con ciclo.
 
+- Contacto: `TrainingDummy._setup_torso_hitbox()` da zona de daño con forma de torso y cabeza pisable a los no voladores; un volador nuevo debe sobrescribir `is_flying()`, y una figura alta `head_top()` (`torso_hitbox_smoke_test`).
+
 Siempre:
 - Lee AGENTS.md (estado vigente) antes de tocar nada; el porqué de decisiones antiguas está en CHANGELOG.md, pero lo que diga AGENTS.md manda.
 - Crea el tag de rollback antes de empezar, corre la suite completa (`powershell -File tools/run_tests.ps1 -Jobs 4`) y añade la entrada en CHANGELOG.md al terminar.

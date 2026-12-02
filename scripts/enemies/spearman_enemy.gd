@@ -58,6 +58,11 @@ var _spear_tween: Tween
 var _fan: Polygon2D
 
 
+## Coronilla a la altura de la cabeza dibujada (figura humana).
+func head_top() -> float:
+	return -34.0
+
+
 func _ready() -> void:
 	_build_visual()
 	super._ready()

@@ -18,6 +18,10 @@ var _spawn_y: float = 0.0
 var _wing_time: float = 0.0
 
 
+func is_flying() -> bool:
+	return true
+
+
 func _ready() -> void:
 	super._ready()
 	add_to_group("flying_enemies")

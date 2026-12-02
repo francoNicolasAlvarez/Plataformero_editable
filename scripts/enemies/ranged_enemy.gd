@@ -36,6 +36,11 @@ var _telegraphing: bool = false
 var _charge: EnergyCharge
 
 
+## Coronilla a la altura de la cabeza dibujada (figura humana).
+func head_top() -> float:
+	return -34.0
+
+
 func _ready() -> void:
 	super._ready()
 	_origin_x = global_position.x

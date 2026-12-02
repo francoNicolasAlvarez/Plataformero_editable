@@ -42,6 +42,10 @@ var _glow: Polygon2D
 var _core: Polygon2D
 
 
+func is_flying() -> bool:
+	return true
+
+
 func _ready() -> void:
 	_build_visual()
 	super._ready()

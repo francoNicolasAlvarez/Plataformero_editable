@@ -68,6 +68,7 @@ Motor (no está en el PATH):
 | Sistema | Valor actual |
 | --- | --- |
 | Vida | 3 golpes; daño normal = 1 golpe; >= 9999 = letal (pozos, cronómetro) |
+| Contacto con enemigos | Los no voladores dañan solo con el torso (hasta 10 px por debajo de la coronilla): se puede pisar su cabeza. Murciélagos, drones y orbes dañan con toda su zona. Los ataques (lanza, proyectiles, ondas) no cambian |
 | Invulnerabilidad tras golpe | 0,5 s (`PlayerStats.invulnerability_time`) |
 | Vidas por nivel | 3. Al morir se reaparece en el último control con vida completa |
 | Reaparecer | Enemigos, proyectiles, trampas y objetos sujetables vuelven a su estado inicial al morir y otra vez al reaparecer (`_reset_hazards`). Los enemigos derrotados (zona 6) siguen derrotados |

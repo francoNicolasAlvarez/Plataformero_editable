@@ -1989,3 +1989,14 @@ se añaden al final con el número siguiente.
        (`VolcanoKit.limit_vent_mages`).
      - Lanceros (todos los niveles): alcance del barrido -15 % (180 -> 153 px;
        estrecho 225 -> 191 px).
+
+107. **Zona de daño con forma de torso (2026-12-02)**. Rollback previo:
+     `git reset --hard rollback/2026-12-02-10-antes-hitbox`.
+     - Los enemigos no voladores dañan por contacto solo con el torso (hombros
+       anchos, cintura más estrecha), desde 10 px bajo la coronilla hasta los
+       pies. El jugador puede pararse en su cabeza sin daño. En mago, arquero y
+       lancero hay una coronilla pisable de un solo sentido a la altura de la
+       cabeza dibujada.
+     - Voladores sin cambios (murciélago, dron, orbe: `is_flying()`).
+     - El elemental de fuego usa la misma caja en su daño inmediato.
+     - Prueba nueva: `torso_hitbox_smoke_test`.
