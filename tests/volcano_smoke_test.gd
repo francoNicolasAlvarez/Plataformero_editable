@@ -236,7 +236,7 @@ func _test_levels() -> void:
 			37:
 				_check(LevelDesignRules.count_in_level(level, "sinking_platforms") >= 9, "37: plataformas que se hunden")
 				var extra := level.find_children("Extra*", "Platform", true, false).size()
-				_check(extra >= 12, "37: más plataformas (%d extra)" % extra)
+				_check(extra == 0, "37: sin plataformas altas extra (%d)" % extra)
 				_check(LevelDesignRules.count_in_level(level, "sky_sentries") == 1, "37: centinela del ojo en el rincón derecho")
 			38:
 				_check(_count(level, FireElemental) >= 6, "38: elementales de fuego (%d)" % _count(level, FireElemental))

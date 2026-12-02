@@ -296,21 +296,6 @@ static func limit_vent_mages(world: Node2D) -> void:
 		first = index + 1
 
 
-## Plataformas extra a 170 px de altura en los tramos sin fuego (8-2).
-static func extra_platforms(world: Node2D, kinds: Array, first_x: float) -> void:
-	var spots := {"geysers": [445.0, 675.0], "elementals": [260.0, 640.0], "rocks": [260.0, 860.0], "sink": [525.0, 720.0], "rest": [200.0, 860.0]}
-	for index in kinds.size():
-		var kind := String(kinds[index])
-		if not spots.has(kind):
-			continue
-		var x0 := first_x + SLOT * float(index)
-		var number := 0
-		for offset in spots[kind]:
-			var width := 120.0 if kind == "geysers" or kind == "sink" else 150.0
-			LevelKit.platform(world, Vector2(x0 + float(offset), GROUND - 170.0 + 12.0), Vector2(width, 24.0), ROCK, Platform.Kind.STATIC, "Extra%d_%d" % [index, number])
-			number += 1
-
-
 ## Construye una secuencia de segmentos; devuelve los huecos de suelo.
 static func sequence(world: Node2D, kinds: Array, first_x: float, tag_prefix: String, tier: int, fire_threats: int = 1, fire_rotation: int = 0, level_width: float = 0.0) -> Array:
 	var gaps: Array = []

@@ -2003,3 +2003,8 @@ se añaden al final con el número siguiente.
 
 108. **Ejecutable portátil (2026-12-02)**: re-exportado
      `dist/PlataformasRoguelite.exe` con los 40 niveles y copiado al escritorio.
+
+109. **8-2 sin plataformas altas (2026-12-02)**. Rollback previo:
+     `git reset --hard rollback/2026-12-02-11-antes-8-2-sin-altas`. Se quitan
+     las 16 plataformas altas del nivel 37 añadidas en el ítem 106 (y
+     `VolcanoKit.extra_platforms`). Queda la plataforma segura del tramo de lava.
