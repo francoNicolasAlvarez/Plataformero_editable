@@ -160,8 +160,9 @@ objetos apoyados -1 (su base queda tapada), suelo/plataformas/jugador/enemigos 0
   `project_integrity`, `all_levels`, `critical_path` (incluye las reglas
   R1-R12), `performance_budget` y `platform_spacing`.
 - Rendimiento: ningún nivel añade más de ~0,6 ms por fotograma (headless).
-- `dist/PlataformasRoguelite.exe` exportado el 2026-11-27 con los 30 niveles
-  (local; re-exportar tras cada cambio que se quiera distribuir).
+- `dist/PlataformasRoguelite.exe` exportado el 2026-12-02 con los 40 niveles
+  (local, copia en el escritorio del usuario; re-exportar tras cada cambio que
+  se quiera distribuir).
 
 ## 7. Próximos pasos
 

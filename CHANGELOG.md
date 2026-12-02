@@ -2000,3 +2000,6 @@ se añaden al final con el número siguiente.
      - Voladores sin cambios (murciélago, dron, orbe: `is_flying()`).
      - El elemental de fuego usa la misma caja en su daño inmediato.
      - Prueba nueva: `torso_hitbox_smoke_test`.
+
+108. **Ejecutable portátil (2026-12-02)**: re-exportado
+     `dist/PlataformasRoguelite.exe` con los 40 niveles y copiado al escritorio.
