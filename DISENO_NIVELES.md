@@ -50,6 +50,9 @@ incumple una regla, la suite falla.
   320 px (6,7 J) de un control. Al reaparecer, todos los enemigos y objetos
   vuelven a su posición inicial, así que esa posición no puede estar junto
   al punto de reaparición. Si no cabe, mover el control o quitar el enemigo.
+- **R11 · Salida de portal limpia** (2026-12-02): ningún enemigo (< 220 px) ni
+  trampa (< 170 px; láser < 150 px) junto al punto donde un portal enlazado deja
+  al jugador (`LevelDesignRules.portal_exit_violations()`).
 
 ## 1. Principios
 
@@ -237,4 +240,4 @@ que se hunden, persecución. Enemigos nuevos: elemental de fuego (rebota).
 Cada paso incluye: escena de cada mecánica nueva en `scenes/world/` (o
 `scenes/enemies/`), su test, layout con los kits, horneado UNA vez (después se
 edita la escena), registro en `LevelRegistry`, smoke test del nivel, reglas
-R1-R10 en verde y entrada en `CHANGELOG.md`.
+R1-R11 en verde y entrada en `CHANGELOG.md`.

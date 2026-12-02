@@ -132,7 +132,7 @@ Godot_v4.7.2-stable_win64_console.exe --headless --path . --export-release "Wind
 
 La suite también se ejecuta en GitHub Actions en cada push. Pruebas que
 recorren todos los niveles: `project_integrity` (todo carga), `all_levels`
-(estructura), `critical_path` (reglas de diseño R1-R10 y portal que completa
+(estructura), `critical_path` (reglas de diseño R1-R11 y portal que completa
 el nivel) y `performance_budget` (coste por fotograma).
 
 Los niveles se editan a mano en el editor: ver `EDITAR_NIVELES.md`.
@@ -143,7 +143,7 @@ Los niveles se editan a mano en el editor: ver `EDITAR_NIVELES.md`.
 | --- | --- |
 | `AGENTS.md` | Guía técnica vigente (arquitectura, reglas, convenciones) |
 | `CHANGELOG.md` | Historial numerado de cambios |
-| `DISENO_NIVELES.md` | Reglas de diseño R1-R10 y diseño de las zonas 5-8 |
+| `DISENO_NIVELES.md` | Reglas de diseño R1-R11 y diseño de las zonas 5-8 |
 | `GUIA_DISENO_VISUAL.md` | Silueta, color, avisos de ataque, accesibilidad |
 | `EDITAR_NIVELES.md` | Cómo editar y crear niveles en el editor |
 

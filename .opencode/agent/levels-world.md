@@ -9,7 +9,7 @@ Fuente de verdad (AGENTS.md sección 5):
 - `tools/bake_levels.gd -- N` no sobrescribe una escena existente sin `--force`. Nivel nuevo: layout con los kits (LevelKit, CaveKit, TowerKit, FortressKit) -> hornear una vez -> registrar en LevelRegistry -> editar la escena.
 - Conserva los contratos de nodos (Player, ExitPortal, Camera, HUD) y grupos (AGENTS.md sección 4).
 
-Reglas generales R1-R10 (DISENO_NIVELES.md sección 0, `LevelDesignRules`, comprobadas por critical_path_smoke_test en todos los niveles):
+Reglas generales R1-R11 (DISENO_NIVELES.md sección 0, `LevelDesignRules`, comprobadas por critical_path_smoke_test en todos los niveles):
 - R1 ningún enemigo en la primera mitad de la pantalla inicial (en hubs, también detrás del jugador).
 - R2 salida apoyada y sin enemigos a < 160 px. R3 espaciado PlatformSpacing (en diagonal basta un hueco). R4 portal y control apoyados, dentro de la cámara, escena siguiente existente.
 - R5 clavos sobre plataformas = Platform.Kind.SPIKED; pinchos sueltos solo sobre el suelo.

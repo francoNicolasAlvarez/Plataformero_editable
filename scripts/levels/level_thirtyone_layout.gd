@@ -24,6 +24,16 @@ static func build(level: Node2D) -> void:
 	LevelKit.ground(world, 0.0, WIDTH, LabKit.FLOOR)
 	LabKit.sequence(world, KINDS, FIRST_X, "Laser", 1)
 	LabKit.fillers(world, KINDS, FIRST_X, "Laser", CHECKPOINT_SLOT)
+	LabKit.sky_drones(world, KINDS, FIRST_X, "Laser", CHECKPOINT_SLOT)
+	# Murciélagos que cruzan la pantalla (voladores) antes y después del descanso.
+	var bats_a := LevelKit.bats(world, 4.0, 3.0)
+	bats_a.zone_from = FIRST_X
+	bats_a.zone_to = FIRST_X + LabKit.SLOT * 5.0
+	bats_a.name = "FlyingSpawnerA"
+	var bats_b := LevelKit.bats(world, 4.0, 3.0)
+	bats_b.zone_from = FIRST_X + LabKit.SLOT * 7.5
+	bats_b.zone_to = WIDTH
+	bats_b.name = "FlyingSpawnerB"
 	LevelKit.checkpoint(world, FIRST_X + LabKit.SLOT * float(CHECKPOINT_SLOT) + 525.0, G)
 	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 3.0 + 525.0, G)
 	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 9.0 + 525.0, G)

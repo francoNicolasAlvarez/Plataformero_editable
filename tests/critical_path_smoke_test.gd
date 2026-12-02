@@ -68,6 +68,8 @@ func _check_level(number: int, path: String) -> void:
 	_check(herbs >= LevelDesignRules.min_herbs(number), "%s: R6 hierbas curativas (%d)" % [tag, herbs])
 	var flags := LevelDesignRules.count_in_level(level, "checkpoints")
 	_check(flags == LevelDesignRules.expected_checkpoints(number), "%s: R7 controles esperados (%d)" % [tag, flags])
+	var exits := LevelDesignRules.portal_exit_violations(level)
+	_check(exits.is_empty(), "%s: R11 sin enemigos ni trampas en la salida de los portales %s" % [tag, str(exits)])
 	var short := LevelDesignRules.short_warnings(level)
 	_check(short.is_empty(), "%s: R8 avisos de trampas suficientes %s" % [tag, str(short)])
 	var blocked := LevelDesignRules.blocked_goals(level)

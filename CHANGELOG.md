@@ -1892,3 +1892,18 @@ se añaden al final con el número siguiente.
      - Instrucciones del menú: sección LABORATORIO.
      - Segmento `belt` (cinta transportadora de 600 px con láser encima, alterna
        sentido) en los niveles 34 y 35; nivel 20 +1 enemigo con `add_enemies.gd`.
+
+101. **Zona 7: regla R11, más voladores en 7-1 y ciudad de fondo (2026-12-02)**.
+     Rollback previo: `git reset --hard rollback/2026-12-02-01-antes-ciudad-7`.
+     - **R11**: ningún enemigo (< 220 px) ni trampa (< 170 px; láser < 150 px)
+       junto al punto donde un portal enlazado deja al jugador
+       (`LevelDesignRules.portal_exit_violations()`, comprobada en
+       `critical_path_smoke_test`). En el 7-2 se quitaron los pinchos y la sierra
+       de los segmentos de portal, se movió el láser y los enemigos de esas
+       ranuras pasan a ser drones altos.
+     - **7-1 con más voladores**: 8+ drones a media altura (`LabKit.sky_drones`) y
+       dos generadores de murciélagos (antes y después del descanso).
+     - **Fondo de ciudad** (`CityLayer`, `scripts/decor/city_layer.gd`): tres
+       capas con parallax (rascacielos lejanos, edificios medios y bloques
+       cercanos) con pisos, ventanas encendidas/apagadas y azoteas con antenas.
+       Se aplica a los cinco niveles del laboratorio (se rehornearon).

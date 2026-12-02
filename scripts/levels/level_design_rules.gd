@@ -29,6 +29,9 @@ extends RefCounted
 ##     reaparecer allí los enemigos vuelven a su posición inicial, así que esa
 ##     posición no puede estar junto al control (la babosa del nivel 22 golpeaba
 ##     nada más reaparecer). -> `enemy_spawn_violations()`
+## R11 Ningún enemigo ni trampa junto al punto donde un portal enlazado deja al
+##     jugador (2026-12-02): a menos de 220 px un enemigo o 170 px una trampa
+##     (el haz del láser cuenta con 150 px). -> `portal_exit_violations()`
 ## R9 Hueco libre (1,5 J) sobre el portal y sobre el control; las plataformas
 ##    móviles que pasan por encima no cuentan. -> `blocked_goals()`
 
@@ -126,6 +129,39 @@ static func min_herbs(number: int) -> int:
 ## Controles que debe tener el nivel `number` (R7).
 static func expected_checkpoints(number: int) -> int:
 	return 0 if number in NO_CHECKPOINT_LEVELS else 1
+
+
+## R11: elementos peligrosos junto a la salida de un portal enlazado.
+static func portal_exit_violations(level: Node) -> Array[String]:
+	var found: Array[String] = []
+	for node in level.get_tree().get_nodes_in_group("linked_portals"):
+		if not level.is_ancestor_of(node):
+			continue
+		var portal := node as LinkedPortal
+		var exit_point := portal.global_position + portal.exit_offset
+		for enemy in level.get_tree().get_nodes_in_group("enemies"):
+			if level.is_ancestor_of(enemy) and enemy is Node2D and spawn_position(enemy as Node2D).distance_to(exit_point) < 220.0:
+				found.append("R11 %s a menos de 220 px de la salida de %s" % [enemy.name, portal.name])
+		for group in ["saws", "spikes", "hazards"]:
+			for trap in level.get_tree().get_nodes_in_group(group):
+				if not level.is_ancestor_of(trap) or not (trap is Node2D) or not (trap as CanvasItem).is_visible_in_tree():
+					continue
+				var distance := (trap as Node2D).global_position.distance_to(exit_point)
+				if trap is LaserBeam:
+					var beam := trap as LaserBeam
+					var end := beam.global_position + Vector2.from_angle(beam.global_rotation) * beam.beam_length
+					distance = Geometry2D.get_closest_point_to_segment(exit_point, beam.global_position, end).distance_to(exit_point) + 20.0
+					if distance < 150.0:
+						found.append("R11 %s a menos de 150 px de la salida de %s" % [trap.name, portal.name])
+					continue
+				if trap is ElectricFloor:
+					var strip := trap as ElectricFloor
+					if absf(strip.to_local(exit_point).x) < strip.floor_width * 0.5 + 100.0:
+						found.append("R11 %s junto a la salida de %s" % [trap.name, portal.name])
+					continue
+				if distance < 170.0 and not found.has("R11 %s a menos de 170 px de la salida de %s" % [trap.name, portal.name]):
+					found.append("R11 %s a menos de 170 px de la salida de %s" % [trap.name, portal.name])
+	return found
 
 
 static func count_in_level(level: Node, group: String) -> int:

@@ -28,35 +28,44 @@ static func start(level: Node2D, node_name: String, width: float) -> Node2D:
 	return world
 
 
-## Decorado de laboratorio al fondo (sin colisión): paneles con ventanas
-## iluminadas y tuberías. Va detrás de todo (z -10, `DrawLayers`: decorado <= -6).
-static func backdrop(world: Node2D, width: float) -> void:
-	var x := 120.0
-	var index := 0
-	while x < width:
-		var panel_node := Polygon2D.new()
-		panel_node.name = "DecorPanel%d" % index
-		panel_node.z_index = -10
-		panel_node.color = Color(0.08, 0.2, 0.25, 0.85)
-		var w := 260.0 + float((index * 37) % 5) * 30.0
-		panel_node.polygon = PackedVector2Array([Vector2(x, 190.0), Vector2(x + w, 190.0), Vector2(x + w, 520.0), Vector2(x, 520.0)])
-		world.add_child(panel_node)
-		for lamp in 3:
-			var light := Polygon2D.new()
-			light.name = "DecorLight%d_%d" % [index, lamp]
-			light.z_index = -9
-			light.color = Color(0.35, 0.95, 0.85, 0.35 + 0.15 * float((index + lamp) % 3))
-			var lx := x + 30.0 + float(lamp) * (w - 60.0) / 2.0 - 14.0
-			light.polygon = PackedVector2Array([Vector2(lx, 230.0), Vector2(lx + 28.0, 230.0), Vector2(lx + 28.0, 250.0), Vector2(lx, 250.0)])
-			world.add_child(light)
-		x += w + 180.0 + float((index * 53) % 4) * 40.0
-		index += 1
+## Ciudad de fondo (2026-12-02): tres capas de edificios con parallax (rascacielos
+## lejanos casi sin ventanas, edificios medios y bloques cercanos con pisos y
+## ventanas encendidas) y una tubería. Todo va detrás del nivel (z -16 a -11;
+## `DrawLayers`: decorado <= -6) y no colisiona.
+static func backdrop(world: Node2D, _width: float) -> void:
+	var layers := [
+		# [nombre, scroll, z, color de pared, alto min, alto max, ventanas, lit, semilla, ancho min, ancho max]
+		["CityFar", 0.12, -16, Color("#0f2f39"), 380.0, 560.0, false, 0.0, 11, 90.0, 170.0],
+		["CityMid", 0.28, -14, Color("#14414c"), 260.0, 460.0, true, 0.18, 23, 120.0, 220.0],
+		["CityNear", 0.5, -12, Color("#1b5360"), 170.0, 380.0, true, 0.4, 37, 150.0, 260.0],
+	]
+	for data in layers:
+		var parallax := Parallax2D.new()
+		parallax.name = "%sParallax" % data[0]
+		parallax.scroll_scale = Vector2(float(data[1]), 1.0)
+		parallax.repeat_size = Vector2(2400.0, 0.0)
+		parallax.repeat_times = 4
+		parallax.z_index = int(data[2])
+		world.add_child(parallax)
+		var city := CityLayer.new()
+		city.name = String(data[0])
+		city.pattern_width = 2400.0
+		city.wall_color = data[3]
+		city.floor_line_color = (data[3] as Color).darkened(0.35)
+		city.min_height = float(data[4])
+		city.max_height = float(data[5])
+		city.with_windows = bool(data[6])
+		city.lit_chance = float(data[7])
+		city.seed_value = int(data[8])
+		city.min_width = float(data[9])
+		city.max_width = float(data[10])
+		parallax.add_child(city)
 	var pipe := Line2D.new()
 	pipe.name = "DecorPipe"
 	pipe.z_index = -11
 	pipe.width = 16.0
 	pipe.default_color = Color(0.2, 0.38, 0.45, 0.8)
-	pipe.points = PackedVector2Array([Vector2(-200.0, 150.0), Vector2(width + 200.0, 150.0)])
+	pipe.points = PackedVector2Array([Vector2(-200.0, 90.0), Vector2(_width + 200.0, 90.0)])
 	world.add_child(pipe)
 
 
@@ -164,7 +173,7 @@ static func spikes(world: Node2D, x: float, _count: int = 1) -> void:
 
 
 static func seg_gate(world: Node2D, x0: float, tag: String, tier: int) -> void:
-	spikes(world, x0 + 60.0, 3)
+	spikes(world, x0 + 110.0, 3)
 	laser_v(world, x0 + 250.0, EMITTER_Y, GROUND, "%sGateA" % tag, 0.0, tier)
 	laser_v(world, x0 + 700.0, EMITTER_Y, GROUND, "%sGateB" % tag, 1.9, tier)
 	spikes(world, x0 + 475.0, 1)
@@ -181,7 +190,7 @@ static func seg_fences(world: Node2D, x0: float, tag: String, tier: int) -> void
 
 ## Torreta sobre una plataforma elevada y suelo libre debajo.
 static func seg_turret(world: Node2D, x0: float, tag: String, tier: int) -> void:
-	spikes(world, x0 + 60.0, 3)
+	spikes(world, x0 + 110.0, 3)
 	panel(world, Vector2(x0 + 640.0, GROUND - 170.0 + 12.0), Vector2(240.0, 24.0), "%sTurretLedge" % tag)
 	turret(world, "%sTurret" % tag, x0 + 700.0, GROUND - 170.0)
 	spikes(world, x0 + 780.0, 3)
@@ -193,7 +202,7 @@ static func seg_turret(world: Node2D, x0: float, tag: String, tier: int) -> void
 
 ## Dron patrullando sobre un tramo con valla.
 static func seg_drone(world: Node2D, x0: float, tag: String, tier: int) -> void:
-	spikes(world, x0 + 60.0, 3)
+	spikes(world, x0 + 110.0, 3)
 	LevelKit.saw(world, Vector2(x0 + 300.0, GROUND - 30.0), 50.0, 1.4).name = "%sSaw" % tag
 	spikes(world, x0 + 620.0, 3)
 	drone(world, "%sDrone" % tag, x0 + 500.0, GROUND - 210.0, 200.0)
@@ -205,7 +214,7 @@ static func seg_drone(world: Node2D, x0: float, tag: String, tier: int) -> void:
 ## Tramo de suelo eléctrico con piedras de apoyo a 110 px.
 static func seg_electric(world: Node2D, x0: float, tag: String, tier: int) -> void:
 	var left := x0 + 200.0
-	spikes(world, x0 + 40.0, 3)
+	spikes(world, x0 + 110.0, 3)
 	electric(world, left + 320.0, GROUND, 640.0, "%sShock" % tag, 0.0, tier)
 	for index in 4:
 		panel(world, Vector2(left + 80.0 + 160.0 * float(index), GROUND - 110.0 + 12.0), Vector2(110.0, 24.0), "%sStone%d" % [tag, index])
@@ -215,8 +224,7 @@ static func seg_electric(world: Node2D, x0: float, tag: String, tier: int) -> vo
 static func seg_wall_portal(world: Node2D, x0: float, tag: String, tier: int) -> void:
 	TowerKit.block(world, Rect2(x0 + 470.0, GROUND - 460.0, 60.0, 460.0), "%sWall" % tag, PANEL_DARK)
 	portal_pair(world, Vector2(x0 + 360.0, GROUND - 42.0), Vector2(x0 + 640.0, GROUND - 42.0), tag, "%sPortal" % tag, Vector2(-70.0, 0.0), Vector2(70.0, 0.0))
-	laser_v(world, x0 + 840.0, EMITTER_Y, GROUND, "%sWallLaser" % tag, 0.4, tier)
-	spikes(world, x0 + 140.0, 3)
+	laser_v(world, x0 + 930.0, EMITTER_Y, GROUND, "%sWallLaser" % tag, 0.4, tier)
 
 
 ## Foso ancho que solo se cruza por el portal (el fondo mata).
@@ -224,8 +232,6 @@ static func seg_pit_portal(world: Node2D, x0: float, tag: String, tier: int, gro
 	ground_gap.append([x0 + 330.0, x0 + 800.0])
 	portal_pair(world, Vector2(x0 + 270.0, GROUND - 42.0), Vector2(x0 + 880.0, GROUND - 42.0), tag, "%sPortal" % tag, Vector2(-70.0, 0.0), Vector2(70.0, 0.0))
 	panel(world, Vector2(x0 + 565.0, GROUND - 40.0), Vector2(110.0, 24.0), "%sIsland" % tag)
-	spikes(world, x0 + 950.0, 2)
-	LevelKit.saw(world, Vector2(x0 + 60.0, GROUND - 30.0), 40.0, 1.3).name = "%sSaw" % tag
 
 
 ## Cinta transportadora de 600 px que sustituye al suelo (alterna sentido por
@@ -252,6 +258,13 @@ static func fillers(world: Node2D, kinds: Array, first_x: float, prefix: String,
 			continue
 		var x := first_x + SLOT * float(index) + 1030.0
 		var node_name := "%sFiller%d" % [prefix, index]
+		# Junto a los portales no hay enemigos en suelo (R11): un dron alto.
+		if kinds[index] == "wall_portal":
+			drone(world, node_name, x - 470.0, GROUND - 540.0, 160.0)
+			continue
+		if kinds[index] == "pit_portal":
+			drone(world, node_name, x - 470.0, GROUND - 320.0, 160.0)
+			continue
 		match index % 4:
 			0:
 				LevelKit.spearman(world, node_name, x, GROUND)
@@ -261,6 +274,16 @@ static func fillers(world: Node2D, kinds: Array, first_x: float, prefix: String,
 				LevelKit.slug(world, node_name, x, GROUND)
 			3:
 				LevelKit.archer(world, node_name, x, GROUND)
+
+
+## Drones extra a media altura en cada ranura (salvo la del control y las de
+## descanso): refuerzo de enemigos voladores (nivel 31).
+static func sky_drones(world: Node2D, kinds: Array, first_x: float, prefix: String, checkpoint_slot: int) -> void:
+	for index in kinds.size():
+		if absi(index - checkpoint_slot) <= 1 or ["rest", "calm", "gravity"].has(String(kinds[index])):
+			continue
+		var x0 := first_x + SLOT * float(index)
+		drone(world, "%sSky%d" % [prefix, index], x0 + 330.0, GROUND - 330.0 - float(index % 3) * 40.0, 240.0)
 
 
 ## Zona de gravedad invertida de ~650 px con suelo eléctrico debajo y vallas en
