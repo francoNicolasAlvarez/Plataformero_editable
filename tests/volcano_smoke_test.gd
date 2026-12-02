@@ -103,7 +103,9 @@ func _test_mechanics() -> void:
 	# Muro de lava que persigue: avanza y mata a quien queda detrás; reset lo aleja.
 	player.set_physics_process(true)
 	await _wait(45)  # que termine la invulnerabilidad tras el golpe anterior
-	player.global_position = Vector2(1500.0, 560.0)
+	# El jugador empieza muy por delante: si muriera durante la medida del avance,
+	# el reinicio movería el muro (la prueba era intermitente).
+	player.global_position = Vector2(2600.0, 560.0)
 	player.velocity = Vector2.ZERO
 	var chase := ChaseLava.new()
 	chase.position = Vector2(1400.0, 0.0)
@@ -117,6 +119,8 @@ func _test_mechanics() -> void:
 	var before := chase.front_x
 	await _wait(40)
 	_check(chase.front_x > before + 100.0, "persecución: el muro avanza (%d px)" % int(chase.front_x - before))
+	player.global_position = Vector2(chase.front_x + 60.0, 560.0)
+	player.velocity = Vector2.ZERO
 	await _wait(60)
 	_check(died[0], "persecución: quien queda detrás del frente muere")
 	chase.reset()

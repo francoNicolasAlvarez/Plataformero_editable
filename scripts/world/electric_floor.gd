@@ -106,7 +106,8 @@ func _draw_flames() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	queue_redraw()
+	if EnemySenses.on_screen(self, floor_width * 0.5 + 100.0):
+		queue_redraw()
 
 
 func _on_state_entered(new_state: int) -> void:

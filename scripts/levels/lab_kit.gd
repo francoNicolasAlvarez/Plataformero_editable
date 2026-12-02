@@ -21,21 +21,33 @@ const CEILING_Y := 90.0
 const CEILING_THICKNESS := 30.0
 
 
-static func start(level: Node2D, node_name: String, width: float) -> Node2D:
+## Paletas por nivel (2026-12-02): cada laboratorio tiene su hora y su ciudad.
+## [cielo, edificios lejanos, edificios medios, semilla]
+const PALETTES := [
+	[{"top": Color("#0d2630"), "mid": Color("#1b4752"), "bottom": Color("#4a8686"), "cloud": Color("#7fc2c0")}, Color("#0f2f39"), Color("#14414c"), 0],
+	[{"top": Color("#150f33"), "mid": Color("#32245a"), "bottom": Color("#7a5a9a"), "cloud": Color("#8a74b0")}, Color("#1e1842"), Color("#2c2358"), 30],
+	[{"top": Color("#060d1f"), "mid": Color("#122447"), "bottom": Color("#33578c"), "cloud": Color("#4f6f9e")}, Color("#0b1730"), Color("#132647"), 60],
+	[{"top": Color("#14241a"), "mid": Color("#2f4a2e"), "bottom": Color("#9a9a52"), "cloud": Color("#8aa070")}, Color("#182c1e"), Color("#223d28"), 90],
+	[{"top": Color("#1a080c"), "mid": Color("#44141c"), "bottom": Color("#8c3a3a"), "cloud": Color("#7a3a44")}, Color("#240d12"), Color("#36141b"), 120],
+]
+
+
+static func start(level: Node2D, node_name: String, width: float, palette: int = 0) -> Node2D:
 	var world := LevelKit.begin(level, node_name)
-	TowerKit.sky(world, Rect2(-300.0, -300.0, width + 600.0, 1400.0), SKY)
-	backdrop(world, width)
+	var colors: Array = PALETTES[clampi(palette, 0, PALETTES.size() - 1)]
+	TowerKit.sky(world, Rect2(-300.0, -300.0, width + 600.0, 1400.0), colors[0])
+	backdrop(world, width, colors[1], colors[2], int(colors[3]))
 	return world
 
 
 ## Ciudad de fondo (2026-12-02): dos capas (la cercana se quitó a petición) de edificios con parallax (rascacielos
 ## lejanos casi sin ventanas y edificios medios con pisos y ventanas) y una tubería. Todo va detrás del nivel (z -16 a -11;
 ## `DrawLayers`: decorado <= -6) y no colisiona.
-static func backdrop(world: Node2D, _width: float) -> void:
+static func backdrop(world: Node2D, _width: float, far_color: Color = Color("#0f2f39"), mid_color: Color = Color("#14414c"), seed_offset: int = 0) -> void:
 	var layers := [
 		# [nombre, scroll, z, color de pared, alto min, alto max, ventanas, lit, semilla, ancho min, ancho max]
-		["CityFar", 0.12, -16, Color("#0f2f39"), 380.0, 560.0, false, 0.0, 11, 90.0, 170.0],
-		["CityMid", 0.28, -14, Color("#14414c"), 260.0, 460.0, true, 0.18, 23, 120.0, 220.0],
+		["CityFar", 0.12, -16, far_color, 380.0, 560.0, false, 0.0, 11 + seed_offset, 90.0, 170.0],
+		["CityMid", 0.28, -14, mid_color, 260.0, 460.0, true, 0.18, 23 + seed_offset, 120.0, 220.0],
 	]
 	for data in layers:
 		var parallax := Parallax2D.new()
@@ -84,17 +96,6 @@ static func laser_v(world: Node2D, x: float, top_y: float, bottom_y: float, node
 	node.position = Vector2(x, top_y)
 	node.rotation = PI * 0.5
 	node.beam_length = bottom_y - top_y
-	_cycle(node, delay, tier)
-	world.add_child(node)
-	return node
-
-
-## Láser horizontal de `from_x` a `to_x` a la altura `y`.
-static func laser_h(world: Node2D, from_x: float, to_x: float, y: float, node_name: String, delay: float = 0.0, tier: int = 1) -> LaserBeam:
-	var node := LaserBeam.new()
-	node.name = node_name
-	node.position = Vector2(from_x, y)
-	node.beam_length = to_x - from_x
 	_cycle(node, delay, tier)
 	world.add_child(node)
 	return node

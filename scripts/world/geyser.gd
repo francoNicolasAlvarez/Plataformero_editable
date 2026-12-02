@@ -22,7 +22,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	queue_redraw()
+	if EnemySenses.on_screen(self, column_height + 100.0):
+		queue_redraw()
 
 
 func _on_state_entered(new_state: int) -> void:

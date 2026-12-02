@@ -22,7 +22,7 @@ static func route() -> PackedVector2Array:
 
 
 static func build(level: Node2D) -> void:
-	var world := LabKit.start(level, "LevelThirtyoneGenerated", WIDTH)
+	var world := LabKit.start(level, "LevelThirtyoneGenerated", WIDTH, 0)
 	LevelKit.ground(world, 0.0, WIDTH, LabKit.FLOOR)
 	LabKit.sequence(world, KINDS, FIRST_X, "Laser", 1, FIRE_THREATS, 0)
 	LabKit.fillers(world, KINDS, FIRST_X, "Laser", CHECKPOINT_SLOT)

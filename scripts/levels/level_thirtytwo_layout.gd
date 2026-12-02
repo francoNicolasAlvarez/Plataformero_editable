@@ -9,9 +9,9 @@ extends RefCounted
 const WIDTH := 14500.0
 const G := LabKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["wall_portal", "turret", "fire", "fire_cont", "fire_cont", "fire_cont", "rest", "pit_portal", "drone", "wall_portal", "fences", "pit_portal"]
+const KINDS := ["wall_portal", "turret", "pit_portal", "drone", "rest", "wall_portal", "fences", "fire", "fire_cont", "fire_cont", "fire_cont", "pit_portal"]
 const FIRE_THREATS := 2
-const CHECKPOINT_SLOT := 6
+const CHECKPOINT_SLOT := 4
 const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)
 
 
@@ -20,11 +20,11 @@ static func route() -> PackedVector2Array:
 
 
 static func build(level: Node2D) -> void:
-	var world := LabKit.start(level, "LevelThirtytwoGenerated", WIDTH)
+	var world := LabKit.start(level, "LevelThirtytwoGenerated", WIDTH, 1)
 	var gaps := LabKit.sequence(world, KINDS, FIRST_X, "Warp", 1, FIRE_THREATS, 1)
 	LabKit.ground_with_gaps(world, WIDTH, gaps)
 	LabKit.fillers(world, KINDS, FIRST_X, "Warp", CHECKPOINT_SLOT)
 	LevelKit.checkpoint(world, FIRST_X + LabKit.SLOT * float(CHECKPOINT_SLOT) + 525.0, G)
 	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 1.0 + 150.0, G)
-	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 9.0 + 150.0, G)
+	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 6.0 + 150.0, G)
 	LabKit.finish(level, world, WIDTH, Vector2(150.0, G - 30.0), PORTAL_POSITION, route())

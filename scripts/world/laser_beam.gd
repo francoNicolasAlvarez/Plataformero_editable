@@ -22,7 +22,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	queue_redraw()
+	# Optimización (2026-12-02): solo se redibuja si puede verse.
+	if EnemySenses.on_screen(self, beam_length + 100.0):
+		queue_redraw()
 
 
 func _on_state_entered(new_state: int) -> void:

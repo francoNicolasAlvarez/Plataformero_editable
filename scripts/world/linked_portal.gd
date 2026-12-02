@@ -37,7 +37,8 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	queue_redraw()
+	if EnemySenses.on_screen(self, 100.0):
+		queue_redraw()
 
 
 func partner() -> LinkedPortal:

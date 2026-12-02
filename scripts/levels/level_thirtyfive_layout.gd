@@ -9,7 +9,7 @@ extends RefCounted
 const WIDTH := 13700.0
 const G := LabKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["fire", "fire_cont", "fire_cont", "fire_cont", "calm", "wall_portal", "pit_portal", "fences", "belt", "gate", "turret"]
+const KINDS := ["wall_portal", "gate", "belt", "fences", "calm", "fire", "fire_cont", "fire_cont", "fire_cont", "pit_portal", "turret"]
 const FIRE_THREATS := 5
 const CHECKPOINT_SLOT := 4
 const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)
@@ -20,7 +20,7 @@ static func route() -> PackedVector2Array:
 
 
 static func build(level: Node2D) -> void:
-	var world := LabKit.start(level, "LevelThirtyfiveGenerated", WIDTH)
+	var world := LabKit.start(level, "LevelThirtyfiveGenerated", WIDTH, 4)
 	var gaps := LabKit.sequence(world, KINDS, FIRST_X, "Core", 1, FIRE_THREATS, 4)
 	LabKit.ground_with_gaps(world, WIDTH, gaps)
 	LabKit.fillers(world, KINDS, FIRST_X, "Core", CHECKPOINT_SLOT)

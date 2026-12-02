@@ -376,6 +376,25 @@ func _test_level_29() -> void:
 	await _unload(level)
 
 	# Los objetos que se gastan reaparecen (2026-12-01).
+	# Regresión (2026-12-02): tras reiniciarse al morir, la reposición pendiente
+	# no debe arrancar el objeto de las manos cuando venza.
+	var arena := await _load(28)
+	var hero := _player(arena)
+	var spring := arena.find_child("DungeonSpring", true, false) as GrabItem
+	spring.respawn_time = 0.5
+	spring._consume()
+	spring.reset_to_start()
+	await _wait_physics(30)
+	await _place_player(arena, spring.global_position)
+	await _wait_physics(10)
+	_check(hero.held_item == spring, "objetos: tras reiniciar se puede volver a agarrar")
+	await _wait_physics(45)
+	_check(hero.held_item == spring, "objetos: una reposición anulada no quita el objeto de las manos")
+	spring._consume()
+	await _wait_physics(45)
+	_check(spring.visible, "objetos: gastado, se repone al vencer su cuenta")
+	await _unload(arena)
+
 	var probe := GrabItem.new()
 	_check(probe.respawn_time > 0.0, "objetos: la reposición está activada por defecto")
 	probe.free()

@@ -7,7 +7,6 @@ extends RefCounted
 ## plataformas del asset modular, enemigos, rocas, murciélagos y centinela.
 
 const ROCK := Color("#4d4866")
-const ROCK_DARK := Color("#37334d")
 const STEP := Color("#5d5878")
 const CRYSTAL := Color("#7fe3ff")
 const GROUND_TOP := 640.0

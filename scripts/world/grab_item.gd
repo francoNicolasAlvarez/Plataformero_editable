@@ -34,6 +34,8 @@ var _visual: Node2D
 var _hint: Label
 var _cooldown: float = 0.0
 var _spent: bool = false
+## Cuenta atrás para reponerse tras gastarse (<= 0 = sin reposición pendiente).
+var _respawn_left: float = 0.0
 
 
 func _ready() -> void:
@@ -82,6 +84,10 @@ func _size() -> Vector2:
 func _physics_process(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
 	if _spent:
+		if _respawn_left > 0.0:
+			_respawn_left -= delta
+			if _respawn_left <= 0.0:
+				reset_to_start()
 		return
 	if held_by != null:
 		_update_held()
@@ -237,8 +243,9 @@ func _consume() -> void:
 	visible = false
 	_shape.set_deferred("disabled", true)
 	collision_layer = 0
-	if respawn_time > 0.0:
-		get_tree().create_timer(respawn_time).timeout.connect(reset_to_start)
+	# Cuenta propia (2026-12-02): un temporizador del árbol seguía vivo tras
+	# reiniciarse al morir y arrancaba el objeto de las manos del jugador.
+	_respawn_left = respawn_time
 
 
 func reset_to_start() -> void:
@@ -246,6 +253,7 @@ func reset_to_start() -> void:
 	placed = false
 	thrown = false
 	_spent = false
+	_respawn_left = 0.0
 	charges = 3
 	# Un objeto que aún no ha aparecido (`ChannelReveal`) sigue oculto.
 	visible = not bool(get_meta("channel_hidden", false))
