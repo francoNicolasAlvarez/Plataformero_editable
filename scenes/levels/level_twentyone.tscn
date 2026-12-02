@@ -1,20 +1,34 @@
-[gd_scene format=3 uid="uid://dh5j1dhck08lb"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://834oqbamqctc" path="res://scripts/levels/test_level.gd" id="1_cgv4g"]
-[ext_resource type="Script" uid="uid://bh6dsmvpmdr8q" path="res://scripts/levels/level_one_extension.gd" id="2_074to"]
+[ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1_cgv4g"]
+[ext_resource type="Script" path="res://scripts/levels/level_one_extension.gd" id="2_074to"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_mi4m5"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="4_8vany"]
+[ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="5_autq1"]
 [ext_resource type="PackedScene" path="res://scenes/world/exit_portal.tscn" id="6_autq1"]
+[ext_resource type="Script" path="res://scripts/world/exit_portal.gd" id="7_a5gh1"]
 [ext_resource type="PackedScene" path="res://scenes/camera/horizontal_camera.tscn" id="8_arbbf"]
+[ext_resource type="Script" path="res://scripts/camera/horizontal_camera.gd" id="9_arbbf"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="10_b2uea"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_overlay.tscn" id="11_xb558"]
+[ext_resource type="Script" path="res://scripts/ui/pause_overlay.gd" id="12_ggoty"]
 [ext_resource type="PackedScene" path="res://scenes/world/platform.tscn" id="13_si0ps"]
-[ext_resource type="PackedScene" path="res://scenes/world/spike_trap.tscn" id="15_3hsfu"]
+[ext_resource type="Script" path="res://scripts/world/platform.gd" id="14_b2uea"]
+[ext_resource type="Script" path="res://scripts/enemies/spearman_enemy.gd" id="16_xb558"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spearman_enemy.tscn" id="17_8nksb"]
+[ext_resource type="Script" path="res://scripts/enemies/spread_enemy.gd" id="18_kbqdi"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spread_enemy.tscn" id="19_7qrlq"]
+[ext_resource type="Script" path="res://scripts/enemies/slug_enemy.gd" id="20_si0ps"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slug_enemy.tscn" id="21_2l3of"]
+[ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="22_g5ejo"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/ranged_enemy.tscn" id="23_dnfcx"]
+[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="24_3hsfu"]
 [ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="25_e1s54"]
+[ext_resource type="Script" path="res://scripts/pickups/healing_herb.gd" id="26_y1h0j"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/healing_herb.tscn" id="27_x8aga"]
+[ext_resource type="Script" path="res://scripts/world/proximity_mine.gd" id="28_8nksb"]
+[ext_resource type="Script" path="res://scripts/world/teleport_trap.gd" id="30_ediil"]
+[ext_resource type="Script" path="res://scripts/world/blade_wheel.gd" id="32_7qrlq"]
 [ext_resource type="PackedScene" path="res://scenes/world/proximity_mine.tscn" id="40_mine"]
 [ext_resource type="PackedScene" path="res://scenes/world/teleport_trap.tscn" id="41_tele"]
 [ext_resource type="PackedScene" path="res://scenes/world/blade_wheel.tscn" id="43_wheel"]
@@ -28,6 +42,7 @@ baked = true
 route_points = PackedVector2Array(150, 1676, 1566, 1676, 1686, 1592, 1446, 1508, 1686, 1424, 1296, 1340, 210, 1340, 90, 1256, 330, 1172, 90, 1088, 480, 1004, 1566, 1004, 1686, 920, 1446, 836, 1686, 752, 1296, 668, 210, 668, 90, 584, 330, 500, 90, 416, 480, 332, 3220, 332, 3220, 668, 2204, 668, 2204, 1004, 3220, 1004, 3220, 1340, 2204, 1340, 2204, 1676, 3350, 1676)
 gold_medal_time = 43.5
 silver_medal_time = 55.0
+metadata/start_point = Vector2(150, 1670)
 
 [node name="Brightness" type="CanvasModulate" parent="." unique_id=659035739]
 
@@ -43,7 +58,7 @@ color = Color(0.0705882, 0.105882, 0.156863, 1)
 visible = false
 z_index = -16
 scroll_scale = Vector2(0.3, 1)
-screen_offset = Vector2(353.0323, 198.58063)
+screen_offset = Vector2(353.0323, 913.41943)
 
 [node name="Hill1" type="Polygon2D" parent="BackgroundDecor" unique_id=2099595946]
 position = Vector2(250, 640)
@@ -110,25 +125,41 @@ script = ExtResource("2_074to")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=219549930]
 
-[node name="Player" parent="." unique_id=146649426 instance=ExtResource("3_mi4m5")]
-position = Vector2(150, 1670)
+[node name="Player" type="CharacterBody2D" parent="." unique_id=146649426 groups=["player"] instance=ExtResource("3_mi4m5")]
+position = Vector2(150, 1675.9913)
+collision_layer = 2
+collision_mask = 5
+floor_snap_length = 6.0
+script = ExtResource("4_8vany")
+stats = ExtResource("5_autq1")
 
-[node name="ExitPortal" parent="." unique_id=227432160 instance=ExtResource("6_autq1")]
+[node name="ExitPortal" type="Area2D" parent="." unique_id=227432160 instance=ExtResource("6_autq1")]
+z_index = -1
 position = Vector2(3350, 1640)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_a5gh1")
 
-[node name="Camera" parent="." unique_id=1458121406 instance=ExtResource("8_arbbf")]
-position = Vector2(150, 1670)
+[node name="Camera" type="Camera2D" parent="." unique_id=1458121406 groups=["camera"] instance=ExtResource("8_arbbf")]
+position = Vector2(150, 1673.7852)
+zoom = Vector2(0.62, 0.62)
 limit_left = 0
 limit_top = 0
 limit_right = 3600
 limit_bottom = 1760
+limit_smoothed = true
+script = ExtResource("9_arbbf")
 target_path = NodePath("../Player")
 follow_y = true
 
-[node name="HUD" parent="." unique_id=1913398666 instance=ExtResource("10_b2uea")]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1913398666 instance=ExtResource("10_b2uea")]
+layer = 10
 
-[node name="PauseOverlay" parent="." unique_id=1390928217 instance=ExtResource("11_xb558")]
+[node name="PauseOverlay" type="CanvasLayer" parent="." unique_id=1390928217 instance=ExtResource("11_xb558")]
+process_mode = 3
+layer = 20
 visible = false
+script = ExtResource("12_ggoty")
 
 [node name="LevelTwentyoneGenerated" type="Node2D" parent="." unique_id=418512111]
 
@@ -372,632 +403,941 @@ position = Vector2(3380, 98)
 color = Color(1, 0.82, 0.45, 0.55)
 polygon = PackedVector2Array(-7, 0, 0, -9, 7, 0, 0, 12)
 
-[node name="MazeSlab0_0" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab0_0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1933493379 instance=ExtResource("13_si0ps")]
 position = Vector2(140.6, 1724)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(281.2, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab0_0b1" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab0_0b1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=690890046 instance=ExtResource("13_si0ps")]
 position = Vector2(371.2, 1724)
+collision_mask = 0
 constant_linear_velocity = Vector2(-320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = -320.0
 
-[node name="MazeSlab0_0b2" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab0_0b2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=745808302 instance=ExtResource("13_si0ps")]
 position = Vector2(566.4, 1724)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(210.4, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab0_0b3" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab0_0b3" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1207132407 instance=ExtResource("13_si0ps")]
 position = Vector2(761.6, 1724)
+collision_mask = 0
 constant_linear_velocity = Vector2(-320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = -320.0
 
-[node name="MazeSlab0_0b4" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab0_0b4" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1970521033 instance=ExtResource("13_si0ps")]
 position = Vector2(1636, 1724)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(1568.8, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab0_0b5" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab0_0b5" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1592005440 instance=ExtResource("13_si0ps")]
 position = Vector2(2510.4, 1724)
+collision_mask = 0
 constant_linear_velocity = Vector2(-320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = -320.0
 
-[node name="MazeSlab0_0b6" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab0_0b6" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=361033789 instance=ExtResource("13_si0ps")]
 position = Vector2(3100.2, 1724)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(999.6, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab1_0" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab1_0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=762735800 instance=ExtResource("13_si0ps")]
 position = Vector2(422.2, 1388)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(844.4, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab1_0b1" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab1_0b1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1785411341 instance=ExtResource("13_si0ps")]
 position = Vector2(934.4, 1388)
+collision_mask = 0
 constant_linear_velocity = Vector2(320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = 320.0
 
-[node name="MazeSlab1_0b2" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab1_0b2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1814526248 instance=ExtResource("13_si0ps")]
 position = Vector2(1190.2, 1388)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(331.6, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab1_1" parent="LevelTwentyoneGenerated" unique_id=778799761 instance=ExtResource("13_si0ps")]
+[node name="MazeSlab1_1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=778799761 instance=ExtResource("13_si0ps")]
 position = Vector2(1800, 1388)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab1_2" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab1_2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1798267989 instance=ExtResource("13_si0ps")]
 position = Vector2(2378.6, 1388)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(269.2, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab1_2b1" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab1_2b1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1592501716 instance=ExtResource("13_si0ps")]
 position = Vector2(2603.2, 1388)
+collision_mask = 0
 constant_linear_velocity = Vector2(320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = 320.0
 
-[node name="MazeSlab1_2b2" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab1_2b2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1108833687 instance=ExtResource("13_si0ps")]
 position = Vector2(2758.4, 1388)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(130.4, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab1_2b3" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab1_2b3" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1191079905 instance=ExtResource("13_si0ps")]
 position = Vector2(2913.6, 1388)
+collision_mask = 0
 constant_linear_velocity = Vector2(320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = 320.0
 
-[node name="MazeSlab1_2b4" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab1_2b4" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=919996257 instance=ExtResource("13_si0ps")]
 position = Vector2(3301.8, 1388)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(596.4, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab2_0" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab2_0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=730103236 instance=ExtResource("13_si0ps")]
 position = Vector2(430.6, 1052)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(21.2, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab2_0b1" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab2_0b1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1366286233 instance=ExtResource("13_si0ps")]
 position = Vector2(531.2, 1052)
+collision_mask = 0
 constant_linear_velocity = Vector2(-320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = -320.0
 
-[node name="MazeSlab2_0b2" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab2_0b2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=536555831 instance=ExtResource("13_si0ps")]
 position = Vector2(686.4, 1052)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(130.4, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab2_0b3" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab2_0b3" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=969568142 instance=ExtResource("13_si0ps")]
 position = Vector2(841.6, 1052)
+collision_mask = 0
 constant_linear_velocity = Vector2(-320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = -320.0
 
-[node name="MazeSlab2_0b4" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab2_0b4" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=282452224 instance=ExtResource("13_si0ps")]
 position = Vector2(1676, 1052)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(1488.8, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab2_0b5" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab2_0b5" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=184475664 instance=ExtResource("13_si0ps")]
 position = Vector2(2510.4, 1052)
+collision_mask = 0
 constant_linear_velocity = Vector2(-320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = -320.0
 
-[node name="MazeSlab2_0b6" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab2_0b6" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1462032649 instance=ExtResource("13_si0ps")]
 position = Vector2(2890.2, 1052)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(579.6, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab3_0" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab3_0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1467164006 instance=ExtResource("13_si0ps")]
 position = Vector2(422.2, 716)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(844.4, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab3_0b1" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab3_0b1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=259742118 instance=ExtResource("13_si0ps")]
 position = Vector2(934.4, 716)
+collision_mask = 0
 constant_linear_velocity = Vector2(320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = 320.0
 
-[node name="MazeSlab3_0b2" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab3_0b2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=693683058 instance=ExtResource("13_si0ps")]
 position = Vector2(1190.2, 716)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(331.6, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab3_1" parent="LevelTwentyoneGenerated" unique_id=408090981 instance=ExtResource("13_si0ps")]
+[node name="MazeSlab3_1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=408090981 instance=ExtResource("13_si0ps")]
 position = Vector2(1800, 716)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab3_2" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab3_2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1101502555 instance=ExtResource("13_si0ps")]
 position = Vector2(2378.6, 716)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(269.2, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab3_2b1" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab3_2b1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1269528652 instance=ExtResource("13_si0ps")]
 position = Vector2(2603.2, 716)
+collision_mask = 0
 constant_linear_velocity = Vector2(320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = 320.0
 
-[node name="MazeSlab3_2b2" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab3_2b2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1217720178 instance=ExtResource("13_si0ps")]
 position = Vector2(2758.4, 716)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(130.4, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab3_2b3" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab3_2b3" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=560191633 instance=ExtResource("13_si0ps")]
 position = Vector2(2913.6, 716)
+collision_mask = 0
 constant_linear_velocity = Vector2(320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = 320.0
 
-[node name="MazeSlab3_2b4" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab3_2b4" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1420299940 instance=ExtResource("13_si0ps")]
 position = Vector2(3301.8, 716)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(596.4, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab4_0" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab4_0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1422537751 instance=ExtResource("13_si0ps")]
 position = Vector2(613, 380)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(386, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab4_0b1" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab4_0b1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1366796223 instance=ExtResource("13_si0ps")]
 position = Vector2(896, 380)
+collision_mask = 0
 constant_linear_velocity = Vector2(-320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = -320.0
 
-[node name="MazeSlab4_0b2" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab4_0b2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=2121104464 instance=ExtResource("13_si0ps")]
 position = Vector2(1416, 380)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(860, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeSlab4_0b3" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab4_0b3" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=884063481 instance=ExtResource("13_si0ps")]
 position = Vector2(1936, 380)
+collision_mask = 0
 constant_linear_velocity = Vector2(-320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 48)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = -320.0
 
-[node name="MazeSlab4_0b4" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeSlab4_0b4" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=2018758569 instance=ExtResource("13_si0ps")]
 position = Vector2(2603, 380)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(1154, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeCeiling_0" parent="LevelTwentyoneGenerated" unique_id=988734015 instance=ExtResource("13_si0ps")]
+[node name="MazeCeiling_0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=988734015 instance=ExtResource("13_si0ps")]
 position = Vector2(1800, 44)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(3600, 48)
 platform_color = Color(0.35686275, 0.3372549, 0.4392157, 1)
 
-[node name="MazeWallLeft" parent="LevelTwentyoneGenerated" unique_id=933623975 instance=ExtResource("13_si0ps")]
+[node name="MazeWallLeft" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=933623975 instance=ExtResource("13_si0ps")]
 position = Vector2(-24, 884)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 1728)
 platform_color = Color(0.25490198, 0.23921569, 0.33333334, 1)
 
-[node name="MazeWallRight" parent="LevelTwentyoneGenerated" unique_id=1880532873 instance=ExtResource("13_si0ps")]
+[node name="MazeWallRight" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1880532873 instance=ExtResource("13_si0ps")]
 position = Vector2(3624, 884)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 1728)
 platform_color = Color(0.25490198, 0.23921569, 0.33333334, 1)
 
-[node name="MazeDivider" parent="LevelTwentyoneGenerated" unique_id=1050207603 instance=ExtResource("13_si0ps")]
+[node name="MazeDivider" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1050207603 instance=ExtResource("13_si0ps")]
 position = Vector2(1800, 1052)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 1296)
 platform_color = Color(0.25490198, 0.23921569, 0.33333334, 1)
 
-[node name="MazeHanging0A1" parent="LevelTwentyoneGenerated" unique_id=1887988746 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging0A1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1887988746 instance=ExtResource("13_si0ps")]
 position = Vector2(690.4, 1487)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHurdle0A0" parent="LevelTwentyoneGenerated" instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle0A0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=2077239155 instance=ExtResource("13_si0ps")]
 position = Vector2(495, 1652)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHurdle0A2" parent="LevelTwentyoneGenerated" unique_id=981219 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle0A2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=981219 instance=ExtResource("13_si0ps")]
 position = Vector2(885.6, 1652)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeSpearman0A" parent="LevelTwentyoneGenerated" unique_id=739117038 instance=ExtResource("17_8nksb")]
-position = Vector2(1100.32, 1670)
+[node name="MazeSpearman0A" type="CharacterBody2D" parent="LevelTwentyoneGenerated" unique_id=739117038 groups=["enemies"] instance=ExtResource("17_8nksb")]
+position = Vector2(1480.32, 1670)
+collision_layer = 4
+velocity = Vector2(-70, 0)
+script = ExtResource("16_xb558")
 
-[node name="MazeHanging0B0" parent="LevelTwentyoneGenerated" unique_id=2051170493 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging0B0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=2051170493 instance=ExtResource("13_si0ps")]
 position = Vector2(2479.2, 1487)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHurdle0B1" parent="LevelTwentyoneGenerated" unique_id=853337443 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle0B1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=853337443 instance=ExtResource("13_si0ps")]
 position = Vector2(2634.4, 1652)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHanging0B2" parent="LevelTwentyoneGenerated" unique_id=215552589 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging0B2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=215552589 instance=ExtResource("13_si0ps")]
 position = Vector2(2789.6, 1487)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHanging1A0" parent="LevelTwentyoneGenerated" unique_id=950849895 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging1A0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=950849895 instance=ExtResource("13_si0ps")]
 position = Vector2(655.2, 1151)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHurdle1A1" parent="LevelTwentyoneGenerated" unique_id=694990770 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle1A1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=694990770 instance=ExtResource("13_si0ps")]
 position = Vector2(810.4, 1316)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHanging1A2" parent="LevelTwentyoneGenerated" unique_id=1238891219 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging1A2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1238891219 instance=ExtResource("13_si0ps")]
 position = Vector2(965.6, 1151)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeArcher1A" parent="LevelTwentyoneGenerated" unique_id=1421911555 instance=ExtResource("19_7qrlq")]
+[node name="MazeArcher1A" type="CharacterBody2D" parent="LevelTwentyoneGenerated" unique_id=1421911555 groups=["enemies"] instance=ExtResource("19_7qrlq")]
 position = Vector2(1136.32, 1312)
+collision_layer = 4
+velocity = Vector2(-32, 266.6667)
+floor_snap_length = 6.0
+script = ExtResource("18_kbqdi")
+shoot_range = 620.0
+shoot_interval = 2.1
+projectile_speed = 300.0
+gravity = 1600.0
+contact_damage = 25
 
-[node name="MazeHurdle1B0" parent="LevelTwentyoneGenerated" unique_id=1613836915 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle1B0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1613836915 instance=ExtResource("13_si0ps")]
 position = Vector2(2479.2, 1316)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHanging1B1" parent="LevelTwentyoneGenerated" unique_id=1901284689 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging1B1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1901284689 instance=ExtResource("13_si0ps")]
 position = Vector2(2634.4, 1151)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHurdle1B2" parent="LevelTwentyoneGenerated" unique_id=1207679694 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle1B2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1207679694 instance=ExtResource("13_si0ps")]
 position = Vector2(2789.6, 1316)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeSlug1B" parent="LevelTwentyoneGenerated" unique_id=143353235 instance=ExtResource("21_2l3of")]
+[node name="MazeSlug1B" type="CharacterBody2D" parent="LevelTwentyoneGenerated" unique_id=143353235 groups=["enemies"] instance=ExtResource("21_2l3of")]
 position = Vector2(2960.32, 1346)
+collision_layer = 4
+script = ExtResource("20_si0ps")
 
-[node name="MazeHurdle2A0" parent="LevelTwentyoneGenerated" unique_id=682457074 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle2A0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=682457074 instance=ExtResource("13_si0ps")]
 position = Vector2(655.2, 980)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHanging2A1" parent="LevelTwentyoneGenerated" unique_id=635655175 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging2A1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=635655175 instance=ExtResource("13_si0ps")]
 position = Vector2(810.4, 815)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHurdle2A2" parent="LevelTwentyoneGenerated" unique_id=2126180680 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle2A2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=2126180680 instance=ExtResource("13_si0ps")]
 position = Vector2(965.6, 980)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeSlug2A" parent="LevelTwentyoneGenerated" unique_id=1699146973 instance=ExtResource("21_2l3of")]
+[node name="MazeSlug2A" type="CharacterBody2D" parent="LevelTwentyoneGenerated" unique_id=1699146973 groups=["enemies"] instance=ExtResource("21_2l3of")]
 position = Vector2(1136.32, 1010)
+collision_layer = 4
+script = ExtResource("20_si0ps")
 
-[node name="MazeHanging2B0" parent="LevelTwentyoneGenerated" unique_id=120999556 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging2B0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=120999556 instance=ExtResource("13_si0ps")]
 position = Vector2(2479.2, 815)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHurdle2B1" parent="LevelTwentyoneGenerated" unique_id=2068133839 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle2B1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=2068133839 instance=ExtResource("13_si0ps")]
 position = Vector2(2634.4, 980)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHanging2B2" parent="LevelTwentyoneGenerated" unique_id=2092229075 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging2B2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=2092229075 instance=ExtResource("13_si0ps")]
 position = Vector2(2789.6, 815)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeSpearman2B" parent="LevelTwentyoneGenerated" unique_id=443334268 instance=ExtResource("17_8nksb")]
-position = Vector2(2960.32, 998)
+[node name="MazeSpearman2B" type="CharacterBody2D" parent="LevelTwentyoneGenerated" unique_id=443334268 groups=["enemies"] instance=ExtResource("17_8nksb")]
+position = Vector2(3020.32, 998)
+collision_layer = 4
+velocity = Vector2(-70, 0)
+script = ExtResource("16_xb558")
+patrol_distance = 30.0
 
-[node name="MazeHanging3A0" parent="LevelTwentyoneGenerated" unique_id=1665952906 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging3A0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1665952906 instance=ExtResource("13_si0ps")]
 position = Vector2(655.2, 479)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHurdle3A1" parent="LevelTwentyoneGenerated" unique_id=1297497216 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle3A1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1297497216 instance=ExtResource("13_si0ps")]
 position = Vector2(810.4, 644)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHanging3A2" parent="LevelTwentyoneGenerated" unique_id=1298626528 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging3A2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1298626528 instance=ExtResource("13_si0ps")]
 position = Vector2(965.6, 479)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeMage3A" parent="LevelTwentyoneGenerated" unique_id=2075102902 instance=ExtResource("23_dnfcx")]
+[node name="MazeMage3A" type="CharacterBody2D" parent="LevelTwentyoneGenerated" unique_id=2075102902 groups=["enemies"] instance=ExtResource("23_dnfcx")]
 position = Vector2(1117, 668)
+collision_layer = 4
+velocity = Vector2(-32, 0)
+floor_snap_length = 6.0
+script = ExtResource("22_g5ejo")
 shoot_range = 520.0
 
-[node name="MazeHurdle3B0" parent="LevelTwentyoneGenerated" unique_id=584854009 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle3B0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=584854009 instance=ExtResource("13_si0ps")]
 position = Vector2(2479.2, 644)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHanging3B1" parent="LevelTwentyoneGenerated" unique_id=203178679 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging3B1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=203178679 instance=ExtResource("13_si0ps")]
 position = Vector2(2634.4, 479)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHurdle3B2" parent="LevelTwentyoneGenerated" unique_id=921033231 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle3B2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=921033231 instance=ExtResource("13_si0ps")]
 position = Vector2(2789.6, 644)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeArcher3B" parent="LevelTwentyoneGenerated" unique_id=2028418546 instance=ExtResource("19_7qrlq")]
+[node name="MazeArcher3B" type="CharacterBody2D" parent="LevelTwentyoneGenerated" unique_id=2028418546 groups=["enemies"] instance=ExtResource("19_7qrlq")]
 position = Vector2(2960.32, 640)
+collision_layer = 4
+velocity = Vector2(-32, 266.6667)
+floor_snap_length = 6.0
+script = ExtResource("18_kbqdi")
+shoot_range = 620.0
+shoot_interval = 2.1
+projectile_speed = 300.0
+gravity = 1600.0
+contact_damage = 25
 
-[node name="MazeHurdle4A0" parent="LevelTwentyoneGenerated" unique_id=532481991 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle4A0" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=532481991 instance=ExtResource("13_si0ps")]
 position = Vector2(1020, 308)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHanging4A1" parent="LevelTwentyoneGenerated" unique_id=1127928502 instance=ExtResource("13_si0ps")]
+[node name="MazeHanging4A1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1127928502 instance=ExtResource("13_si0ps")]
 position = Vector2(1540, 143)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(48, 150)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeHurdle4A2" parent="LevelTwentyoneGenerated" unique_id=784370998 instance=ExtResource("13_si0ps")]
+[node name="MazeHurdle4A2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=784370998 instance=ExtResource("13_si0ps")]
 position = Vector2(2060, 308)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(60, 96)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeSpearman4A" parent="LevelTwentyoneGenerated" unique_id=479178449 instance=ExtResource("17_8nksb")]
+[node name="MazeSpearman4A" type="CharacterBody2D" parent="LevelTwentyoneGenerated" unique_id=479178449 groups=["enemies"] instance=ExtResource("17_8nksb")]
 position = Vector2(2302, 326)
+collision_layer = 4
+velocity = Vector2(-70, 0)
+script = ExtResource("16_xb558")
 
-[node name="MazeSlug4A" parent="LevelTwentyoneGenerated" unique_id=1427907697 instance=ExtResource("21_2l3of")]
+[node name="MazeSlug4A" type="CharacterBody2D" parent="LevelTwentyoneGenerated" unique_id=1427907697 groups=["enemies"] instance=ExtResource("21_2l3of")]
 position = Vector2(2632, 338)
+collision_layer = 4
+script = ExtResource("20_si0ps")
 
-[node name="MazeStep0_1" parent="LevelTwentyoneGenerated" unique_id=580114116 instance=ExtResource("13_si0ps")]
+[node name="MazeStep0_1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=580114116 instance=ExtResource("13_si0ps")]
 position = Vector2(1686, 1628)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeStep0_2" parent="LevelTwentyoneGenerated" unique_id=1198758791 instance=ExtResource("13_si0ps")]
+[node name="MazeStep0_2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1198758791 instance=ExtResource("13_si0ps")]
 position = Vector2(1446, 1544)
+collision_mask = 0
 constant_linear_velocity = Vector2(-320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = -320.0
 
-[node name="MazeStep0_3" parent="LevelTwentyoneGenerated" unique_id=2102839530 instance=ExtResource("13_si0ps")]
+[node name="MazeStep0_3" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=2102839530 instance=ExtResource("13_si0ps")]
 position = Vector2(1686, 1460)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeStep1_1" parent="LevelTwentyoneGenerated" unique_id=329328793 instance=ExtResource("13_si0ps")]
+[node name="MazeStep1_1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=329328793 instance=ExtResource("13_si0ps")]
 position = Vector2(90, 1292)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeStep1_2" parent="LevelTwentyoneGenerated" unique_id=193515973 instance=ExtResource("13_si0ps")]
+[node name="MazeStep1_2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=193515973 instance=ExtResource("13_si0ps")]
 position = Vector2(330, 1208)
+collision_mask = 0
 constant_linear_velocity = Vector2(320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = 320.0
 
-[node name="MazeStep1_3" parent="LevelTwentyoneGenerated" unique_id=1335135008 instance=ExtResource("13_si0ps")]
+[node name="MazeStep1_3" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1335135008 instance=ExtResource("13_si0ps")]
 position = Vector2(90, 1124)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeStep2_1" parent="LevelTwentyoneGenerated" unique_id=140824618 instance=ExtResource("13_si0ps")]
+[node name="MazeStep2_1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=140824618 instance=ExtResource("13_si0ps")]
 position = Vector2(1686, 956)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeStep2_2" parent="LevelTwentyoneGenerated" unique_id=1490370957 instance=ExtResource("13_si0ps")]
+[node name="MazeStep2_2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1490370957 instance=ExtResource("13_si0ps")]
 position = Vector2(1446, 872)
+collision_mask = 0
 constant_linear_velocity = Vector2(-320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = -320.0
 
-[node name="MazeStep2_3" parent="LevelTwentyoneGenerated" unique_id=1033956386 instance=ExtResource("13_si0ps")]
+[node name="MazeStep2_3" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1033956386 instance=ExtResource("13_si0ps")]
 position = Vector2(1686, 788)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeStep3_1" parent="LevelTwentyoneGenerated" unique_id=2142217001 instance=ExtResource("13_si0ps")]
+[node name="MazeStep3_1" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=2142217001 instance=ExtResource("13_si0ps")]
 position = Vector2(90, 620)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="MazeStep3_2" parent="LevelTwentyoneGenerated" unique_id=1439300296 instance=ExtResource("13_si0ps")]
+[node name="MazeStep3_2" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1439300296 instance=ExtResource("13_si0ps")]
 position = Vector2(330, 536)
+collision_mask = 0
 constant_linear_velocity = Vector2(320, 0)
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.22745098, 0.21568628, 0.28235295, 1)
 conveyor_speed = 320.0
 
-[node name="MazeStep3_3" parent="LevelTwentyoneGenerated" unique_id=1685584118 instance=ExtResource("13_si0ps")]
+[node name="MazeStep3_3" type="AnimatableBody2D" parent="LevelTwentyoneGenerated" unique_id=1685584118 instance=ExtResource("13_si0ps")]
 position = Vector2(90, 452)
+collision_mask = 0
 sync_to_physics = false
+script = ExtResource("14_b2uea")
 platform_size = Vector2(180, 24)
 platform_color = Color(0.47843137, 0.45490196, 0.5803922, 1)
 
-[node name="Checkpoint" parent="LevelTwentyoneGenerated" unique_id=172054680 instance=ExtResource("25_e1s54")]
+[node name="Checkpoint" type="Area2D" parent="LevelTwentyoneGenerated" unique_id=172054680 instance=ExtResource("25_e1s54")]
+z_index = -1
 position = Vector2(1800, 308)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("24_3hsfu")
 
-[node name="HealingHerb" parent="LevelTwentyoneGenerated" unique_id=2128540477 instance=ExtResource("27_x8aga")]
+[node name="HealingHerb" type="Area2D" parent="LevelTwentyoneGenerated" unique_id=2128540477 groups=["healing_pickups"] instance=ExtResource("27_x8aga")]
+z_index = -1
 position = Vector2(888, 994)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("26_y1h0j")
 
-[node name="Area2D_36" parent="LevelTwentyoneGenerated" unique_id=1199127252 instance=ExtResource("27_x8aga")]
+[node name="Area2D_36" type="Area2D" parent="LevelTwentyoneGenerated" unique_id=1199127252 groups=["healing_pickups"] instance=ExtResource("27_x8aga")]
+z_index = -1
 position = Vector2(2712, 658)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("26_y1h0j")
 
-[node name="MazeMage3A" parent="." unique_id=1319877907 instance=ExtResource("23_dnfcx")]
-position = Vector2(812, 571)
-shoot_range = 520.0
-
-[node name="MazeMine0" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine0" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=1830242245 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(745, 1700)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine1" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine1" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=1950505400 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(1220, 1700)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine2" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine2" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=1988787672 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(2400, 1700)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine3" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine3" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=1385119179 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(2950, 1700)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine4" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine4" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=1505512254 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(730, 1364)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine5" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine5" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=1550634248 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(2700, 1364)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine6" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine6" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=2144698462 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(740, 1028)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine7" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine7" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=667286552 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(2400, 1028)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine8" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine8" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=1519701925 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(2880, 1028)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine9" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine9" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=811229784 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(730, 692)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine10" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine10" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=294677768 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(2700, 692)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine11" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine11" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=813564442 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(1280, 356)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine12" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine12" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=400257627 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(1650, 356)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeMine13" parent="LevelTwentyoneGenerated" instance=ExtResource("40_mine")]
+[node name="MazeMine13" type="Node2D" parent="LevelTwentyoneGenerated" unique_id=1508806513 groups=["traps"] instance=ExtResource("40_mine")]
+z_index = -1
 position = Vector2(3010, 356)
+script = ExtResource("28_8nksb")
+active_time = 0.4
+cooldown_time = 1000000000.0
+auto_cycle = false
 
-[node name="MazeTeleport0" parent="LevelTwentyoneGenerated" instance=ExtResource("41_tele")]
+[node name="MazeTeleport0" type="Area2D" parent="LevelTwentyoneGenerated" unique_id=1343874481 instance=ExtResource("41_tele")]
+z_index = -1
 position = Vector2(985, 1680)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("30_ediil")
 zone_size = Vector2(60, 40)
 
-[node name="MazeTeleport1" parent="LevelTwentyoneGenerated" instance=ExtResource("41_tele")]
+[node name="MazeTeleport1" type="Area2D" parent="LevelTwentyoneGenerated" unique_id=168403891 instance=ExtResource("41_tele")]
+z_index = -1
 position = Vector2(1050, 1008)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("30_ediil")
 zone_size = Vector2(60, 40)
 
-[node name="MazeTeleport2" parent="LevelTwentyoneGenerated" instance=ExtResource("41_tele")]
+[node name="MazeTeleport2" type="Area2D" parent="LevelTwentyoneGenerated" unique_id=73971024 instance=ExtResource("41_tele")]
+z_index = -1
 position = Vector2(1450, 336)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("30_ediil")
 zone_size = Vector2(60, 40)
 
-[node name="MazeBladeWheel0" parent="LevelTwentyoneGenerated" instance=ExtResource("43_wheel")]
+[node name="MazeBladeWheel0" type="Area2D" parent="LevelTwentyoneGenerated" unique_id=61490906 instance=ExtResource("43_wheel")]
 position = Vector2(700, 216)
-arm_length = 110.0
-spin_speed = 0.25
+rotation = 0.5235991
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("32_7qrlq")
 clockwise = false
+spin_speed = 0.25
+arm_length = 110.0
 start_angle_degrees = 45.0
 
-[node name="MazeBladeWheel1" parent="LevelTwentyoneGenerated" instance=ExtResource("43_wheel")]
+[node name="MazeBladeWheel1" type="Area2D" parent="LevelTwentyoneGenerated" unique_id=2094772806 instance=ExtResource("43_wheel")]
 position = Vector2(2380, 216)
-arm_length = 110.0
+rotation = 0.2617994
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("32_7qrlq")
 spin_speed = 0.25
+arm_length = 110.0
 
-[node name="MazeBladeWheel2" parent="LevelTwentyoneGenerated" instance=ExtResource("43_wheel")]
+[node name="MazeBladeWheel2" type="Area2D" parent="LevelTwentyoneGenerated" unique_id=1039683897 instance=ExtResource("43_wheel")]
 position = Vector2(2850, 216)
-arm_length = 110.0
-spin_speed = 0.25
+rotation = 0.5235991
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("32_7qrlq")
 clockwise = false
+spin_speed = 0.25
+arm_length = 110.0
 start_angle_degrees = 45.0
+
+[node name="MazeMage3A" type="CharacterBody2D" parent="." unique_id=1319877907 groups=["enemies"] instance=ExtResource("23_dnfcx")]
+position = Vector2(812, 571)
+collision_layer = 4
+velocity = Vector2(-32, 0)
+floor_snap_length = 6.0
+script = ExtResource("22_g5ejo")
+shoot_range = 520.0

@@ -50,8 +50,8 @@ next_level_path = "res://scenes/levels/level_twentythree.tscn"
 level_name = "NIVEL 5-2"
 baked = true
 route_points = PackedVector2Array(150, 2276, 1940, 2276, 1940, 1810, 260, 1856, 260, 1390, 1940, 1436, 1940, 970, 260, 1016, 260, 550, 1940, 596, 1940, 130, 260, 176, 260, -290, 2050, -244)
-gold_medal_time = 26.5
-silver_medal_time = 33.5
+gold_medal_time = 37.5
+silver_medal_time = 47.0
 metadata/start_point = Vector2(150, 2270)
 
 [node name="Brightness" type="CanvasModulate" parent="." unique_id=1597159962]
@@ -136,7 +136,7 @@ script = ExtResource("2_x88vt")
 [node name="Platforms" type="Node2D" parent="." unique_id=465844890]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1556258896 groups=["player"] instance=ExtResource("3_nm2pa")]
-position = Vector2(150, 2270)
+position = Vector2(150, 2275.9912)
 collision_layer = 2
 collision_mask = 5
 floor_snap_length = 6.0
@@ -151,7 +151,7 @@ collision_mask = 2
 script = ExtResource("7_hs87r")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=467244925 groups=["camera"] instance=ExtResource("8_qxb5v")]
-position = Vector2(150, 2270)
+position = Vector2(150, 2273.7852)
 zoom = Vector2(0.62, 0.62)
 limit_left = 0
 limit_top = -840
@@ -793,13 +793,15 @@ collision_layer = 4
 script = ExtResource("18_fhtw6")
 
 [node name="BellSpearman0" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1254953943 groups=["enemies"] instance=ExtResource("19_75enl")]
-position = Vector2(1219, 2276)
+position = Vector2(1879, 2276)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("20_kgdu3")
 
 [node name="BellMage0" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=649395590 groups=["enemies"] instance=ExtResource("21_xpyl4")]
 position = Vector2(1650, 2246)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("22_c0t4d")
 shoot_range = 520.0
@@ -807,6 +809,7 @@ shoot_range = 520.0
 [node name="BellArcher1" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=834766715 groups=["enemies"] instance=ExtResource("23_rwb6p")]
 position = Vector2(1679, 1856)
 collision_layer = 4
+velocity = Vector2(-32, 0)
 floor_snap_length = 6.0
 script = ExtResource("24_w6hwh")
 shoot_range = 620.0
@@ -816,16 +819,19 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="BellMage1" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1821946068 groups=["enemies"] instance=ExtResource("21_xpyl4")]
-position = Vector2(1150, 1826)
+position = Vector2(1070, 1826)
 collision_layer = 4
+velocity = Vector2(32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("22_c0t4d")
 shoot_range = 520.0
 
 [node name="BellSpearman1" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=753074433 groups=["enemies"] instance=ExtResource("19_75enl")]
-position = Vector2(1500, 1850)
+position = Vector2(1440, 1850)
 collision_layer = 4
+velocity = Vector2(70, 0)
 script = ExtResource("20_kgdu3")
+patrol_distance = 30.0
 
 [node name="BellSlug2" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1877391671 groups=["enemies"] instance=ExtResource("17_kw5qg")]
 position = Vector2(1419, 1444)
@@ -835,6 +841,7 @@ script = ExtResource("18_fhtw6")
 [node name="BellMage2" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1709972974 groups=["enemies"] instance=ExtResource("21_xpyl4")]
 position = Vector2(1250, 1406)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("22_c0t4d")
 shoot_range = 520.0
@@ -842,6 +849,7 @@ shoot_range = 520.0
 [node name="BellMage3" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=120651940 groups=["enemies"] instance=ExtResource("21_xpyl4")]
 position = Vector2(520, 986)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("22_c0t4d")
 shoot_range = 520.0
@@ -849,11 +857,13 @@ shoot_range = 520.0
 [node name="BellSpearman3" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=894303594 groups=["enemies"] instance=ExtResource("19_75enl")]
 position = Vector2(1300, 1010)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("20_kgdu3")
 
 [node name="BellArcher3" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1960555487 groups=["enemies"] instance=ExtResource("23_rwb6p")]
 position = Vector2(1700, 988)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("24_w6hwh")
 shoot_range = 620.0
@@ -865,11 +875,13 @@ contact_damage = 25
 [node name="BellSpearman4" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=648956862 groups=["enemies"] instance=ExtResource("19_75enl")]
 position = Vector2(950, 590)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("20_kgdu3")
 
 [node name="BellArcher4" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=2004348895 groups=["enemies"] instance=ExtResource("23_rwb6p")]
-position = Vector2(1100, 568)
+position = Vector2(700, 568)
 collision_layer = 4
+velocity = Vector2(32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("24_w6hwh")
 shoot_range = 620.0
@@ -881,6 +893,7 @@ contact_damage = 25
 [node name="BellMage4" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=827018799 groups=["enemies"] instance=ExtResource("21_xpyl4")]
 position = Vector2(1650, 566)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("22_c0t4d")
 shoot_range = 520.0
@@ -1239,8 +1252,9 @@ collision_mask = 2
 script = ExtResource("28_33m6q")
 
 [node name="BellArcher5" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1948114151 groups=["enemies"] instance=ExtResource("23_rwb6p")]
-position = Vector2(1450, 148)
+position = Vector2(1430, 148)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("24_w6hwh")
 shoot_range = 620.0
@@ -1250,13 +1264,15 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="BellSpearman5" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1873942108 groups=["enemies"] instance=ExtResource("19_75enl")]
-position = Vector2(850, 170)
+position = Vector2(770, 170)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("20_kgdu3")
 
 [node name="BellMage5" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=2089246583 groups=["enemies"] instance=ExtResource("21_xpyl4")]
 position = Vector2(450, 146)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("22_c0t4d")
 shoot_range = 520.0
@@ -1267,13 +1283,15 @@ collision_layer = 4
 script = ExtResource("18_fhtw6")
 
 [node name="BellSpearman6" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=274503855 groups=["enemies"] instance=ExtResource("19_75enl")]
-position = Vector2(1200, -250)
+position = Vector2(1220, -250)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("20_kgdu3")
 
 [node name="BellMage6" type="CharacterBody2D" parent="LevelTwentytwoGenerated" unique_id=1592510484 groups=["enemies"] instance=ExtResource("21_xpyl4")]
 position = Vector2(1550, -274)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("22_c0t4d")
 shoot_range = 520.0

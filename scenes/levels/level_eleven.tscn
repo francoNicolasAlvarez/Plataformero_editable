@@ -59,6 +59,7 @@ baked = true
 route_points = PackedVector2Array()
 gold_medal_time = 41.5
 silver_medal_time = 52.5
+metadata/start_point = Vector2(70, 600)
 
 [node name="Brightness" type="CanvasModulate" parent="." unique_id=1258463682]
 
@@ -142,7 +143,7 @@ script = ExtResource("2_gfx4p")
 [node name="Platforms" type="Node2D" parent="." unique_id=515119755]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1729667517 groups=["player"] instance=ExtResource("3_j3c4w")]
-position = Vector2(70, 600)
+position = Vector2(70, 615.99744)
 collision_layer = 2
 collision_mask = 5
 floor_snap_length = 6.0
@@ -150,6 +151,7 @@ script = ExtResource("4_7hrcy")
 stats = ExtResource("5_nnhbg")
 
 [node name="ExitPortal" type="Area2D" parent="." unique_id=348945028 instance=ExtResource("6_l8txv")]
+z_index = -1
 position = Vector2(16500, 580)
 collision_layer = 0
 collision_mask = 2
@@ -188,6 +190,7 @@ texture = SubResource("GradientTexture2D_67n2q")
 modulate = Color(1, 0.97, 0.85, 0.85)
 top_level = true
 z_index = -19
+position = Vector2(589.0323, 170)
 script = ExtResource("14_c46dr")
 screen_offset = Vector2(-340, -190)
 
@@ -199,98 +202,98 @@ screen_offset = Vector2(353.0323, 36)
 [node name="Cloud" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=1485927994 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(120, 70)
+position = Vector2(120.74262, 70)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_2" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=1229110076 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(820, 123)
+position = Vector2(820.7426, 123)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_3" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=331450615 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(1520, 176)
+position = Vector2(1520.7427, 176)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_4" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=1595795834 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(2220, 229)
+position = Vector2(2220.7427, 229)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_5" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=1750312543 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(2920, 282)
+position = Vector2(2920.7427, 282)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_6" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=1230773655 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(3620, 115)
+position = Vector2(3620.7427, 115)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_7" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=665646103 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(4320, 168)
+position = Vector2(4320.7427, 168)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_8" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=114689939 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(5020, 221)
+position = Vector2(5020.7427, 221)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_9" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=66860129 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(5720, 274)
+position = Vector2(5720.7427, 274)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_10" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=1488780129 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(6420, 107)
+position = Vector2(6420.7427, 107)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_11" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=268304320 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(7120, 160)
+position = Vector2(7120.7427, 160)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_12" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=1312223567 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(7820, 213)
+position = Vector2(7820.7427, 213)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_13" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=1185669643 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(8520, 266)
+position = Vector2(8520.742, 266)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
 [node name="Node2D_14" type="Node2D" parent="LevelElevenGenerated/CloudParallax" unique_id=1951001184 instance=ExtResource("15_7d0g8")]
 modulate = Color(1, 1, 1, 0.8)
 z_index = -18
-position = Vector2(9220, 99)
+position = Vector2(9220.742, 99)
 scale = Vector2(1.4, 0.8)
 script = ExtResource("16_5astf")
 
@@ -397,18 +400,12 @@ platform_color = Color(0.49411765, 0.5411765, 0.5882353, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/Platform" unique_id=36955911 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-672, -48)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/Platform" unique_id=1743573582 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(672, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="AnimatableBody2D_30" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1823724080 instance=ExtResource("17_pndfn")]
@@ -421,18 +418,12 @@ platform_color = Color(0.49411765, 0.5411765, 0.5882353, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/AnimatableBody2D_30" unique_id=1855060879 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-872, -68)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/AnimatableBody2D_30" unique_id=1631924091 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(872, -68)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="FallZoneWind" type="Area2D" parent="LevelElevenGenerated" unique_id=642370769 instance=ExtResource("21_c7igu")]
@@ -452,22 +443,16 @@ platform_color = Color(0.54901963, 0.59607846, 0.6509804, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform0" unique_id=461418465 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform0" unique_id=1243462794 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform1" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1909000244 instance=ExtResource("17_pndfn")]
-position = Vector2(2100, 450)
+position = Vector2(2100.5027, 450)
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 1
@@ -478,18 +463,12 @@ speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform1" unique_id=524677239 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform1" unique_id=823002042 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform2" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=578858467 instance=ExtResource("17_pndfn")]
@@ -502,14 +481,8 @@ platform_size = Vector2(220, 24)
 platform_color = Color(0.4627451, 0.50980395, 0.56078434, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform2" unique_id=1738792852 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
+z_index = -1
 position = Vector2(-82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform2" unique_id=1005532933 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-position = Vector2(82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
@@ -525,23 +498,18 @@ platform_color = Color(0.54901963, 0.59607846, 0.6509804, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform3" unique_id=1220255713 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-152, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform3" unique_id=997628635 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(152, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindArcher3" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=533802519 groups=["enemies"] instance=ExtResource("23_6lnh6")]
 position = Vector2(2990, 186)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("24_6f0u6")
 shoot_range = 620.0
@@ -553,10 +521,11 @@ contact_damage = 25
 [node name="WindSpearman3" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=2012119444 groups=["enemies"] instance=ExtResource("25_c6fkb")]
 position = Vector2(2810, 208)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("26_q6teo")
 
 [node name="WindPlatform4" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=885337281 instance=ExtResource("17_pndfn")]
-position = Vector2(3300, 350)
+position = Vector2(3344.3765, 357.46533)
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 2
@@ -566,22 +535,17 @@ circle_radius = 45.0
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform4" unique_id=1888501966 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform4" unique_id=397954903 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform5" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1997326532 instance=ExtResource("17_pndfn")]
 position = Vector2(3700, 450)
+rotation = 0.09545627
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 4
@@ -591,18 +555,12 @@ rotation_speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform5" unique_id=1533914133 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform5" unique_id=148849495 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform6" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1709175495 instance=ExtResource("17_pndfn")]
@@ -615,14 +573,8 @@ platform_size = Vector2(220, 24)
 platform_color = Color(0.54901963, 0.59607846, 0.6509804, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform6" unique_id=386833994 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
+z_index = -1
 position = Vector2(-82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform6" unique_id=1993023306 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-position = Vector2(82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
@@ -638,21 +590,16 @@ platform_color = Color(0.6392157, 0.68235296, 0.73333335, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform7" unique_id=1498695408 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform7" unique_id=460120914 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="HealingHerb" type="Area2D" parent="LevelElevenGenerated" unique_id=1227291629 groups=["healing_pickups"] instance=ExtResource("27_ynf05")]
+z_index = -1
 position = Vector2(4500, 416)
 collision_layer = 0
 collision_mask = 2
@@ -668,23 +615,18 @@ platform_color = Color(0.4627451, 0.50980395, 0.56078434, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform8" unique_id=2057078885 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform8" unique_id=1120373865 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindArcher8" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=20349610 groups=["enemies"] instance=ExtResource("23_6lnh6")]
 position = Vector2(4900, 286)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("24_6f0u6")
 shoot_range = 620.0
@@ -694,7 +636,7 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="WindPlatform9" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=793816328 instance=ExtResource("17_pndfn")]
-position = Vector2(5300, 250)
+position = Vector2(5300.503, 250)
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 1
@@ -705,18 +647,12 @@ speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform9" unique_id=1123434558 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform9" unique_id=886835443 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform10" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1007436159 instance=ExtResource("17_pndfn")]
@@ -729,23 +665,18 @@ platform_color = Color(0.6392157, 0.68235296, 0.73333335, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform10" unique_id=561254625 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-152, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform10" unique_id=180609490 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(152, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindMage10" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=1694276939 groups=["enemies"] instance=ExtResource("29_y5bk0")]
 position = Vector2(5610, 284)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("30_2l1wi")
 shoot_range = 520.0
@@ -765,29 +696,24 @@ platform_color = Color(0.4627451, 0.50980395, 0.56078434, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform11" unique_id=809192924 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform11" unique_id=1801596785 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindMage11" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=1213553384 groups=["enemies"] instance=ExtResource("29_y5bk0")]
 position = Vector2(6100, 384)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("30_2l1wi")
 shoot_range = 520.0
 
 [node name="WindPlatform12" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=715328065 instance=ExtResource("17_pndfn")]
-position = Vector2(6500, 550)
+position = Vector2(6544.3765, 557.46533)
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 2
@@ -797,22 +723,17 @@ circle_radius = 45.0
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform12" unique_id=974559524 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform12" unique_id=851115994 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform13" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1561641882 instance=ExtResource("17_pndfn")]
 position = Vector2(6900, 450)
+rotation = 0.09545627
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 4
@@ -822,18 +743,12 @@ rotation_speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform13" unique_id=2129837415 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform13" unique_id=214665855 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform14" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1028096587 instance=ExtResource("17_pndfn")]
@@ -846,14 +761,8 @@ platform_size = Vector2(220, 24)
 platform_color = Color(0.4627451, 0.50980395, 0.56078434, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform14" unique_id=447655332 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
+z_index = -1
 position = Vector2(-82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform14" unique_id=154754896 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-position = Vector2(82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
@@ -869,21 +778,16 @@ platform_color = Color(0.54901963, 0.59607846, 0.6509804, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform15" unique_id=1064159283 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform15" unique_id=661223482 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="Area2D_31" type="Area2D" parent="LevelElevenGenerated" unique_id=653850568 groups=["healing_pickups"] instance=ExtResource("27_ynf05")]
+z_index = -1
 position = Vector2(7700, 216)
 collision_layer = 0
 collision_mask = 2
@@ -899,23 +803,18 @@ platform_color = Color(0.6392157, 0.68235296, 0.73333335, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform16" unique_id=564932917 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform16" unique_id=754768616 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindNarrowSpearman16" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=1804172778 groups=["enemies"] instance=ExtResource("25_c6fkb")]
 position = Vector2(8100, 308)
 collision_layer = 4
+velocity = Vector2(-40, 0)
 script = ExtResource("26_q6teo")
 narrow = true
 patrol_speed = 40.0
@@ -933,18 +832,12 @@ speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform17" unique_id=1065344211 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-152, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform17" unique_id=120737202 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(152, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform18" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=827817700 instance=ExtResource("17_pndfn")]
@@ -957,14 +850,8 @@ platform_size = Vector2(220, 24)
 platform_color = Color(0.54901963, 0.59607846, 0.6509804, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform18" unique_id=1450373308 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
+z_index = -1
 position = Vector2(-82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform18" unique_id=1290474723 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-position = Vector2(82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
@@ -980,23 +867,18 @@ platform_color = Color(0.6392157, 0.68235296, 0.73333335, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform19" unique_id=1153165150 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform19" unique_id=876920357 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindArcher19" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=351299154 groups=["enemies"] instance=ExtResource("23_6lnh6")]
 position = Vector2(9300, 386)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("24_6f0u6")
 shoot_range = 620.0
@@ -1006,7 +888,7 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="WindPlatform20" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=2105149408 instance=ExtResource("17_pndfn")]
-position = Vector2(9700, 350)
+position = Vector2(9744.376, 357.46533)
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 2
@@ -1016,22 +898,17 @@ circle_radius = 45.0
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform20" unique_id=2034631394 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform20" unique_id=121196431 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform21" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1089388752 instance=ExtResource("17_pndfn")]
 position = Vector2(10100, 250)
+rotation = 0.09545627
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 4
@@ -1041,18 +918,12 @@ rotation_speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform21" unique_id=1354482735 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform21" unique_id=1446763585 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform22" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=239400884 instance=ExtResource("17_pndfn")]
@@ -1065,14 +936,8 @@ platform_size = Vector2(220, 24)
 platform_color = Color(0.6392157, 0.68235296, 0.73333335, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform22" unique_id=1156006971 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
+z_index = -1
 position = Vector2(-82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform22" unique_id=753558820 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-position = Vector2(82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
@@ -1088,21 +953,16 @@ platform_color = Color(0.4627451, 0.50980395, 0.56078434, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform23" unique_id=193172577 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform23" unique_id=1204685209 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="Area2D_32" type="Area2D" parent="LevelElevenGenerated" unique_id=514305842 groups=["healing_pickups"] instance=ExtResource("27_ynf05")]
+z_index = -1
 position = Vector2(10900, 416)
 collision_layer = 0
 collision_mask = 2
@@ -1118,23 +978,18 @@ platform_color = Color(0.54901963, 0.59607846, 0.6509804, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform24" unique_id=2138764048 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-152, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform24" unique_id=272666380 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(152, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindArcher24" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=389660504 groups=["enemies"] instance=ExtResource("23_6lnh6")]
 position = Vector2(11390, 486)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("24_6f0u6")
 shoot_range = 620.0
@@ -1144,7 +999,7 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="WindPlatform25" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1646170233 instance=ExtResource("17_pndfn")]
-position = Vector2(11700, 450)
+position = Vector2(11700.503, 450)
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 1
@@ -1155,18 +1010,12 @@ speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform25" unique_id=1803882993 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform25" unique_id=31340785 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform26" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1830815671 instance=ExtResource("17_pndfn")]
@@ -1179,14 +1028,8 @@ platform_size = Vector2(220, 24)
 platform_color = Color(0.4627451, 0.50980395, 0.56078434, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform26" unique_id=1208318167 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
+z_index = -1
 position = Vector2(-82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform26" unique_id=1261624422 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-position = Vector2(82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
@@ -1202,29 +1045,24 @@ platform_color = Color(0.54901963, 0.59607846, 0.6509804, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform27" unique_id=1088451440 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform27" unique_id=400251019 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindMage27" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=1183345170 groups=["enemies"] instance=ExtResource("29_y5bk0")]
 position = Vector2(12500, 184)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("30_2l1wi")
 shoot_range = 520.0
 
 [node name="WindPlatform28" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=643681378 instance=ExtResource("17_pndfn")]
-position = Vector2(12900, 350)
+position = Vector2(12944.376, 357.46533)
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 2
@@ -1234,22 +1072,17 @@ circle_radius = 45.0
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform28" unique_id=911416421 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform28" unique_id=583012932 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform29" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1836203263 instance=ExtResource("17_pndfn")]
 position = Vector2(13300, 450)
+rotation = 0.09545627
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 4
@@ -1259,18 +1092,12 @@ rotation_speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform29" unique_id=1421655538 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform29" unique_id=293188155 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindPlatform30" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=2010693234 instance=ExtResource("17_pndfn")]
@@ -1283,14 +1110,8 @@ platform_size = Vector2(220, 24)
 platform_color = Color(0.54901963, 0.59607846, 0.6509804, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform30" unique_id=1492654906 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
+z_index = -1
 position = Vector2(-82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform30" unique_id=1476768965 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-position = Vector2(82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
@@ -1306,26 +1127,22 @@ platform_color = Color(0.6392157, 0.68235296, 0.73333335, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform31" unique_id=592721246 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-152, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform31" unique_id=2086670126 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(152, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindMage31" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=386385328 groups=["enemies"] instance=ExtResource("29_y5bk0")]
-position = Vector2(14010, 384)
+position = Vector2(13350, 384)
 collision_layer = 4
+velocity = Vector2(32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("30_2l1wi")
 shoot_range = 520.0
+patrol_distance = 30.0
 
 [node name="WindJumper31" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=134969249 groups=["enemies"] instance=ExtResource("31_gg1na")]
 position = Vector2(14200, 418)
@@ -1347,30 +1164,25 @@ platform_color = Color(0.4627451, 0.50980395, 0.56078434, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform32" unique_id=218376651 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform32" unique_id=994071883 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="WindNarrowSpearman32" type="CharacterBody2D" parent="LevelElevenGenerated" unique_id=2061662253 groups=["enemies"] instance=ExtResource("25_c6fkb")]
 position = Vector2(14500, 308)
 collision_layer = 4
+velocity = Vector2(-40, 0)
 script = ExtResource("26_q6teo")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
 
 [node name="WindPlatform33" type="AnimatableBody2D" parent="LevelElevenGenerated" unique_id=1442884184 instance=ExtResource("17_pndfn")]
-position = Vector2(14900, 250)
+position = Vector2(14900.503, 250)
 collision_mask = 0
 script = ExtResource("18_s3lca")
 kind = 1
@@ -1381,21 +1193,16 @@ speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelElevenGenerated/WindPlatform33" unique_id=236257180 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
 visible = false
+z_index = -1
 position = Vector2(-82, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("20_yir3s")
-
-[node name="SpikeRight" type="Area2D" parent="LevelElevenGenerated/WindPlatform33" unique_id=389537235 groups=["spikes", "traps"] instance=ExtResource("19_4d4vu")]
-visible = false
-position = Vector2(82, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("20_yir3s")
 
 [node name="Checkpoint" type="Area2D" parent="LevelElevenGenerated" unique_id=1476221737 instance=ExtResource("33_cymlp")]
+z_index = -1
 position = Vector2(8500, 390)
 collision_layer = 0
 collision_mask = 2
@@ -1412,6 +1219,7 @@ script = ExtResource("36_0qr5n")
 position = Vector2(9900, 230)
 collision_layer = 4
 motion_mode = 1
+velocity = Vector2(0, 120)
 script = ExtResource("36_0qr5n")
 axis = 1
 

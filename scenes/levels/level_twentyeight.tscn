@@ -26,16 +26,12 @@
 [ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="24_xqo54"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spread_enemy.tscn" id="25_xpsul"]
 [ext_resource type="Script" path="res://scripts/enemies/spread_enemy.gd" id="26_de8q0"]
-[ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="27_hkxu3"]
-[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="28_5y6w1"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/healing_herb.tscn" id="29_03syc"]
 [ext_resource type="Script" path="res://scripts/pickups/healing_herb.gd" id="30_bxx4p"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slug_enemy.tscn" id="31_01q4e"]
 [ext_resource type="Script" path="res://scripts/enemies/slug_enemy.gd" id="32_y4kt0"]
 [ext_resource type="PackedScene" path="res://scenes/world/proximity_mine.tscn" id="33_ssguy"]
 [ext_resource type="Script" path="res://scripts/world/proximity_mine.gd" id="34_bf5km"]
-[ext_resource type="PackedScene" path="res://scenes/world/spike_trap.tscn" id="35_uechi"]
-[ext_resource type="Script" path="res://scripts/world/spike_trap.gd" id="36_5hqme"]
 [ext_resource type="PackedScene" path="res://scenes/world/saw_trap.tscn" id="37_uvcyc"]
 [ext_resource type="Script" path="res://scripts/world/saw_trap.gd" id="38_2c4ob"]
 [ext_resource type="Script" path="res://scripts/world/victory_condition.gd" id="39_2x7sg"]
@@ -77,7 +73,7 @@ color = Color(0.0705882, 0.105882, 0.156863, 1)
 visible = false
 z_index = -16
 scroll_scale = Vector2(0.3, 1)
-screen_offset = Vector2(353.0323, 36)
+screen_offset = Vector2(2624, 36)
 
 [node name="Hill1" type="Polygon2D" parent="BackgroundDecor" unique_id=520652094]
 position = Vector2(250, 640)
@@ -145,7 +141,7 @@ script = ExtResource("2_ivid3")
 [node name="Platforms" type="Node2D" parent="." unique_id=1155036189]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=399342397 groups=["player"] instance=ExtResource("3_p3tsx")]
-position = Vector2(3200, 610)
+position = Vector2(3200, 615.9914)
 collision_layer = 2
 collision_mask = 5
 floor_snap_length = 6.0
@@ -153,6 +149,7 @@ script = ExtResource("4_un8qu")
 stats = ExtResource("5_6oj3n")
 
 [node name="ExitPortal" type="Area2D" parent="." unique_id=1064912235 instance=ExtResource("6_yfege")]
+z_index = -1
 position = Vector2(3600, 580)
 collision_layer = 0
 collision_mask = 2
@@ -634,9 +631,9 @@ position = Vector2(2250, 626)
 collision_layer = 0
 script = ExtResource("15_envms")
 kind = 1
-respawn_time = 8.0
 
 [node name="DungeonLeverL" type="Area2D" parent="LevelTwentyeightGenerated" unique_id=1827653812]
+z_index = -1
 position = Vector2(2500, 640)
 collision_layer = 0
 collision_mask = 2
@@ -653,16 +650,19 @@ gate_size = Vector2(40, 300)
 [node name="DungeonGuardL" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=404512880 groups=["enemies"] instance=ExtResource("18_5ccfd")]
 position = Vector2(1500, 610)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("19_dun5e")
+metadata/channel_locked = true
 
 [node name="DungeonLockL" type="Node2D" parent="LevelTwentyeightGenerated" unique_id=962507602]
 z_index = 5
-position = Vector2(1500, 610)
+position = Vector2(1488.3337, 615.9252)
 script = ExtResource("20_s0re6")
 channel = "L"
 target = NodePath("../DungeonGuardL")
 
 [node name="DungeonKeyL" type="Area2D" parent="LevelTwentyeightGenerated" unique_id=1322548309]
+z_index = -1
 position = Vector2(1200, 600)
 collision_layer = 0
 collision_mask = 2
@@ -677,6 +677,7 @@ platform_size = Vector2(150, 24)
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
 [node name="DungeonButtonR" type="Area2D" parent="LevelTwentyeightGenerated" unique_id=92726372]
+z_index = -1
 position = Vector2(3925, 480)
 collision_layer = 0
 collision_mask = 2
@@ -693,18 +694,21 @@ gate_size = Vector2(40, 300)
 [node name="DungeonGuardR" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=1505199448 groups=["enemies"] instance=ExtResource("23_gehkd")]
 position = Vector2(4950, 586)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("24_xqo54")
 shoot_range = 520.0
+metadata/channel_locked = true
 
 [node name="DungeonLockR" type="Node2D" parent="LevelTwentyeightGenerated" unique_id=424659949]
 z_index = 5
-position = Vector2(4950, 586)
+position = Vector2(4944.668, 607.3889)
 script = ExtResource("20_s0re6")
 channel = "R"
 target = NodePath("../DungeonGuardR")
 
 [node name="DungeonKeyR" type="Area2D" parent="LevelTwentyeightGenerated" unique_id=443881486]
+z_index = -1
 position = Vector2(5200, 600)
 collision_layer = 0
 collision_mask = 2
@@ -726,6 +730,7 @@ platform_size = Vector2(300, 24)
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
 [node name="DungeonKeyHigh" type="Area2D" parent="LevelTwentyeightGenerated" unique_id=2085185475]
+z_index = -1
 position = Vector2(3250, 200)
 collision_layer = 0
 collision_mask = 2
@@ -734,6 +739,7 @@ script = ExtResource("21_h53ix")
 [node name="DungeonArcher0" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=877404502 groups=["enemies"] instance=ExtResource("25_xpsul")]
 position = Vector2(2100, 588)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("26_de8q0")
 shoot_range = 620.0
@@ -745,6 +751,7 @@ contact_damage = 25
 [node name="DungeonArcher1" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=1934990786 groups=["enemies"] instance=ExtResource("25_xpsul")]
 position = Vector2(4200, 588)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("26_de8q0")
 shoot_range = 620.0
@@ -758,22 +765,22 @@ position = Vector2(3000, 626)
 collision_layer = 0
 script = ExtResource("15_envms")
 kind = 1
-respawn_time = 8.0
 
 [node name="DungeonRockC1" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=616769211]
 position = Vector2(3500, 626)
 collision_layer = 0
 script = ExtResource("15_envms")
 kind = 1
-respawn_time = 8.0
 
 [node name="HealingHerb" type="Area2D" parent="LevelTwentyeightGenerated" unique_id=85754136 groups=["healing_pickups"] instance=ExtResource("29_03syc")]
+z_index = -1
 position = Vector2(2650, 606)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("30_bxx4p")
 
 [node name="Area2D_96" type="Area2D" parent="LevelTwentyeightGenerated" unique_id=1501442005 groups=["healing_pickups"] instance=ExtResource("29_03syc")]
+z_index = -1
 position = Vector2(3800, 606)
 collision_layer = 0
 collision_mask = 2
@@ -782,6 +789,7 @@ script = ExtResource("30_bxx4p")
 [node name="DungeonMage0" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=2077090416 groups=["enemies"] instance=ExtResource("23_gehkd")]
 position = Vector2(3650, 586)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("24_xqo54")
 shoot_range = 520.0
@@ -789,11 +797,13 @@ shoot_range = 520.0
 [node name="DungeonSpear0" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=909877475 groups=["enemies"] instance=ExtResource("18_5ccfd")]
 position = Vector2(4450, 610)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("19_dun5e")
 
 [node name="DungeonSpear1" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=870080979 groups=["enemies"] instance=ExtResource("18_5ccfd")]
 position = Vector2(1150, 616)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("19_dun5e")
 
 [node name="DungeonSlug0" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=289671334 groups=["enemies"] instance=ExtResource("31_01q4e")]
@@ -809,9 +819,11 @@ script = ExtResource("32_y4kt0")
 [node name="DungeonSpear2" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=1249113017 groups=["enemies"] instance=ExtResource("18_5ccfd")]
 position = Vector2(4700, 610)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("19_dun5e")
 
 [node name="DungeonMine0" type="Node2D" parent="LevelTwentyeightGenerated" unique_id=420469811 groups=["traps"] instance=ExtResource("33_ssguy")]
+z_index = -1
 position = Vector2(2350, 640)
 script = ExtResource("34_bf5km")
 active_time = 0.4
@@ -819,6 +831,7 @@ cooldown_time = 1000000000.0
 auto_cycle = false
 
 [node name="DungeonMine1" type="Node2D" parent="LevelTwentyeightGenerated" unique_id=1795701895 groups=["traps"] instance=ExtResource("33_ssguy")]
+z_index = -1
 position = Vector2(3450, 640)
 script = ExtResource("34_bf5km")
 active_time = 0.4
@@ -835,6 +848,7 @@ platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 [node name="DungeonHigh0Archer" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=563247260 groups=["enemies"] instance=ExtResource("25_xpsul")]
 position = Vector2(3290, 216)
 collision_layer = 4
+velocity = Vector2(-32, 0)
 floor_snap_length = 6.0
 script = ExtResource("26_de8q0")
 shoot_range = 620.0
@@ -853,6 +867,7 @@ platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 [node name="DungeonHigh1Mage" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=1894519967 groups=["enemies"] instance=ExtResource("23_gehkd")]
 position = Vector2(1800, 616)
 collision_layer = 4
+velocity = Vector2(-32, 0)
 floor_snap_length = 6.0
 script = ExtResource("24_xqo54")
 shoot_range = 520.0
@@ -867,6 +882,7 @@ platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 [node name="DungeonHigh2Archer" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=87799680 groups=["enemies"] instance=ExtResource("25_xpsul")]
 position = Vector2(3610, 328)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("26_de8q0")
 shoot_range = 620.0
@@ -885,6 +901,7 @@ platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 [node name="DungeonHigh3Mage" type="CharacterBody2D" parent="LevelTwentyeightGenerated" unique_id=821977427 groups=["enemies"] instance=ExtResource("23_gehkd")]
 position = Vector2(4310, 339)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("24_xqo54")
 shoot_range = 520.0
@@ -906,7 +923,7 @@ move_range = 70.0
 move_speed = 1.0
 
 [node name="DungeonAerialSaw1" type="Area2D" parent="LevelTwentyeightGenerated" unique_id=1759418638 groups=["saws", "traps"] instance=ExtResource("37_uvcyc")]
-position = Vector2(4150, 540)
+position = Vector2(3990, 540)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("38_2c4ob")
@@ -914,6 +931,7 @@ move_range = 70.0
 move_speed = 1.0
 
 [node name="Victory" type="Node2D" parent="LevelTwentyeightGenerated" unique_id=1639876264]
+position = Vector2(3600, 580)
 script = ExtResource("39_2x7sg")
 
 [node name="FallZone" type="Area2D" parent="LevelTwentyeightGenerated" unique_id=1630703519 instance=ExtResource("40_gfvnu")]

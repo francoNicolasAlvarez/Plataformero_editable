@@ -70,6 +70,8 @@ func _check_level(number: int, path: String) -> void:
 	_check(flags == LevelDesignRules.expected_checkpoints(number), "%s: R7 controles esperados (%d)" % [tag, flags])
 	var exits := LevelDesignRules.portal_exit_violations(level)
 	_check(exits.is_empty(), "%s: R11 sin enemigos ni trampas en la salida de los portales %s" % [tag, str(exits)])
+	var overlaps := LevelDesignRules.enemy_trap_overlaps(level)
+	_check(overlaps.is_empty(), "%s: R12 ningún enemigo comparte espacio con una trampa %s" % [tag, str(overlaps)])
 	var short := LevelDesignRules.short_warnings(level)
 	_check(short.is_empty(), "%s: R8 avisos de trampas suficientes %s" % [tag, str(short)])
 	var blocked := LevelDesignRules.blocked_goals(level)

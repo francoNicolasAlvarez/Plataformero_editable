@@ -35,8 +35,6 @@
 [ext_resource type="Script" path="res://scripts/enemies/slug_enemy.gd" id="33_goiy3"]
 [ext_resource type="PackedScene" path="res://scenes/world/proximity_mine.tscn" id="34_1rbrf"]
 [ext_resource type="Script" path="res://scripts/world/proximity_mine.gd" id="35_dm6sj"]
-[ext_resource type="PackedScene" path="res://scenes/world/spike_trap.tscn" id="36_qu73i"]
-[ext_resource type="Script" path="res://scripts/world/spike_trap.gd" id="37_o1qdq"]
 [ext_resource type="PackedScene" path="res://scenes/world/saw_trap.tscn" id="38_6wovu"]
 [ext_resource type="Script" path="res://scripts/world/saw_trap.gd" id="39_746fm"]
 [ext_resource type="PackedScene" path="res://scenes/world/fall_zone.tscn" id="40_vncgv"]
@@ -77,7 +75,7 @@ color = Color(0.0705882, 0.105882, 0.156863, 1)
 visible = false
 z_index = -16
 scroll_scale = Vector2(0.3, 1)
-screen_offset = Vector2(353.0323, 36)
+screen_offset = Vector2(5524, 36)
 
 [node name="Hill1" type="Polygon2D" parent="BackgroundDecor" unique_id=82634106]
 position = Vector2(250, 640)
@@ -145,7 +143,7 @@ script = ExtResource("2_yavm6")
 [node name="Platforms" type="Node2D" parent="." unique_id=223712309]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=468427521 groups=["player"] instance=ExtResource("3_fv155")]
-position = Vector2(6100, 610)
+position = Vector2(6100, 615.9914)
 collision_layer = 2
 collision_mask = 5
 floor_snap_length = 6.0
@@ -153,6 +151,7 @@ script = ExtResource("4_48tut")
 stats = ExtResource("5_tqavk")
 
 [node name="ExitPortal" type="Area2D" parent="." unique_id=587281697 instance=ExtResource("6_x6a2o")]
+z_index = -1
 position = Vector2(6820, 240)
 collision_layer = 0
 collision_mask = 2
@@ -874,6 +873,7 @@ platform_size = Vector2(2600, 80)
 platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
 
 [node name="Checkpoint" type="Area2D" parent="LevelTwentyfiveGenerated" unique_id=916324898 instance=ExtResource("15_2e511")]
+z_index = -1
 position = Vector2(6650, 592)
 collision_layer = 0
 collision_mask = 2
@@ -881,6 +881,7 @@ monitorable = false
 script = ExtResource("16_vb475")
 
 [node name="HealingHerb" type="Area2D" parent="LevelTwentyfiveGenerated" unique_id=1287199037 groups=["healing_pickups"] instance=ExtResource("17_8hv60")]
+z_index = -1
 position = Vector2(5980, 606)
 collision_layer = 0
 collision_mask = 2
@@ -910,6 +911,7 @@ script = ExtResource("19_rntf6")
 zone_size = Vector2(180, 640)
 
 [node name="CitadelLeverC" type="Area2D" parent="LevelTwentyfiveGenerated" unique_id=22199727]
+z_index = -1
 position = Vector2(6050, 300)
 collision_layer = 0
 collision_mask = 2
@@ -935,6 +937,7 @@ auto_cycle = false
 [node name="CitadelSpearmanL" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=15798310 groups=["enemies"] instance=ExtResource("23_y7oxg")]
 position = Vector2(5130, 616)
 collision_layer = 4
+velocity = Vector2(70, 0)
 script = ExtResource("24_bq8dv")
 
 [node name="CitadelTimedL0" type="Node2D" parent="LevelTwentyfiveGenerated" unique_id=1113885022]
@@ -979,6 +982,7 @@ platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
 
 [node name="CitadelWheelL" type="Area2D" parent="LevelTwentyfiveGenerated" unique_id=1178001123 instance=ExtResource("26_i0pp2")]
 position = Vector2(3900, 500)
+rotation = 0.2617994
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("27_ucfwb")
@@ -988,6 +992,7 @@ arm_length = 110.0
 [node name="CitadelArcherL" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1385849508 groups=["enemies"] instance=ExtResource("28_hkwit")]
 position = Vector2(3620, 588)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("29_vmrbo")
 shoot_range = 620.0
@@ -999,6 +1004,7 @@ contact_damage = 25
 [node name="CitadelMageL" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1792312843 groups=["enemies"] instance=ExtResource("30_kxrkq")]
 position = Vector2(4200, 586)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("31_3h4pg")
 shoot_range = 520.0
@@ -1044,13 +1050,15 @@ platform_size = Vector2(700, 80)
 platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
 
 [node name="CitadelSpearmanL2" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=593868486 groups=["enemies"] instance=ExtResource("23_y7oxg")]
-position = Vector2(1850, 610)
+position = Vector2(1930, 610)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("24_bq8dv")
 
 [node name="CitadelArcherL2" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1880540559 groups=["enemies"] instance=ExtResource("28_hkwit")]
-position = Vector2(2250, 588)
+position = Vector2(2350, 588)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("29_vmrbo")
 shoot_range = 620.0
@@ -1075,7 +1083,7 @@ auto_cycle = false
 
 [node name="CitadelWheelL2" type="Area2D" parent="LevelTwentyfiveGenerated" unique_id=1572511663 instance=ExtResource("26_i0pp2")]
 position = Vector2(2500, 500)
-rotation = 0.7853982
+rotation = 0.5235991
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("27_ucfwb")
@@ -1085,6 +1093,7 @@ arm_length = 110.0
 start_angle_degrees = 45.0
 
 [node name="CitadelMineL" type="Node2D" parent="LevelTwentyfiveGenerated" unique_id=258371094 groups=["traps"] instance=ExtResource("34_1rbrf")]
+z_index = -1
 position = Vector2(1650, 640)
 script = ExtResource("35_dm6sj")
 active_time = 0.4
@@ -1092,6 +1101,7 @@ cooldown_time = 1000000000.0
 auto_cycle = false
 
 [node name="CitadelMineL2" type="Node2D" parent="LevelTwentyfiveGenerated" unique_id=228501548 groups=["traps"] instance=ExtResource("34_1rbrf")]
+z_index = -1
 position = Vector2(3350, 640)
 script = ExtResource("35_dm6sj")
 active_time = 0.4
@@ -1101,6 +1111,7 @@ auto_cycle = false
 [node name="CitadelSpearmanL3" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1241272491 groups=["enemies"] instance=ExtResource("23_y7oxg")]
 position = Vector2(450, 610)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("24_bq8dv")
 
 [node name="CitadelLHigh0" type="AnimatableBody2D" parent="LevelTwentyfiveGenerated" unique_id=197205965 instance=ExtResource("13_bdcto")]
@@ -1114,6 +1125,7 @@ platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 [node name="CitadelLHigh0Archer" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=2086108587 groups=["enemies"] instance=ExtResource("28_hkwit")]
 position = Vector2(1856, 380)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("29_vmrbo")
 shoot_range = 620.0
@@ -1141,6 +1153,7 @@ platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 [node name="CitadelLHigh2Mage" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1495271406 groups=["enemies"] instance=ExtResource("30_kxrkq")]
 position = Vector2(2756, 378)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("31_3h4pg")
 shoot_range = 520.0
@@ -1156,6 +1169,7 @@ platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 [node name="CitadelLHigh3Archer" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=346618776 groups=["enemies"] instance=ExtResource("28_hkwit")]
 position = Vector2(3456, 367)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("29_vmrbo")
 shoot_range = 620.0
@@ -1172,6 +1186,7 @@ script = ExtResource("14_7tte7")
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
 [node name="CitadelLHigh4Mine" type="Node2D" parent="LevelTwentyfiveGenerated" unique_id=598392374 groups=["traps"] instance=ExtResource("34_1rbrf")]
+z_index = -1
 position = Vector2(4110, 419)
 script = ExtResource("35_dm6sj")
 active_time = 0.4
@@ -1195,12 +1210,14 @@ move_range = 80.0
 move_speed = 1.0
 
 [node name="Area2D_158" type="Area2D" parent="LevelTwentyfiveGenerated" unique_id=1646831966 groups=["healing_pickups"] instance=ExtResource("17_8hv60")]
+z_index = -1
 position = Vector2(240, 606)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("18_6ts2m")
 
 [node name="CitadelLeverA" type="Area2D" parent="LevelTwentyfiveGenerated" unique_id=223563374]
+z_index = -1
 position = Vector2(150, 640)
 collision_layer = 0
 collision_mask = 2
@@ -1208,6 +1225,7 @@ script = ExtResource("20_6ewja")
 channel = "CITADEL"
 
 [node name="CitadelMineR" type="Node2D" parent="LevelTwentyfiveGenerated" unique_id=592198519 groups=["traps"] instance=ExtResource("34_1rbrf")]
+z_index = -1
 position = Vector2(7160, 640)
 script = ExtResource("35_dm6sj")
 active_time = 0.4
@@ -1258,7 +1276,7 @@ auto_cycle = false
 
 [node name="CitadelWheelR" type="Area2D" parent="LevelTwentyfiveGenerated" unique_id=1558306639 instance=ExtResource("26_i0pp2")]
 position = Vector2(9100, 500)
-rotation = 0.7853982
+rotation = 0.5235991
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("27_ucfwb")
@@ -1270,6 +1288,7 @@ start_angle_degrees = 45.0
 [node name="CitadelMageR" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1918678043 groups=["enemies"] instance=ExtResource("30_kxrkq")]
 position = Vector2(9300, 586)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("31_3h4pg")
 shoot_range = 520.0
@@ -1277,11 +1296,13 @@ shoot_range = 520.0
 [node name="CitadelSpearmanR" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1827501476 groups=["enemies"] instance=ExtResource("23_y7oxg")]
 position = Vector2(8650, 610)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("24_bq8dv")
 
 [node name="CitadelArcherR" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1928361728 groups=["enemies"] instance=ExtResource("28_hkwit")]
 position = Vector2(9500, 588)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("29_vmrbo")
 shoot_range = 620.0
@@ -1321,11 +1342,13 @@ platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
 [node name="CitadelSpearmanR2" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=987714957 groups=["enemies"] instance=ExtResource("23_y7oxg")]
 position = Vector2(10100, 610)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("24_bq8dv")
 
 [node name="CitadelArcherR2" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=734549199 groups=["enemies"] instance=ExtResource("28_hkwit")]
-position = Vector2(11550, 588)
+position = Vector2(11850, 588)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("29_vmrbo")
 shoot_range = 620.0
@@ -1350,6 +1373,7 @@ auto_cycle = false
 
 [node name="CitadelWheelR2" type="Area2D" parent="LevelTwentyfiveGenerated" unique_id=1968664700 instance=ExtResource("26_i0pp2")]
 position = Vector2(12050, 500)
+rotation = 0.2617994
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("27_ucfwb")
@@ -1357,6 +1381,7 @@ spin_speed = 0.25
 arm_length = 110.0
 
 [node name="CitadelMineR2" type="Node2D" parent="LevelTwentyfiveGenerated" unique_id=1456515105 groups=["traps"] instance=ExtResource("34_1rbrf")]
+z_index = -1
 position = Vector2(11400, 640)
 script = ExtResource("35_dm6sj")
 active_time = 0.4
@@ -1366,6 +1391,7 @@ auto_cycle = false
 [node name="CitadelSpearmanR3" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=823028230 groups=["enemies"] instance=ExtResource("23_y7oxg")]
 position = Vector2(12350, 610)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("24_bq8dv")
 
 [node name="CitadelRHigh0" type="AnimatableBody2D" parent="LevelTwentyfiveGenerated" unique_id=779782636 instance=ExtResource("13_bdcto")]
@@ -1379,6 +1405,7 @@ platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 [node name="CitadelRHigh0Archer" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1435947491 groups=["enemies"] instance=ExtResource("28_hkwit")]
 position = Vector2(8756, 380)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("29_vmrbo")
 shoot_range = 620.0
@@ -1397,6 +1424,7 @@ platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 [node name="CitadelRHigh1Mage" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1871084686 groups=["enemies"] instance=ExtResource("30_kxrkq")]
 position = Vector2(9210, 248)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("31_3h4pg")
 shoot_range = 520.0
@@ -1409,6 +1437,7 @@ script = ExtResource("14_7tte7")
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
 [node name="CitadelRHigh2Mine" type="Node2D" parent="LevelTwentyfiveGenerated" unique_id=1548791628 groups=["traps"] instance=ExtResource("34_1rbrf")]
+z_index = -1
 position = Vector2(9810, 419)
 script = ExtResource("35_dm6sj")
 active_time = 0.4
@@ -1426,6 +1455,7 @@ platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 [node name="CitadelRHigh3Archer" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1320287439 groups=["enemies"] instance=ExtResource("28_hkwit")]
 position = Vector2(11356, 380)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("29_vmrbo")
 shoot_range = 620.0
@@ -1453,6 +1483,7 @@ platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 [node name="CitadelRHigh5Mage" type="CharacterBody2D" parent="LevelTwentyfiveGenerated" unique_id=1153150758 groups=["enemies"] instance=ExtResource("30_kxrkq")]
 position = Vector2(12256, 378)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("31_3h4pg")
 shoot_range = 520.0
@@ -1474,12 +1505,14 @@ move_range = 80.0
 move_speed = 1.0
 
 [node name="Area2D_162" type="Area2D" parent="LevelTwentyfiveGenerated" unique_id=1069179943 groups=["healing_pickups"] instance=ExtResource("17_8hv60")]
+z_index = -1
 position = Vector2(12560, 606)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("18_6ts2m")
 
 [node name="CitadelLeverB" type="Area2D" parent="LevelTwentyfiveGenerated" unique_id=729014288]
+z_index = -1
 position = Vector2(12650, 640)
 collision_layer = 0
 collision_mask = 2

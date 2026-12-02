@@ -53,6 +53,11 @@ incumple una regla, la suite falla.
 - **R11 · Salida de portal limpia** (2026-12-02): ningún enemigo (< 220 px) ni
   trampa (< 170 px; láser < 150 px) junto al punto donde un portal enlazado deja
   al jugador (`LevelDesignRules.portal_exit_violations()`).
+- **R12 · Enemigos fuera de las trampas** (2026-12-02): ningún enemigo comparte
+  espacio con una trampa, ni en su posición inicial ni en su patrulla
+  (pinchos ±70 px, sierras su recorrido, láser y suelo eléctrico su haz o
+  franja). Excluye las plataformas con ciclo. `LevelDesignRules.enemy_trap_overlaps()`;
+  `tools/fix_overlaps.gd` mueve enemigos o trampas de un nivel horneado.
 
 ## 1. Principios
 
@@ -193,6 +198,13 @@ bomba vertical). Los niveles se componen de SEGMENTOS de 1050 px de `LabKit`
 | 34 | CORTOCIRCUITO | 15 500 | Tramos de suelo eléctrico de 640 px con piedras de apoyo a 110 px, drones y torretas. | No |
 | 35 | NÚCLEO | 13 700 | Un solo golpe: láseres, portales, suelo eléctrico, torretas y drones; control en el centro. | No |
 
+**Tramos de fuego** (2026-12-02): suelo eléctrico de 3 200 px (5 veces el antiguo de
+640) sin piedras de apoyo y con UNA sola plataforma segura, más alta (190 px), en el
+centro. Encima hay amenazas de tipos distintos (láser, drones, láser de techo,
+torretas altas, murciélagos), una por tipo: 1 en el 7-1 y +1 en cada nivel con
+tramos de fuego (7-2: 2 ... 7-5: 5). Ocupan 4 ranuras de `LabKit` (`fire` + 3
+`fire_cont`). Las zonas de gravedad del 7-3 llevan ahora pinchos bajo ellas.
+
 #### Métricas de referencia (niveles 1-25, `tools/level_metrics.gd`)
 
 Para estimar un nivel nuevo se midieron los 30 niveles anteriores (ruta en px,
@@ -240,4 +252,4 @@ que se hunden, persecución. Enemigos nuevos: elemental de fuego (rebota).
 Cada paso incluye: escena de cada mecánica nueva en `scenes/world/` (o
 `scenes/enemies/`), su test, layout con los kits, horneado UNA vez (después se
 edita la escena), registro en `LevelRegistry`, smoke test del nivel, reglas
-R1-R11 en verde y entrada en `CHANGELOG.md`.
+R1-R12 en verde y entrada en `CHANGELOG.md`.

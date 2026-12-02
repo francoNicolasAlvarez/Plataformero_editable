@@ -32,6 +32,10 @@ extends RefCounted
 ## R11 Ningún enemigo ni trampa junto al punto donde un portal enlazado deja al
 ##     jugador (2026-12-02): a menos de 220 px un enemigo o 170 px una trampa
 ##     (el haz del láser cuenta con 150 px). -> `portal_exit_violations()`
+## R12 Ningún enemigo ocupa el mismo espacio que una trampa (2026-12-02): ni en
+##     su posición inicial ni en su recorrido de patrulla. Pinchos y trampas
+##     sueltas ocupan ~70 px a cada lado; las sierras, su recorrido; el láser y
+##     el suelo eléctrico, su haz o franja. -> `enemy_trap_overlaps()`
 ## R9 Hueco libre (1,5 J) sobre el portal y sobre el control; las plataformas
 ##    móviles que pasan por encima no cuentan. -> `blocked_goals()`
 
@@ -161,6 +165,49 @@ static func portal_exit_violations(level: Node) -> Array[String]:
 					continue
 				if distance < 170.0 and not found.has("R11 %s a menos de 170 px de la salida de %s" % [trap.name, portal.name]):
 					found.append("R11 %s a menos de 170 px de la salida de %s" % [trap.name, portal.name])
+	return found
+
+
+## Rectángulo (en el mundo) que ocupa una trampa; vacío si no aplica.
+static func trap_rect(trap: Node2D) -> Rect2:
+	var at := trap.global_position
+	if trap is LaserBeam:
+		var beam := trap as LaserBeam
+		var end := at + Vector2.from_angle(beam.global_rotation) * beam.beam_length
+		return Rect2(Vector2(minf(at.x, end.x), minf(at.y, end.y)), Vector2(absf(end.x - at.x), absf(end.y - at.y))).grow(beam.beam_width * 0.5 + 20.0)
+	if trap is ElectricFloor:
+		var strip := trap as ElectricFloor
+		return Rect2(at + Vector2(-strip.floor_width * 0.5, -60.0), Vector2(strip.floor_width, 90.0))
+	if trap.is_in_group("saws") and "move_range" in trap:
+		var travel := float(trap.get("move_range"))
+		return Rect2(at + Vector2(-travel - 30.0, -40.0), Vector2(travel * 2.0 + 60.0, 80.0))
+	return Rect2(at + Vector2(-70.0, -50.0), Vector2(140.0, 80.0))
+
+
+## R12: enemigos que comparten espacio con una trampa.
+static func enemy_trap_overlaps(level: Node) -> Array[String]:
+	var found: Array[String] = []
+	var traps: Array[Node2D] = []
+	for group in ["saws", "spikes", "hazards"]:
+		for trap in level.get_tree().get_nodes_in_group(group):
+			# Las plataformas con ciclo (temporizadas, que se derrumban) no son trampas.
+			if trap is TimedPlatform or trap is CrumblingPlatform:
+				continue
+			if level.is_ancestor_of(trap) and trap is Node2D and (trap as CanvasItem).is_visible_in_tree() and not traps.has(trap):
+				traps.append(trap as Node2D)
+	for enemy in level.get_tree().get_nodes_in_group("enemies"):
+		if not level.is_ancestor_of(enemy) or not (enemy is Node2D):
+			continue
+		var spawn := spawn_position(enemy as Node2D)
+		var patrol := 0.0
+		var is_anchored: bool = "anchored" in enemy and bool(enemy.get("anchored"))
+		if "patrol_distance" in enemy and not is_anchored:
+			patrol = float(enemy.get("patrol_distance"))
+		var body := Rect2(spawn + Vector2(-30.0 - patrol, -30.0), Vector2(60.0 + patrol * 2.0, 60.0))
+		for trap in traps:
+			if body.intersects(trap_rect(trap)):
+				found.append("R12 %s comparte espacio con %s" % [enemy.name, trap.name])
+				break
 	return found
 
 

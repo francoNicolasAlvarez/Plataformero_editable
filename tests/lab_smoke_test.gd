@@ -168,40 +168,70 @@ func _test_levels() -> void:
 			if level.is_ancestor_of(enemy):
 				enemies += 1
 		var density := float(enemies) * 1000.0 / width
-		_check(density >= 0.9 and density <= 2.6, "%d: densidad de enemigos %.2f por 1000 px (%d)" % [number, density, enemies])
+		_check(density >= 0.8 and density <= 2.6, "%d: densidad de enemigos %.2f por 1000 px (%d)" % [number, density, enemies])
 		var traps := 0
 		for group in ["hazards", "saws", "spikes"]:
 			traps += LevelDesignRules.count_in_level(level, group)
+		# Un tramo de fuego de 3200 px pesa como 16 trampas sueltas (cada 200 px).
+		traps += 15 * LevelDesignRules.count_in_level(level, "electric_floors")
 		_check(float(traps) * 1000.0 / width >= 3.2, "%d: densidad de trampas %.1f por 1000 px (%d)" % [number, float(traps) * 1000.0 / width, traps])
 		match number:
 			31:
-				_check(LevelDesignRules.count_in_level(level, "lasers") >= 20, "31: muchos láseres")
-				_check(_count(level, TurretEnemy) >= 2 and _count(level, PatrolDrone) >= 8, "31: torretas y muchos drones (%d)" % _count(level, PatrolDrone))
-				_check(get_nodes_in_group("flying_spawners").size() >= 2, "31: murciélagos voladores")
+				_check(LevelDesignRules.count_in_level(level, "lasers") >= 12, "31: muchos láseres")
+				_check(_count(level, TurretEnemy) >= 1 and _count(level, PatrolDrone) >= 6, "31: torretas y muchos drones (%d)" % _count(level, PatrolDrone))
+				_check(get_nodes_in_group("flying_spawners").size() >= 1, "31: murciélagos voladores")
 				_check(level.find_children("City*", "CityLayer", true, false).size() == 2, "31: dos capas de ciudad de fondo")
 			32:
 				var links := {}
 				for portal in get_nodes_in_group("linked_portals"):
 					links[(portal as LinkedPortal).link_id] = int(links.get((portal as LinkedPortal).link_id, 0)) + 1
-				var all_pairs := links.size() >= 5
+				var all_pairs := links.size() >= 4
 				for id in links:
 					all_pairs = all_pairs and links[id] == 2
-				_check(all_pairs, "32: al menos 5 parejas de portales completas (%d)" % links.size())
+				_check(all_pairs, "32: al menos 4 parejas de portales completas (%d)" % links.size())
 			33:
-				_check(LevelDesignRules.count_in_level(level, "gravity_zones") >= 4, "33: zonas de gravedad por tramos")
+				_check(LevelDesignRules.count_in_level(level, "gravity_zones") >= 3, "33: zonas de gravedad por tramos")
 				_check(level.get_node_or_null("LevelThirtythreeGenerated/LabCeiling") != null, "33: techo continuo")
 			34:
-				_check(LevelDesignRules.count_in_level(level, "electric_floors") >= 3, "34: suelos eléctricos")
+				_check(LevelDesignRules.count_in_level(level, "electric_floors") >= 2, "34: dos tramos de fuego")
 				var belts := 0
 				for node in level.find_children("*Belt", "Platform", true, false):
 					if absf((node as Platform).conveyor_speed) > 100.0:
 						belts += 1
-				_check(belts >= 2, "34: cintas transportadoras (%d)" % belts)
+				_check(belts >= 1, "34: cintas transportadoras (%d)" % belts)
 			35:
 				var player := level.get_node("Player") as Player
 				_check(player.health.max_health == 1, "35: regla de un solo golpe")
 				_check(LevelDesignRules.count_in_level(level, "healing_pickups") == 0, "35: sin hierbas (no sirven)")
+		_check_fire(level, number)
 		await _unload(level)
+
+
+## Tramos de fuego (2026-12-02): 3 200 px, una sola plataforma segura en el
+## centro, sin piedras de apoyo y tantas amenazas de tipos distintos como el
+## número del nivel dentro de la zona (7-1: 1, 7-2: 2...).
+func _check_fire(level: Node, number: int) -> void:
+	var stones := level.find_children("*Stone*", "Platform", true, false)
+	_check(stones.is_empty(), "%d: sin piedras de apoyo sobre el fuego" % number)
+	var fires := level.find_children("*Fire", "ElectricFloor", true, false)
+	_check(not fires.is_empty(), "%d: tiene tramos de fuego (%d)" % [number, fires.size()])
+	for fire_node in fires:
+		var fire := fire_node as ElectricFloor
+		var tag := String(fire.name).trim_suffix("Fire")
+		_check(is_equal_approx(fire.floor_width, 3200.0), "%s: el tramo de fuego mide 3200 px" % tag)
+		var safe := level.find_children("%sSafe*" % tag, "Platform", true, false)
+		_check(safe.size() == 1, "%s: una única plataforma segura (%d)" % [tag, safe.size()])
+		if safe.size() == 1:
+			var platform := safe[0] as Platform
+			_check(absf(platform.global_position.x - fire.global_position.x) < 5.0 and platform.global_position.y < fire.global_position.y - 100.0, "%s: la plataforma segura está en el centro y elevada" % tag)
+		var kinds := {}
+		for node in level.find_children("%sThreat*" % tag, "", true, false):
+			var node_name := String(node.name)
+			for kind in ["Laser", "Drone", "Overhead", "Perch", "Bats"]:
+				if node_name.begins_with("%sThreat%s" % [tag, kind]):
+					kinds[kind] = true
+		var expected := number - 30
+		_check(kinds.size() == expected, "%s: %d tipos de amenaza sobre el fuego (%d)" % [tag, expected, kinds.size()])
 
 
 func _count(level: Node, type: Variant) -> int:

@@ -88,7 +88,8 @@ func _run() -> void:
 	var spread_shift := {6950.0: -580.0}
 	for original_x in spread_originals:
 		var expected_x: float = LevelEightLayout.mirror_x(original_x) + float(spread_shift.get(original_x, 0.0))
-		_check(_has_node_at_x(spreads, expected_x, 616.0, 80.0, 8.0), "Arquero reflejado en x=%d" % int(expected_x))
+		# R12 (2026-12-02): los arqueros se desplazaron hasta 800 px para no compartir espacio con trampas.
+		_check(_has_node_at_x(spreads, expected_x, 616.0, 800.0, 40.0), "Arquero cerca de x=%d" % int(expected_x))
 
 	var herbs := level.get_tree().get_nodes_in_group("healing_pickups")
 	_check(herbs.size() == 6, "El nivel 8 conserva las 6 hierbas")

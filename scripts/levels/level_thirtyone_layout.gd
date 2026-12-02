@@ -10,7 +10,9 @@ extends RefCounted
 const WIDTH := 14500.0
 const G := LabKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["gate", "fences", "turret", "gate", "drone", "fences", "rest", "gate", "turret", "fences", "drone", "gate"]
+const KINDS := ["gate", "fences", "fire", "fire_cont", "fire_cont", "fire_cont", "rest", "turret", "drone", "fences", "gate", "drone"]
+## Amenazas sobre cada tramo de fuego: 1 en el 7-1 y +1 en cada nivel siguiente.
+const FIRE_THREATS := 1
 const CHECKPOINT_SLOT := 6
 const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)
 
@@ -22,19 +24,15 @@ static func route() -> PackedVector2Array:
 static func build(level: Node2D) -> void:
 	var world := LabKit.start(level, "LevelThirtyoneGenerated", WIDTH)
 	LevelKit.ground(world, 0.0, WIDTH, LabKit.FLOOR)
-	LabKit.sequence(world, KINDS, FIRST_X, "Laser", 1)
+	LabKit.sequence(world, KINDS, FIRST_X, "Laser", 1, FIRE_THREATS, 0)
 	LabKit.fillers(world, KINDS, FIRST_X, "Laser", CHECKPOINT_SLOT)
 	LabKit.sky_drones(world, KINDS, FIRST_X, "Laser", CHECKPOINT_SLOT)
-	# Murciélagos que cruzan la pantalla (voladores) antes y después del descanso.
+	# Murciélagos que cruzan la pantalla (voladores) después del descanso.
 	var bats_a := LevelKit.bats(world, 4.0, 3.0)
-	bats_a.zone_from = FIRST_X
-	bats_a.zone_to = FIRST_X + LabKit.SLOT * 5.0
-	bats_a.name = "FlyingSpawnerA"
-	var bats_b := LevelKit.bats(world, 4.0, 3.0)
-	bats_b.zone_from = FIRST_X + LabKit.SLOT * 7.5
-	bats_b.zone_to = WIDTH
-	bats_b.name = "FlyingSpawnerB"
+	bats_a.zone_from = FIRST_X + LabKit.SLOT * 7.0
+	bats_a.zone_to = WIDTH
+	bats_a.name = "FlyingSpawner"
 	LevelKit.checkpoint(world, FIRST_X + LabKit.SLOT * float(CHECKPOINT_SLOT) + 525.0, G)
-	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 3.0 + 525.0, G)
-	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 9.0 + 525.0, G)
+	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 1.0 + 525.0, G)
+	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 8.0 + 525.0, G)
 	LabKit.finish(level, world, WIDTH, Vector2(150.0, G - 30.0), PORTAL_POSITION, route())

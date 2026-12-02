@@ -1909,3 +1909,21 @@ se añaden al final con el número siguiente.
        Se aplica a los cinco niveles del laboratorio (se rehornearon).
      - Se quitó la capa de edificios más cercana a la cámara (`CityNear`): quedan
        dos capas (lejana y media).
+
+102. **Tramos de fuego y regla R12 (2026-12-02)**. Rollback previo:
+     `git reset --hard rollback/2026-12-02-03-antes-fuego`.
+     - **Fuego = suelo eléctrico.** Se quitaron las piedras de apoyo. Cada tramo
+       mide 3 200 px (5x), tiene una única plataforma segura más alta (190 px) en
+       el centro y amenazas de tipos distintos encima (láser, drones, láser de
+       techo, torretas altas, murciélagos): 1 en el 7-1 y +1 en cada nivel (7-2: 2,
+       7-3: 3, 7-4: 4, 7-5: 5). Los niveles 31-35 se reorganizaron con `fire` y
+       `fire_cont` (4 ranuras); el 7-4 tiene dos tramos. En el 7-3 las zonas de
+       gravedad llevan pinchos en vez de suelo eléctrico. El 7-3 se ensanchó a
+       14 500 px (sus últimos enemigos quedaban fuera del nivel).
+     - **R12**: ningún enemigo comparte espacio con una trampa (posición inicial
+       y patrulla). `LevelDesignRules.enemy_trap_overlaps()`, comprobada en
+       `critical_path_smoke_test` en los 35 niveles. Para cumplirla en 2, 8, 9,
+       11, 12, 14, 17, 18, 19, 21, 22, 25-29 se usó `tools/fix_overlaps.gd`
+       (mueve el enemigo, acorta su patrulla, mueve la trampa suelta o, en 26 y
+       27, quita un enemigo). `tools/overlap_report.gd` lista los solapes.
+     - `level_eight_smoke_test` acepta los arqueros desplazados (hasta 800 px).

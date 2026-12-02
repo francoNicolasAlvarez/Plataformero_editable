@@ -50,6 +50,7 @@ baked = true
 route_points = PackedVector2Array()
 gold_medal_time = 36.5
 silver_medal_time = 46.0
+metadata/start_point = Vector2(70, 600)
 
 [node name="Brightness" type="CanvasModulate" parent="." unique_id=912339922]
 
@@ -133,7 +134,7 @@ script = ExtResource("2_2tiuf")
 [node name="Platforms" type="Node2D" parent="." unique_id=1324022995]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1491162779 groups=["player"] instance=ExtResource("3_1ikkf")]
-position = Vector2(70, 600)
+position = Vector2(70, 615.99744)
 collision_layer = 2
 collision_mask = 5
 floor_snap_length = 6.0
@@ -141,6 +142,7 @@ script = ExtResource("4_wesci")
 stats = ExtResource("5_bfn5c")
 
 [node name="ExitPortal" type="Area2D" parent="." unique_id=1348321230 instance=ExtResource("6_d3mc1")]
+z_index = -1
 position = Vector2(14500, 580)
 collision_layer = 0
 collision_mask = 2
@@ -631,18 +633,12 @@ platform_color = Color(0.35686275, 0.30980393, 0.27058825, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/Platform" unique_id=1191802762 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-672, -48)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/Platform" unique_id=432970278 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(672, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="AnimatableBody2D_81" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=591336386 instance=ExtResource("13_mm72g")]
@@ -655,18 +651,12 @@ platform_color = Color(0.35686275, 0.30980393, 0.27058825, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_81" unique_id=1695685096 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_81" unique_id=1704103705 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="AnimatableBody2D_82" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1534765561 instance=ExtResource("13_mm72g")]
@@ -679,18 +669,12 @@ platform_color = Color(0.35686275, 0.30980393, 0.27058825, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_82" unique_id=1434083972 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_82" unique_id=2111356605 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="AnimatableBody2D_83" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1057935981 instance=ExtResource("13_mm72g")]
@@ -703,18 +687,12 @@ platform_color = Color(0.35686275, 0.30980393, 0.27058825, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_83" unique_id=1185712758 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_83" unique_id=2030105501 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="AnimatableBody2D_84" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=483069522 instance=ExtResource("13_mm72g")]
@@ -727,18 +705,12 @@ platform_color = Color(0.35686275, 0.30980393, 0.27058825, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_84" unique_id=1178613505 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_84" unique_id=1017032517 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="AnimatableBody2D_85" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1186020801 instance=ExtResource("13_mm72g")]
@@ -751,18 +723,12 @@ platform_color = Color(0.35686275, 0.30980393, 0.27058825, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_85" unique_id=280797583 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_85" unique_id=484344089 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="AnimatableBody2D_86" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=734284767 instance=ExtResource("13_mm72g")]
@@ -775,18 +741,12 @@ platform_color = Color(0.35686275, 0.30980393, 0.27058825, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_86" unique_id=1537147002 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_86" unique_id=802729339 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="AnimatableBody2D_87" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1987071099 instance=ExtResource("13_mm72g")]
@@ -799,18 +759,12 @@ platform_color = Color(0.35686275, 0.30980393, 0.27058825, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_87" unique_id=1806081321 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_87" unique_id=452000547 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="AnimatableBody2D_88" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1339970435 instance=ExtResource("13_mm72g")]
@@ -823,18 +777,12 @@ platform_color = Color(0.35686275, 0.30980393, 0.27058825, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_88" unique_id=362666493 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_88" unique_id=1879867222 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="AnimatableBody2D_89" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1399065721 instance=ExtResource("13_mm72g")]
@@ -847,18 +795,12 @@ platform_color = Color(0.35686275, 0.30980393, 0.27058825, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_89" unique_id=922030328 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_89" unique_id=1920018039 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="AnimatableBody2D_90" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1469241411 instance=ExtResource("13_mm72g")]
@@ -871,18 +813,12 @@ platform_color = Color(0.35686275, 0.30980393, 0.27058825, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_90" unique_id=828140170 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-772, -68)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/AnimatableBody2D_90" unique_id=1050613123 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(772, -68)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="FallZoneMine" type="Area2D" parent="LevelSeventeenGenerated" unique_id=2130061700 instance=ExtResource("17_tvaq1")]
@@ -901,18 +837,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow0" unique_id=1301130403 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow0" unique_id=1250314452 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineStepHigh0" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=205542580 instance=ExtResource("13_mm72g")]
@@ -924,22 +854,16 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh0" unique_id=1279148145 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh0" unique_id=1011658539 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineBridge0" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=2014486857 instance=ExtResource("13_mm72g")]
-position = Vector2(2850, 548)
+position = Vector2(2850.5027, 548)
 collision_mask = 0
 script = ExtResource("14_ta34u")
 kind = 1
@@ -950,25 +874,21 @@ speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineBridge0" unique_id=1131987344 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-39.6, -20)
 scale = Vector2(0.22, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineBridge0" unique_id=1330279035 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineVentA0" type="Node2D" parent="LevelSeventeenGenerated" unique_id=885654907]
+z_index = -1
 position = Vector2(2220, 640)
 script = ExtResource("19_n334e")
 
 [node name="MineVentB0" type="Node2D" parent="LevelSeventeenGenerated" unique_id=100062815]
+z_index = -1
 position = Vector2(2580, 640)
 script = ExtResource("19_n334e")
 initial_delay = 1.6
@@ -976,11 +896,13 @@ initial_delay = 1.6
 [node name="MineSpearman0" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=1886003036 groups=["enemies"] instance=ExtResource("20_fwss3")]
 position = Vector2(1870, 610)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("21_0qb7c")
 
 [node name="MineArcher0" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=1988590660 groups=["enemies"] instance=ExtResource("22_4yi1b")]
 position = Vector2(2340, 376)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("23_6dq5k")
 shoot_range = 620.0
@@ -998,18 +920,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow1" unique_id=544996049 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow1" unique_id=1174069284 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineStepHigh1" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1565653994 instance=ExtResource("13_mm72g")]
@@ -1021,22 +937,16 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh1" unique_id=819346437 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh1" unique_id=1025962438 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineBridge1" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1141272876 instance=ExtResource("13_mm72g")]
-position = Vector2(4150, 548)
+position = Vector2(4194.3765, 555.46533)
 collision_mask = 0
 script = ExtResource("14_ta34u")
 kind = 2
@@ -1046,25 +956,21 @@ circle_radius = 45.0
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineBridge1" unique_id=291888660 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-39.6, -20)
 scale = Vector2(0.22, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineBridge1" unique_id=568988368 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineVentA1" type="Node2D" parent="LevelSeventeenGenerated" unique_id=616016340]
+z_index = -1
 position = Vector2(3520, 640)
 script = ExtResource("19_n334e")
 
 [node name="MineVentB1" type="Node2D" parent="LevelSeventeenGenerated" unique_id=699102066]
+z_index = -1
 position = Vector2(3880, 640)
 script = ExtResource("19_n334e")
 initial_delay = 1.6
@@ -1072,6 +978,7 @@ initial_delay = 1.6
 [node name="MineMage1" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=885842030 groups=["enemies"] instance=ExtResource("24_h87na")]
 position = Vector2(3640, 374)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("25_yxp2l")
 shoot_range = 520.0
@@ -1085,18 +992,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow2" unique_id=398381268 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow2" unique_id=1089743785 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineStepHigh2" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=807234364 instance=ExtResource("13_mm72g")]
@@ -1108,18 +1009,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh2" unique_id=2075011190 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh2" unique_id=302891722 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineBridge2" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1934721480 instance=ExtResource("13_mm72g")]
@@ -1132,25 +1027,21 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineBridge2" unique_id=351799848 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-39.6, -20)
 scale = Vector2(0.22, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineBridge2" unique_id=651003117 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineVentA2" type="Node2D" parent="LevelSeventeenGenerated" unique_id=1339878658]
+z_index = -1
 position = Vector2(4820, 640)
 script = ExtResource("19_n334e")
 
 [node name="MineVentB2" type="Node2D" parent="LevelSeventeenGenerated" unique_id=1084520300]
+z_index = -1
 position = Vector2(5180, 640)
 script = ExtResource("19_n334e")
 initial_delay = 1.6
@@ -1158,14 +1049,16 @@ initial_delay = 1.6
 [node name="MineNarrow2" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=1863050040 groups=["enemies"] instance=ExtResource("20_fwss3")]
 position = Vector2(4630, 506)
 collision_layer = 4
+velocity = Vector2(-40, 0)
 script = ExtResource("21_0qb7c")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
 
 [node name="MineArcherB2" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=1870659666 groups=["enemies"] instance=ExtResource("22_4yi1b")]
-position = Vector2(5230, 588)
+position = Vector2(5010, 588)
 collision_layer = 4
+velocity = Vector2(32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("23_6dq5k")
 shoot_range = 620.0
@@ -1175,6 +1068,7 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="HealingHerb" type="Area2D" parent="LevelSeventeenGenerated" unique_id=178430098 groups=["healing_pickups"] instance=ExtResource("26_t1v7y")]
+z_index = -1
 position = Vector2(4940, 394)
 collision_layer = 0
 collision_mask = 2
@@ -1189,18 +1083,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow3" unique_id=1338326597 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow3" unique_id=77464362 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineStepHigh3" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=792368191 instance=ExtResource("13_mm72g")]
@@ -1212,22 +1100,16 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh3" unique_id=440571522 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh3" unique_id=1269983159 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineBridge3" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=101871924 instance=ExtResource("13_mm72g")]
-position = Vector2(6750, 548)
+position = Vector2(6750.503, 548)
 collision_mask = 0
 script = ExtResource("14_ta34u")
 kind = 1
@@ -1238,25 +1120,21 @@ speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineBridge3" unique_id=101655723 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-39.6, -20)
 scale = Vector2(0.22, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineBridge3" unique_id=1577114119 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineVentA3" type="Node2D" parent="LevelSeventeenGenerated" unique_id=795356414]
+z_index = -1
 position = Vector2(6120, 640)
 script = ExtResource("19_n334e")
 
 [node name="MineVentB3" type="Node2D" parent="LevelSeventeenGenerated" unique_id=1812031790]
+z_index = -1
 position = Vector2(6480, 640)
 script = ExtResource("19_n334e")
 initial_delay = 1.6
@@ -1264,11 +1142,13 @@ initial_delay = 1.6
 [node name="MineSpearman3" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=828287207 groups=["enemies"] instance=ExtResource("20_fwss3")]
 position = Vector2(5770, 610)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("21_0qb7c")
 
 [node name="MineArcher3" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=1902585302 groups=["enemies"] instance=ExtResource("22_4yi1b")]
 position = Vector2(6240, 376)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("23_6dq5k")
 shoot_range = 620.0
@@ -1286,18 +1166,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow4" unique_id=253161558 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow4" unique_id=723101991 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineStepHigh4" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=649915051 instance=ExtResource("13_mm72g")]
@@ -1309,22 +1183,16 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh4" unique_id=1081990886 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh4" unique_id=426214404 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineBridge4" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1934595537 instance=ExtResource("13_mm72g")]
-position = Vector2(8050, 548)
+position = Vector2(8094.3765, 555.46533)
 collision_mask = 0
 script = ExtResource("14_ta34u")
 kind = 2
@@ -1334,25 +1202,21 @@ circle_radius = 45.0
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineBridge4" unique_id=1452226708 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-39.6, -20)
 scale = Vector2(0.22, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineBridge4" unique_id=761402975 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineVentA4" type="Node2D" parent="LevelSeventeenGenerated" unique_id=1378137344]
+z_index = -1
 position = Vector2(7420, 640)
 script = ExtResource("19_n334e")
 
 [node name="MineVentB4" type="Node2D" parent="LevelSeventeenGenerated" unique_id=147027113]
+z_index = -1
 position = Vector2(7780, 640)
 script = ExtResource("19_n334e")
 initial_delay = 1.6
@@ -1360,11 +1224,13 @@ initial_delay = 1.6
 [node name="MineMage4" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=1844785543 groups=["enemies"] instance=ExtResource("24_h87na")]
 position = Vector2(7540, 374)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("25_yxp2l")
 shoot_range = 520.0
 
 [node name="Checkpoint" type="Area2D" parent="LevelSeventeenGenerated" unique_id=1406105755 instance=ExtResource("28_peur3")]
+z_index = -1
 position = Vector2(6980, 592)
 collision_layer = 0
 collision_mask = 2
@@ -1380,18 +1246,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow5" unique_id=542352448 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow5" unique_id=197510461 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineStepHigh5" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=432590307 instance=ExtResource("13_mm72g")]
@@ -1403,18 +1263,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh5" unique_id=910998425 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh5" unique_id=1614376301 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineBridge5" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=479081762 instance=ExtResource("13_mm72g")]
@@ -1427,25 +1281,21 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineBridge5" unique_id=451211722 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-39.6, -20)
 scale = Vector2(0.22, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineBridge5" unique_id=1685246049 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineVentA5" type="Node2D" parent="LevelSeventeenGenerated" unique_id=963255323]
+z_index = -1
 position = Vector2(8720, 640)
 script = ExtResource("19_n334e")
 
 [node name="MineVentB5" type="Node2D" parent="LevelSeventeenGenerated" unique_id=1077169234]
+z_index = -1
 position = Vector2(9080, 640)
 script = ExtResource("19_n334e")
 initial_delay = 1.6
@@ -1453,14 +1303,16 @@ initial_delay = 1.6
 [node name="MineNarrow5" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=342399499 groups=["enemies"] instance=ExtResource("20_fwss3")]
 position = Vector2(8530, 506)
 collision_layer = 4
+velocity = Vector2(-40, 0)
 script = ExtResource("21_0qb7c")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
 
 [node name="MineArcherB5" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=1810269403 groups=["enemies"] instance=ExtResource("22_4yi1b")]
-position = Vector2(9130, 588)
+position = Vector2(8910, 588)
 collision_layer = 4
+velocity = Vector2(32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("23_6dq5k")
 shoot_range = 620.0
@@ -1470,6 +1322,7 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="Area2D_91" type="Area2D" parent="LevelSeventeenGenerated" unique_id=2123698453 groups=["healing_pickups"] instance=ExtResource("26_t1v7y")]
+z_index = -1
 position = Vector2(8840, 394)
 collision_layer = 0
 collision_mask = 2
@@ -1484,18 +1337,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow6" unique_id=1396688089 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow6" unique_id=1890285389 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineStepHigh6" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=443908040 instance=ExtResource("13_mm72g")]
@@ -1507,22 +1354,16 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh6" unique_id=686264987 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh6" unique_id=2016137649 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineBridge6" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1122726954 instance=ExtResource("13_mm72g")]
-position = Vector2(10650, 548)
+position = Vector2(10650.503, 548)
 collision_mask = 0
 script = ExtResource("14_ta34u")
 kind = 1
@@ -1533,25 +1374,21 @@ speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineBridge6" unique_id=2113203885 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-39.6, -20)
 scale = Vector2(0.22, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineBridge6" unique_id=668597111 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineVentA6" type="Node2D" parent="LevelSeventeenGenerated" unique_id=1101518428]
+z_index = -1
 position = Vector2(10020, 640)
 script = ExtResource("19_n334e")
 
 [node name="MineVentB6" type="Node2D" parent="LevelSeventeenGenerated" unique_id=1788360238]
+z_index = -1
 position = Vector2(10380, 640)
 script = ExtResource("19_n334e")
 initial_delay = 1.6
@@ -1559,11 +1396,13 @@ initial_delay = 1.6
 [node name="MineSpearman6" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=507557725 groups=["enemies"] instance=ExtResource("20_fwss3")]
 position = Vector2(9670, 610)
 collision_layer = 4
+velocity = Vector2(-70, 0)
 script = ExtResource("21_0qb7c")
 
 [node name="MineArcher6" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=602802704 groups=["enemies"] instance=ExtResource("22_4yi1b")]
 position = Vector2(10140, 376)
 collision_layer = 4
+velocity = Vector2(-32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("23_6dq5k")
 shoot_range = 620.0
@@ -1581,18 +1420,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow7" unique_id=422226884 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow7" unique_id=23006950 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineStepHigh7" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=897808821 instance=ExtResource("13_mm72g")]
@@ -1604,22 +1437,16 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh7" unique_id=1621991133 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh7" unique_id=454133493 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineBridge7" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=80175905 instance=ExtResource("13_mm72g")]
-position = Vector2(11950, 548)
+position = Vector2(11994.376, 555.46533)
 collision_mask = 0
 script = ExtResource("14_ta34u")
 kind = 2
@@ -1629,25 +1456,21 @@ circle_radius = 45.0
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineBridge7" unique_id=846790661 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-39.6, -20)
 scale = Vector2(0.22, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineBridge7" unique_id=1989144074 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineVentA7" type="Node2D" parent="LevelSeventeenGenerated" unique_id=886560939]
+z_index = -1
 position = Vector2(11320, 640)
 script = ExtResource("19_n334e")
 
 [node name="MineVentB7" type="Node2D" parent="LevelSeventeenGenerated" unique_id=2023536567]
+z_index = -1
 position = Vector2(11680, 640)
 script = ExtResource("19_n334e")
 initial_delay = 1.6
@@ -1655,11 +1478,13 @@ initial_delay = 1.6
 [node name="MineMage7" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=1722180903 groups=["enemies"] instance=ExtResource("24_h87na")]
 position = Vector2(11440, 374)
 collision_layer = 4
+velocity = Vector2(-32, 233.33331)
 floor_snap_length = 6.0
 script = ExtResource("25_yxp2l")
 shoot_range = 520.0
 
 [node name="Area2D_92" type="Area2D" parent="LevelSeventeenGenerated" unique_id=1925315776 groups=["healing_pickups"] instance=ExtResource("26_t1v7y")]
+z_index = -1
 position = Vector2(11440, 394)
 collision_layer = 0
 collision_mask = 2
@@ -1674,18 +1499,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow8" unique_id=1407038131 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepLow8" unique_id=637793930 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineStepHigh8" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1120238947 instance=ExtResource("13_mm72g")]
@@ -1697,18 +1516,12 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh8" unique_id=778792047 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-72, -20)
 scale = Vector2(0.4, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineStepHigh8" unique_id=515420694 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineBridge8" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1174713022 instance=ExtResource("13_mm72g")]
@@ -1721,25 +1534,21 @@ platform_color = Color(0.47843137, 0.41568628, 0.34509805, 1)
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineBridge8" unique_id=1414310754 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-39.6, -20)
 scale = Vector2(0.22, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineBridge8" unique_id=682204504 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="MineVentA8" type="Node2D" parent="LevelSeventeenGenerated" unique_id=1151446419]
+z_index = -1
 position = Vector2(12620, 640)
 script = ExtResource("19_n334e")
 
 [node name="MineVentB8" type="Node2D" parent="LevelSeventeenGenerated" unique_id=426759748]
+z_index = -1
 position = Vector2(12980, 640)
 script = ExtResource("19_n334e")
 initial_delay = 1.6
@@ -1747,14 +1556,16 @@ initial_delay = 1.6
 [node name="MineNarrow8" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=450210483 groups=["enemies"] instance=ExtResource("20_fwss3")]
 position = Vector2(12430, 506)
 collision_layer = 4
+velocity = Vector2(-40, 0)
 script = ExtResource("21_0qb7c")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
 
 [node name="MineArcherB8" type="CharacterBody2D" parent="LevelSeventeenGenerated" unique_id=1411120311 groups=["enemies"] instance=ExtResource("22_4yi1b")]
-position = Vector2(13030, 588)
+position = Vector2(12810, 588)
 collision_layer = 4
+velocity = Vector2(32, 266.6667)
 floor_snap_length = 6.0
 script = ExtResource("23_6dq5k")
 shoot_range = 620.0
@@ -1764,7 +1575,7 @@ gravity = 1600.0
 contact_damage = 25
 
 [node name="MineBridgeStart" type="AnimatableBody2D" parent="LevelSeventeenGenerated" unique_id=1059447615 instance=ExtResource("13_mm72g")]
-position = Vector2(1550, 548)
+position = Vector2(1550.5028, 548)
 collision_mask = 0
 script = ExtResource("14_ta34u")
 kind = 1
@@ -1775,18 +1586,12 @@ speed = 1.1
 
 [node name="SpikeLeft" type="Area2D" parent="LevelSeventeenGenerated/MineBridgeStart" unique_id=1420377819 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
 visible = false
+z_index = -1
 position = Vector2(-39.6, -20)
 scale = Vector2(0.22, 1)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_ub027")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSeventeenGenerated/MineBridgeStart" unique_id=491218119 groups=["spikes", "traps"] instance=ExtResource("15_bgwvc")]
-visible = false
-position = Vector2(39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
+monitoring = false
 script = ExtResource("16_ub027")
 
 [node name="RockfallSpawner" type="Node2D" parent="LevelSeventeenGenerated" unique_id=577081446]

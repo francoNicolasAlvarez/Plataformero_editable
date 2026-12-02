@@ -209,13 +209,53 @@ static func seg_drone(world: Node2D, x0: float, tag: String, tier: int) -> void:
 		drone(world, "%sDroneB" % tag, x0 + 760.0, GROUND - 250.0, 140.0)
 
 
-## Tramo de suelo eléctrico con piedras de apoyo a 110 px.
-static func seg_electric(world: Node2D, x0: float, tag: String, tier: int) -> void:
-	var left := x0 + 200.0
-	spikes(world, x0 + 110.0, 3)
-	electric(world, left + 320.0, GROUND, 640.0, "%sShock" % tag, 0.0, tier)
-	for index in 4:
-		panel(world, Vector2(left + 80.0 + 160.0 * float(index), GROUND - 110.0 + 12.0), Vector2(110.0, 24.0), "%sStone%d" % [tag, index])
+## TRAMO DE FUEGO (2026-12-02): suelo eléctrico de 3 200 px (5 veces el antiguo
+## de 640) a lo largo de 4 ranuras, sin piedras de apoyo: una ÚNICA plataforma
+## segura más alta (190 px) en el centro. Encima se colocan `threats` amenazas
+## de tipos distintos (láser, dron, láser de techo, torreta alta, murciélagos),
+## una por tipo; el nivel 7-1 usa 1 y cada nivel siguiente con tramos de fuego
+## suma 1. `rotation` desplaza el orden de los tipos para variar las
+## combinaciones entre tramos y niveles. Las 3 ranuras siguientes son `fire_cont`.
+const FIRE_LENGTH := 3200.0
+const FIRE_THREATS := ["laser", "drone", "overhead", "turret", "bats"]
+const FIRE_PLATFORM_HEIGHT := 190.0
+
+
+static func seg_fire(world: Node2D, x0: float, tag: String, tier: int, threats: int, rotation: int) -> void:
+	var left := x0 + 500.0
+	var right := left + FIRE_LENGTH
+	var center := (left + right) * 0.5
+	var fire := electric(world, center, GROUND, FIRE_LENGTH, "%sFire" % tag, 0.0, tier)
+	fire.cooldown_time = [4.4, 4.0, 3.6][clampi(tier - 1, 0, 2)]
+	panel(world, Vector2(center, GROUND - FIRE_PLATFORM_HEIGHT + 12.0), Vector2(200.0, 24.0), "%sSafe" % tag)
+	for index in clampi(threats, 0, FIRE_THREATS.size()):
+		var kind: String = FIRE_THREATS[(index + rotation) % FIRE_THREATS.size()]
+		_fire_threat(world, kind, left, right, tag, tier, index)
+
+
+static func _fire_threat(world: Node2D, kind: String, left: float, right: float, tag: String, tier: int, index: int) -> void:
+	var length := right - left
+	match kind:
+		"laser":
+			laser_v(world, left + length * 0.22, EMITTER_Y, GROUND, "%sThreatLaserA" % tag, 0.0, tier)
+			laser_v(world, left + length * 0.78, EMITTER_Y, GROUND, "%sThreatLaserB" % tag, 1.7, tier)
+		"drone":
+			for n in 3:
+				# Lejos de los láseres (0,22/0,32/0,68/0,78) y de la plataforma segura (0,5).
+				drone(world, "%sThreatDrone%d" % [tag, n], left + length * [0.12, 0.4, 0.88][n], GROUND - 300.0 - float(n % 2) * 50.0, 160.0)
+		"overhead":
+			laser_v(world, left + length * 0.32, EMITTER_Y, GROUND - 100.0, "%sThreatOverheadA" % tag, 0.9, tier)
+			laser_v(world, left + length * 0.68, EMITTER_Y, GROUND - 100.0, "%sThreatOverheadB" % tag, 2.4, tier)
+		"turret":
+			for n in 2:
+				var x := left + length * (0.12 + 0.76 * float(n))
+				panel(world, Vector2(x, GROUND - 430.0 + 12.0), Vector2(120.0, 24.0), "%sThreatPerch%d" % [tag, n])
+				turret(world, "%sThreatTurret%d" % [tag, n], x, GROUND - 430.0)
+		"bats":
+			var spawner := LevelKit.bats(world, 2.6, 1.0 + float(index))
+			spawner.name = "%sThreatBats" % tag
+			spawner.zone_from = left
+			spawner.zone_to = right
 
 
 ## Pared alta atravesada por un par de portales (dos lados del muro).
@@ -240,7 +280,7 @@ static func seg_belt(world: Node2D, x0: float, tag: String, tier: int, ground_ga
 	var belt := LevelKit.platform(world, Vector2(x0 + 520.0, GROUND + 40.0), Vector2(600.0, 80.0), PANEL_DARK, Platform.Kind.STATIC, "%sBelt" % tag)
 	belt.conveyor_speed = -260.0 if int(x0 / SLOT) % 2 == 0 else 260.0
 	laser_v(world, x0 + 520.0, EMITTER_Y, GROUND, "%sBeltLaser" % tag, 0.4, tier)
-	spikes(world, x0 + 900.0, 3)
+	spikes(world, x0 + 870.0, 3)
 
 
 ## Tramo de descanso: hierba y una roca (sin trampas).
@@ -252,9 +292,9 @@ static func seg_rest(world: Node2D, x0: float, tag: String, _tier: int) -> void:
 ## cerca del control: reparte ~1,3 enemigos por 1000 px junto a torretas y drones.
 static func fillers(world: Node2D, kinds: Array, first_x: float, prefix: String, checkpoint_slot: int) -> void:
 	for index in kinds.size():
-		if index == checkpoint_slot or ["gravity", "rest", "calm"].has(String(kinds[index])):
+		if index == checkpoint_slot or ["gravity", "rest", "calm", "fire", "fire_cont"].has(String(kinds[index])):
 			continue
-		var x := first_x + SLOT * float(index) + 1030.0
+		var x := first_x + SLOT * float(index) + 1023.0
 		var node_name := "%sFiller%d" % [prefix, index]
 		# Junto a los portales no hay enemigos en suelo (R11): un dron alto.
 		if kinds[index] == "wall_portal":
@@ -263,25 +303,32 @@ static func fillers(world: Node2D, kinds: Array, first_x: float, prefix: String,
 		if kinds[index] == "pit_portal":
 			drone(world, node_name, x - 470.0, GROUND - 320.0, 160.0)
 			continue
+		# R12: entre el último láser/pincho de una ranura y el primero de la
+		# siguiente quedan ~130 px: la patrulla se acorta a 30 px.
+		var filler: Node = null
 		match index % 4:
 			0:
-				LevelKit.spearman(world, node_name, x, GROUND)
+				filler = LevelKit.spearman(world, node_name, x, GROUND, true)
 			1:
-				LevelKit.mage(world, node_name, x, GROUND)
+				filler = LevelKit.mage(world, node_name, x, GROUND)
 			2:
-				LevelKit.slug(world, node_name, x, GROUND)
+				filler = LevelKit.slug(world, node_name, x, GROUND)
 			3:
-				LevelKit.archer(world, node_name, x, GROUND)
+				filler = LevelKit.archer(world, node_name, x, GROUND)
+		if filler != null and "patrol_distance" in filler:
+			filler.set("patrol_distance", 30.0)
 
 
 ## Drones extra a media altura en cada ranura (salvo la del control y las de
 ## descanso): refuerzo de enemigos voladores (nivel 31).
 static func sky_drones(world: Node2D, kinds: Array, first_x: float, prefix: String, checkpoint_slot: int) -> void:
 	for index in kinds.size():
-		if absi(index - checkpoint_slot) <= 1 or ["rest", "calm", "gravity"].has(String(kinds[index])):
+		if absi(index - checkpoint_slot) <= 1 or ["rest", "calm", "gravity", "fire", "fire_cont"].has(String(kinds[index])):
 			continue
 		var x0 := first_x + SLOT * float(index)
-		drone(world, "%sSky%d" % [prefix, index], x0 + 330.0, GROUND - 330.0 - float(index % 3) * 40.0, 240.0)
+		# R12: x entre láseres de cada tipo de segmento y patrulla corta.
+		var free_x := {"gate": 475.0, "fences": 555.0, "turret": 330.0, "drone": 330.0}.get(String(kinds[index]), 330.0) as float
+		drone(world, "%sSky%d" % [prefix, index], x0 + free_x, GROUND - 330.0 - float(index % 3) * 40.0, 60.0)
 
 
 ## Zona de gravedad invertida de ~650 px con suelo eléctrico debajo y vallas en
@@ -289,18 +336,21 @@ static func sky_drones(world: Node2D, kinds: Array, first_x: float, prefix: Stri
 ## salir por el otro lado sobre suelo seguro. Necesita el techo (`ceiling`).
 static func seg_gravity(world: Node2D, x0: float, tag: String, tier: int) -> void:
 	var left := x0 + 200.0
-	LevelKit.spearman(world, "%sGuard" % tag, x0 + 70.0, GROUND)
+	LevelKit.spearman(world, "%sGuard" % tag, x0 + 70.0, GROUND, true)
 	var zone := FortressKit.gravity_zone(world, Rect2(left, CEILING_Y + CEILING_THICKNESS, 650.0, GROUND - CEILING_Y - CEILING_THICKNESS), "%sGravity" % tag)
 	zone.set("zone_size", Vector2(650.0, GROUND - CEILING_Y - CEILING_THICKNESS))
-	electric(world, left + 325.0, GROUND, 600.0, "%sShock" % tag, 0.0, tier)
+	# Suelo de pinchos continuo bajo la zona (se evita volando al techo).
+	for index in 5:
+		LevelKit.spike(world, left + 70.0 + 130.0 * float(index), GROUND)
 	laser_v(world, left + 230.0, CEILING_Y + CEILING_THICKNESS, CEILING_Y + CEILING_THICKNESS + 100.0, "%sCeilingFenceA" % tag, 0.5, tier)
 	laser_v(world, left + 470.0, CEILING_Y + CEILING_THICKNESS, CEILING_Y + CEILING_THICKNESS + 100.0, "%sCeilingFenceB" % tag, 1.7, tier)
 
 
 ## Construye una secuencia de segmentos. `kinds` = nombres; devuelve los huecos
 ## de suelo (para fosos) como [[x0, x1], ...].
-static func sequence(world: Node2D, kinds: Array, first_x: float, tag_prefix: String, tier: int) -> Array:
+static func sequence(world: Node2D, kinds: Array, first_x: float, tag_prefix: String, tier: int, fire_threats: int = 1, fire_rotation: int = 0) -> Array:
 	var gaps: Array = []
+	var fire_count := 0
 	for index in kinds.size():
 		var x0 := first_x + SLOT * float(index)
 		var tag := "%s%d" % [tag_prefix, index]
@@ -314,8 +364,11 @@ static func sequence(world: Node2D, kinds: Array, first_x: float, tag_prefix: St
 				seg_turret(world, x0, tag, level_tier)
 			"drone":
 				seg_drone(world, x0, tag, level_tier)
-			"electric":
-				seg_electric(world, x0, tag, level_tier)
+			"fire":
+				seg_fire(world, x0, tag, level_tier, fire_threats, fire_rotation + fire_count)
+				fire_count += 1
+			"fire_cont":
+				pass
 			"wall_portal":
 				seg_wall_portal(world, x0, tag, level_tier)
 			"pit_portal":
