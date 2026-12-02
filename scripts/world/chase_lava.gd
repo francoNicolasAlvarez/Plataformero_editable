@@ -31,7 +31,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_time += delta
-	var player := get_tree().get_first_node_in_group("player") as Player
+	var player := EnemySenses.player(self) as Player  # caché común (2026-12-02)
 	if _wait > 0.0:
 		_wait -= delta
 	else:

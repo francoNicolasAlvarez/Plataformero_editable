@@ -14,6 +14,8 @@ Reglas vigentes:
 - No cambies el formato de save.cfg por motivos visuales; si lo cambias, migra las partidas antiguas.
 - Antes de cerrar, busca funciones sin referencias y bórralas o documenta por qué se conservan.
 
+- Los 40 niveles están implementados (el 40 lleva a la pantalla final); no hay ya "nivel pendiente" en las pruebas.
+
 Siempre:
 - Lee AGENTS.md (estado vigente) antes de tocar nada; el porqué de decisiones antiguas está en CHANGELOG.md, pero lo que diga AGENTS.md manda.
 - Crea el tag de rollback antes de empezar, corre la suite completa (`powershell -File tools/run_tests.ps1 -Jobs 4`) y añade la entrada en CHANGELOG.md al terminar.

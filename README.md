@@ -2,8 +2,8 @@
 
 Videojuego 2D de plataformas lineal y contrarreloj hecho con **Godot 4.7
 (GL Compatibility)** y GDScript. La jugabilidad está inspirada en Super Mario
-Bros.: saltos, enemigos, trampas y controles (banderas). Hay **30 niveles
-jugables en 6 zonas**; la hoja de ruta llega a 40 niveles en 8 zonas.
+Bros.: saltos, enemigos, trampas y controles (banderas). Hay **40 niveles
+jugables en 8 zonas**.
 
 ## Jugar
 

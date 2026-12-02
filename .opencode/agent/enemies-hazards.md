@@ -15,6 +15,14 @@ Reglas:
 - Regla general al crear enemigos: lejos del punto de inicio y de los controles (R1 + R2 + R10, `LevelDesignRules.enemy_spawn_violations()`).
 - Cada enemigo o trampa nuevo tiene su escena en scenes/enemies o scenes/world (arrastrable en el editor) y su smoke test.
 
+Mecánicas y enemigos de las zonas 7-8:
+- Láser (`LaserBeam`), suelo eléctrico/lava con llamaradas (`ElectricFloor`, `LavaFloor`), géiser (`Geyser`), plataforma que se hunde (`SinkingPlatform`), muro de lava (`ChaseLava`), portales enlazados (`LinkedPortal`); torreta, dron bombardero y elemental de fuego.
+- Todo `Hazard` se reinicia con `reset()` -> `_on_reset()` al morir; no uses temporizadores del árbol para reponer cosas (sobreviven al reinicio: bug de GrabItem corregido).
+- `Player.take_damage` ignora incluso golpes letales durante la invulnerabilidad (0,5 s).
+- Si un `Area2D.monitoring` se reactiva en diferido, comprueba `monitoring` antes de pedir solapes.
+- Usa `EnemySenses.player(self)` (caché) y no redibujes fuera de pantalla (`EnemySenses.on_screen`).
+- Aviso >= 0,4 s (R8) en todo ataque y trampa con ciclo.
+
 Siempre:
 - Lee AGENTS.md (estado vigente) antes de tocar nada; el porqué de decisiones antiguas está en CHANGELOG.md, pero lo que diga AGENTS.md manda.
 - Crea el tag de rollback antes de empezar, corre la suite completa (`powershell -File tools/run_tests.ps1 -Jobs 4`) y añade la entrada en CHANGELOG.md al terminar.

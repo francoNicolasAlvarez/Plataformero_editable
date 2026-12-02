@@ -1957,3 +1957,21 @@ se añaden al final con el número siguiente.
        (`VolcanoKit.seg_lavaway`).
      - Los cinco niveles del volcán ya no comparten esqueleto: cada uno tiene
        orden de segmentos, posición del control, paleta y cordillera propios.
+
+105. **Revisión de código, pruebas, agentes y variedad de la zona 7
+     (2026-12-02)**. Rollback previo:
+     `git reset --hard rollback/2026-12-02-06-antes-revision`.
+     - **Bug**: la reposición de objetos usaba un temporizador del árbol que
+       sobrevivía al reinicio al morir y podía quitar el objeto de las manos.
+     - **Optimización**: láser, géiser, suelos de fuego y portales no se
+       redibujan fuera de pantalla y usan la caché del jugador.
+     - **Mejora**: al probar desde el editor se avisa también de R11 y R12.
+     - **Código en desuso** eliminado: `LabKit.laser_h`, `LevelRules.no_dash`,
+       `CaveKit.ROCK_DARK`.
+     - **Pruebas**: `level_variety_smoke_test` (rótulos, música, niveles
+       distintos), `respawn_all_levels_smoke_test` (40 niveles), escenas de
+       láser/portal/suelo eléctrico en `mechanic_scenes`, regresión de objetos;
+       corregida una prueba intermitente de la persecución.
+     - **Zona 7**: cada nivel tiene su paleta de cielo y ciudad, y 32-35 cambian
+       el orden de segmentos, la posición del control y las hierbas.
+     - **Agentes** (`.opencode/agent/`): reglas y lecciones de las zonas 7-8.

@@ -16,6 +16,12 @@ Reglas:
 - Escenas horneadas editables: compara recuentos con "al menos" (>=), no con igualdad exacta.
 - Al añadir enemigos u objetos, fija en un test sus parámetros visuales clave (GUIA_DISENO_VISUAL.md, lista de revisión).
 
+Pruebas y herramientas añadidas (2026-12):
+- `lab_smoke_test`, `volcano_smoke_test`, `level_variety_smoke_test` (rótulos, música, niveles distintos), `respawn_all_levels_smoke_test` (muerte y reaparición en los 40).
+- `tools/soak_levels.gd` corre los niveles buscando errores de motor; `tools/level_metrics.gd` mide densidades.
+- Si una prueba mide algo mientras el jugador puede morir, la muerte reinicia trampas y falsea la medida: aleja al jugador primero.
+- Los scripts con error de compilación pueden hacer que `bake_levels` diga [OK] sin generar nada: filtra siempre `SCRIPT ERROR|Parse` en la salida.
+
 Siempre:
 - Lee AGENTS.md (estado vigente) antes de tocar nada; el porqué de decisiones antiguas está en CHANGELOG.md, pero lo que diga AGENTS.md manda.
 - Crea el tag de rollback antes de empezar, corre la suite completa (`powershell -File tools/run_tests.ps1 -Jobs 4`) y añade la entrada en CHANGELOG.md al terminar.

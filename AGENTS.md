@@ -48,7 +48,7 @@ Motor (no está en el PATH):
 - Editor: ejecutar el exe y abrir la carpeta. Juego: `--path . res://scenes/ui/main_menu.tscn`
 - Tras crear/renombrar scripts o escenas (class_name, .uid): `--headless --path . --import`
 - **Suite de tests** (todos deben pasar antes de cerrar un cambio):
-  `powershell -File tools/run_tests.ps1 -Jobs 4` (~3 min, 70+ tests).
+  `powershell -File tools/run_tests.ps1 -Jobs 4` (~4 min, 73+ tests).
   Opciones: `-Filter "*enemy*"`, `-NoRetry`. Reintenta en serie los fallos y
   marca INTERMITENTE los que solo fallan en paralelo; informe en
   `tests/last_run.txt`. Un test suelto:
@@ -94,7 +94,7 @@ las acciones `attack`, `run`, `item_1`, `item_2` ni `inventory` (lo verifican
 ```
 project.godot   # input map + capas físicas: 1 World, 2 Player, 3 Enemies, 4 PlayerAttack (sin uso)
 scenes/
-  levels/level_<n>.tscn       # LOS 30 NIVELES (horneados, editables). Raíz = TestLevel
+  levels/level_<n>.tscn       # LOS 40 NIVELES (horneados, editables). Raíz = TestLevel
   levels/generated/*.tscn     # versiones generadas por código (solo para hornear niveles nuevos)
   levels/test_level.tscn      # base histórica de los niveles 1-8
   player/ enemies/ pickups/ world/ decor/ camera/ fx/
@@ -118,9 +118,11 @@ scripts/
   levels/   # test_level.gd (controlador común de TODOS los niveles),
             # level_design_rules.gd (reglas R1-R12), platform_spacing.gd,
             # level_rules.gd (baja gravedad...), kits (level_kit, cave_kit,
-            # tower_kit, fortress_kit) y generadores *_layout.gd (histórico)
+            # tower_kit, fortress_kit, lab_kit, volcano_kit) y generadores
+            # *_layout.gd (histórico)
   ui/ audio/ fx/ decor/ tools/ (level_baker.gd)
-tools/      # run_tests.ps1, bake_levels.gd
+tools/      # run_tests.ps1, bake_levels.gd, level_metrics.gd, soak_levels.gd,
+            # add_enemies.gd, overlap_report.gd, fix_overlaps.gd
 tests/      # smoke tests headless, uno por sistema
 resources/  # player_stats.tres, level_config.gd, world_config.gd
 ```

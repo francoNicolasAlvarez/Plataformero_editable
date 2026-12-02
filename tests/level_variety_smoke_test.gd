@@ -27,6 +27,8 @@ func _run() -> void:
 				shown = true
 				break
 		_check(shown, "Nivel %d: el HUD muestra su nombre (%s)" % [config.number, config.display_name])
+		var music := Sfx._build_music(config.number)
+		_check(music != null and music.data.size() > 0, "Nivel %d: tiene pista de música" % config.number)
 		if config.number >= 31:
 			var sky := level.find_child("SkyBackdrop", true, false) as TextureRect
 			var texture := sky.texture as GradientTexture2D

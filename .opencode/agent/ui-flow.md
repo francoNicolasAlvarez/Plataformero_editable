@@ -15,6 +15,8 @@ Reglas:
 - Avisos temporales en el área central, sin parpadeos rápidos; jerarquía clara título / dato / acción.
 - Los paneles deben caber en 1152x648; los tests de menú/pausa lo comprueban.
 
+- Hay 40 niveles en 8 zonas; el HUD y el cartel toman el nombre de `LevelRegistry` (`_mood_name()`). El menú tiene instrucciones por zona (Fortaleza, Laboratorio, Volcán).
+
 Siempre:
 - Lee AGENTS.md (estado vigente) antes de tocar nada; el porqué de decisiones antiguas está en CHANGELOG.md, pero lo que diga AGENTS.md manda.
 - Crea el tag de rollback antes de empezar, corre la suite completa (`powershell -File tools/run_tests.ps1 -Jobs 4`) y añade la entrada en CHANGELOG.md al terminar.

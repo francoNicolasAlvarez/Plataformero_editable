@@ -32,7 +32,7 @@ func _on_state_entered(new_state: int) -> void:
 
 
 func _on_active_tick(_delta: float) -> void:
-	var player := get_tree().get_first_node_in_group("player") as Player
+	var player := EnemySenses.player(self) as Player  # caché común (2026-12-02)
 	if player != null and not player.health.is_dead and touches(player.global_position):
 		player.take_damage(damage, self)
 

@@ -52,7 +52,7 @@ func _update_flames(delta: float) -> void:
 	for flame in _flames:
 		flame["age"] = float(flame["age"]) + delta
 	_flames = _flames.filter(func(flame: Dictionary) -> bool: return float(flame["age"]) < FLAME_WARNING + FLAME_BURST)
-	var player := get_tree().get_first_node_in_group("player") as Player
+	var player := EnemySenses.player(self) as Player  # caché común (2026-12-02)
 	if player == null or player.health.is_dead:
 		return
 	if flame_interval > 0.0:
@@ -116,7 +116,7 @@ func _on_state_entered(new_state: int) -> void:
 
 
 func _on_active_tick(_delta: float) -> void:
-	var player := get_tree().get_first_node_in_group("player") as Player
+	var player := EnemySenses.player(self) as Player  # caché común (2026-12-02)
 	if player != null and not player.health.is_dead and touches(player.global_position):
 		player.take_damage(damage, self)
 

@@ -852,14 +852,18 @@ func _on_portal_reached() -> void:
 
 func _warn_enemies_near_start() -> void:
 	## Regla general de enemigos (2026-12-01): al ejecutar desde el editor se
-	## avisa en la consola si algún enemigo incumple R1/R2/R10 (lejos del inicio y del control).
+	## avisa en la consola si algún enemigo incumple R1/R2/R10/R11/R12.
 	if not OS.has_feature("editor") or DisplayServer.get_name() == "headless":
 		return
 	for _frame in 5:
 		await get_tree().physics_frame
 	if not is_inside_tree():
 		return
-	for problem in LevelDesignRules.enemy_spawn_violations(self):
+	# También R11 (salidas de portal) y R12 (enemigos en trampas), 2026-12-02.
+	var problems := LevelDesignRules.enemy_spawn_violations(self)
+	problems.append_array(LevelDesignRules.portal_exit_violations(self))
+	problems.append_array(LevelDesignRules.enemy_trap_overlaps(self))
+	for problem in problems:
 		push_warning("%s: %s" % [level_name, problem])
 
 

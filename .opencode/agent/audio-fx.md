@@ -13,6 +13,8 @@ Reglas:
 - Cada aviso de ataque suma un sonido propio además del visual; parpadeos <= 3 Hz; acentos: rojo = peligro, azul/cian = magia, verde/blanco = curación, dorado = interactivo.
 - Temporizadores de autoliberación conectados al método del nodo (`timeout.connect(node.queue_free)`), no a lambdas que capturen nodos.
 
+- `Sfx._build_music` tiene tablas de 38 entradas (niveles 1-8 comparten, 9-40 propias): si se añaden niveles, amplía las tablas.
+
 Siempre:
 - Lee AGENTS.md (estado vigente) antes de tocar nada; el porqué de decisiones antiguas está en CHANGELOG.md, pero lo que diga AGENTS.md manda.
 - Crea el tag de rollback antes de empezar, corre la suite completa (`powershell -File tools/run_tests.ps1 -Jobs 4`) y añade la entrada en CHANGELOG.md al terminar.
