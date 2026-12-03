@@ -176,7 +176,7 @@ func _ready() -> void:
 	var level_config := LevelRegistry.get_level(level_variant)
 	if level_config != null:
 		level_name = "NIVEL %s" % level_config.code()
-	HudLayout.apply($HUD, "%s · %s" % [level_name, _mood_name()])
+	HudLayout.apply($HUD, "%s · %s" % [level_name, _mood_name()], HudTheme.for_level(self, level_variant))
 	_calibrate_medals()
 	_update_timer_label()
 	_update_medal_label()

@@ -30,6 +30,9 @@ var _control_buttons: Dictionary = {}
 var _level_buttons: Dictionary = {}
 var _level_panel: PanelContainer
 var _level_info: Label
+var _info_button: Button
+var _info_popup: LevelInfoPopup
+var _info_level: int = 0
 var _quit_panel: PanelContainer
 var _quit_cancel_button: Button
 var _music_slider: HSlider
@@ -82,7 +85,9 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		if _quit_panel.visible:
+		if _info_popup != null and _info_popup.visible:
+			_info_popup.close()
+		elif _quit_panel.visible:
 			_close_quit_panel()
 		elif _level_panel.visible:
 			_close_level_select()
@@ -160,7 +165,7 @@ func _build_level_selector() -> void:
 
 	var scroll := ScrollContainer.new()
 	scroll.name = "LevelSelect"
-	scroll.custom_minimum_size = Vector2(0.0, 340.0)
+	scroll.custom_minimum_size = Vector2(0.0, 300.0)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var grid := GridContainer.new()
 	grid.name = "WorldGrid"
@@ -208,6 +213,14 @@ func _build_level_selector() -> void:
 	_level_info.custom_minimum_size = Vector2(0.0, 24.0)
 	_level_info.add_theme_color_override("font_color", MenuStyle.CREAM)
 	vbox.add_child(_level_info)
+
+	_info_button = Button.new()
+	_info_button.name = "InfoModeButton"
+	_info_button.text = "INFO DE NIVEL"
+	_info_button.toggle_mode = true
+	_info_button.custom_minimum_size = Vector2(0.0, 42.0)
+	_info_button.toggled.connect(_on_info_mode_toggled)
+	vbox.add_child(_info_button)
 
 	var back := Button.new()
 	back.name = "BackButton"
@@ -490,7 +503,29 @@ func _on_fullscreen_toggled(enabled: bool) -> void:
 	GameSettings.set_fullscreen(enabled)
 
 
+## Modo ficha (2026-12-03): con INFO DE NIVEL activado, pulsar cualquier nivel
+## (también los bloqueados) abre su explicación en vez de jugarlo.
+func _on_info_mode_toggled(enabled: bool) -> void:
+	_info_button.text = "ELIGE UN NIVEL PARA VER SU INFO (pulsa aquí para salir)" if enabled else "INFO DE NIVEL"
+	for number in _level_buttons:
+		var config := LevelRegistry.get_level(number)
+		var button: Button = _level_buttons[number]
+		button.disabled = not config.is_implemented() or (not enabled and not SaveGame.is_level_unlocked(number))
+
+
+func _open_level_info(level_number: int) -> void:
+	if _info_popup == null:
+		_info_popup = LevelInfoPopup.new()
+		_info_popup.closed.connect(func() -> void: (_level_buttons[_info_level] as Button).grab_focus())
+		add_child(_info_popup)
+	_info_level = level_number
+	_info_popup.open(level_number)
+
+
 func _on_level_button_pressed(level_number: int) -> void:
+	if _info_button.button_pressed:
+		_open_level_info(level_number)
+		return
 	if not LevelRegistry.is_implemented(level_number) or not SaveGame.is_level_unlocked(level_number):
 		return
 	SaveGame.start_at_level(level_number)
@@ -522,6 +557,7 @@ func _on_level_select_pressed() -> void:
 
 
 func _close_level_select() -> void:
+	_info_button.button_pressed = false
 	_level_panel.visible = false
 	main_panel.visible = true
 	_fade_in(main_panel)

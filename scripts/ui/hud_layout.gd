@@ -1,5 +1,6 @@
 class_name HudLayout
 extends RefCounted
+## 2026-12-03: las barras ya no son negras: tres diseños de `HudTheme`.
 ## Rediseño del HUD (2026-11-18). La pantalla (1152x648) se divide en tres
 ## zonas: una barra superior de 46 px con TODA la información del jugador y del
 ## nivel, una franja inferior de 26 px con avisos y objetos rápidos, y el área
@@ -16,8 +17,6 @@ const SCREEN := Vector2(1152.0, 648.0)
 const TOP_BAR_HEIGHT := 46.0
 const BOTTOM_BAR_HEIGHT := 26.0
 const MARGIN := 14.0
-const ACCENT := Color(0.431373, 0.960784, 1.0, 0.55)
-const BAR_COLOR := Color(0.04, 0.06, 0.11, 0.86)
 
 
 static func play_area() -> Rect2:
@@ -25,9 +24,11 @@ static func play_area() -> Rect2:
 	return Rect2(0.0, TOP_BAR_HEIGHT, SCREEN.x, SCREEN.y - TOP_BAR_HEIGHT - BOTTOM_BAR_HEIGHT)
 
 
-static func apply(hud: CanvasLayer, level_title: String) -> void:
-	_ensure_bar(hud, "TopBar", Rect2(0.0, 0.0, SCREEN.x, TOP_BAR_HEIGHT), false)
-	_ensure_bar(hud, "BottomBar", Rect2(0.0, SCREEN.y - BOTTOM_BAR_HEIGHT, SCREEN.x, BOTTOM_BAR_HEIGHT), true)
+static func apply(hud: CanvasLayer, level_title: String, style: int = HudTheme.Style.STEEL) -> void:
+	var top := _ensure_bar(hud, "TopBar", Rect2(0.0, 0.0, SCREEN.x, TOP_BAR_HEIGHT), false, style)
+	var bottom := _ensure_bar(hud, "BottomBar", Rect2(0.0, SCREEN.y - BOTTOM_BAR_HEIGHT, SCREEN.x, BOTTOM_BAR_HEIGHT), true, style)
+	_decorate(top, style, [Rect2(6.0, 4.0, 216.0, 37.0), Rect2(372.0, 1.0, 408.0, 43.0), Rect2(SCREEN.x - 396.0, 3.0, 390.0, 40.0)])
+	_decorate(bottom, style, [])
 
 	# Izquierda: jugador.
 	_place(hud.get_node("HealthIcons"), Rect2(MARGIN, 6.0, 92.0, 32.0), 22, HORIZONTAL_ALIGNMENT_LEFT, 3)
@@ -79,7 +80,19 @@ static func _place(control: Control, rect: Rect2, font_size: int, align: int, ou
 		label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.9))
 
 
-static func _ensure_bar(hud: CanvasLayer, node_name: String, rect: Rect2, accent_on_top: bool) -> void:
+static func _decorate(bar: Panel, style: int, plates: Array) -> void:
+	var decor := bar.get_node_or_null("Decor") as HudDecor
+	if decor == null:
+		decor = HudDecor.new()
+		decor.name = "Decor"
+		bar.add_child(decor)
+	decor.style = style
+	decor.size = bar.size
+	decor.plates.assign(plates)
+	decor.queue_redraw()
+
+
+static func _ensure_bar(hud: CanvasLayer, node_name: String, rect: Rect2, accent_on_top: bool, theme: int) -> Panel:
 	var bar := hud.get_node_or_null(node_name) as Panel
 	if bar == null:
 		bar = Panel.new()
@@ -92,10 +105,12 @@ static func _ensure_bar(hud: CanvasLayer, node_name: String, rect: Rect2, accent
 	bar.offset_right = rect.end.x
 	bar.offset_bottom = rect.end.y
 	var style := StyleBoxFlat.new()
-	style.bg_color = BAR_COLOR
-	style.border_color = ACCENT
+	var colors: Dictionary = HudTheme.DATA[theme]
+	style.bg_color = colors["bar"]
+	style.border_color = colors["accent"]
 	if accent_on_top:
 		style.border_width_top = 2
 	else:
 		style.border_width_bottom = 2
 	bar.add_theme_stylebox_override("panel", style)
+	return bar

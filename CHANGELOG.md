@@ -2020,3 +2020,11 @@ se añaden al final con el número siguiente.
      - Impulso en Tab; nueva acción `use_item` (Ctrl, mando Y) para dejar la
        caja y lanzar la roca. Los ajustes antiguos con Ctrl migran solos.
      - Viento: líneas onduladas con remolinos y hojas arrastradas.
+
+111. **HUD con diseños y ficha "Info de nivel" (2026-12-03)**. Rollback previo:
+     `git reset --hard rollback/2026-12-03-02-antes-hud-info`.
+     - `HudTheme` + `HudDecor`: acero, bronce o cristal según el color del cielo.
+     - Selección de nivel: botón INFO DE NIVEL; al pulsar un nivel se abre una
+       ventana animada (`LevelInfoPopup`) con reglas, mecánicas, peligros y
+       enemigos leídos de la propia escena (`LevelGuide`).
+     - Prueba nueva: `level_info_smoke_test`.
