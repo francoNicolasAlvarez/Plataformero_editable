@@ -1,5 +1,6 @@
 class_name LevelThirtyoneLayout
 extends RefCounted
+## 2026-12-03: 2100 px más (~15 %) con perseguidores y enemigos nuevos.
 ## Nivel 31 (2026-12-01): "LÁSERES" (7-1), primer nivel del LABORATORIO.
 ## Presenta el láser con ciclo (el aviso parpadea cada vez más rápido), las
 ## vallas bajas (se saltan) y los láseres de techo (no se salta), junto a la
@@ -7,10 +8,10 @@ extends RefCounted
 ## de `LabKit` con un descanso (control) a mitad. Calibrado con las métricas de
 ## los niveles 1-25 (ver DISENO_NIVELES.md).
 
-const WIDTH := 14500.0
+const WIDTH := 16600.0
 const G := LabKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["gate", "fences", "fire", "fire_cont", "fire_cont", "fire_cont", "rest", "turret", "drone", "fences", "gate", "drone"]
+const KINDS := ["gate", "fences", "fire", "fire_cont", "fire_cont", "fire_cont", "rest", "turret", "drone", "fences", "gate", "drone", "chase", "tesla"]
 ## Amenazas sobre cada tramo de fuego: 1 en el 7-1 y +1 en cada nivel siguiente.
 const FIRE_THREATS := 1
 const CHECKPOINT_SLOT := 6

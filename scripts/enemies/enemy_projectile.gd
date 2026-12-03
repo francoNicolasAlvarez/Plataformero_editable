@@ -24,6 +24,8 @@ var velocity: Vector2 = Vector2.ZERO
 var impact_color: Color = FIRE_IMPACT
 ## Cuerpo que el proyectil atraviesa (la plataforma donde se apoya la torreta).
 var ignored_body: Node = null
+## Caída del proyectil (0 = vuela recto; la usa la bola de magma).
+var fall_gravity: float = 0.0
 var _life_left: float = 0.0
 var _spin_rate: float = 4.0
 var _sentry_style: bool = false
@@ -86,6 +88,7 @@ func apply_style() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	velocity.y += fall_gravity * delta
 	if not velocity.is_zero_approx():
 		position += velocity * delta
 	else:

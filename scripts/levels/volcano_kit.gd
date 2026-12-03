@@ -156,6 +156,15 @@ static func seg_sink(world: Node2D, x0: float, tag: String, tier: int, ground_ga
 		sinking(world, Vector2(x0 + 430.0 + 195.0 * float(index), GROUND + 12.0), width, "%sSink%d" % [tag, index], tier)
 
 
+## Dos escupelavas y un ánima de ceniza que persigue (2026-12-03).
+static func seg_magma(world: Node2D, x0: float, tag: String) -> void:
+	LabKit.spikes(world, x0 + 110.0)
+	LabKit.enemy(world, "magma_spitter", "%sSpitterA" % tag, x0 + 420.0, GROUND - 20.0)
+	LabKit.spikes(world, x0 + 640.0)
+	LabKit.chaser(world, "%sWraith" % tag, x0 + 640.0, GROUND - 260.0, 1, true)
+	LabKit.enemy(world, "magma_spitter", "%sSpitterB" % tag, x0 + 880.0, GROUND - 20.0)
+
+
 static func seg_rest(world: Node2D, x0: float, _tag: String, _tier: int) -> void:
 	LevelKit.herb(world, x0 + 520.0, GROUND)
 
@@ -320,4 +329,8 @@ static func sequence(world: Node2D, kinds: Array, first_x: float, tag_prefix: St
 				seg_lavaway(world, x0 + 300.0, roundf(level_width * 0.25), tag, level_tier, gaps)
 			"rest":
 				seg_rest(world, x0, tag, level_tier)
+			"magma":
+				seg_magma(world, x0, tag)
+			"chase":
+				LabKit.seg_chase(world, x0, tag, 1)
 	return gaps

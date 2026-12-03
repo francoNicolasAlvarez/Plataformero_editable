@@ -195,7 +195,7 @@ func _test_levels() -> void:
 		var level := await _load(number)
 		var camera := level.get_node("Camera") as Camera2D
 		var width := float(camera.limit_right - camera.limit_left)
-		_check(width >= 13000.0 and width <= 16000.0, "%d: longitud de nivel típica (%d px)" % [number, int(width)])
+		_check(width >= 15000.0 and width <= 18000.0, "%d: longitud de nivel típica (%d px)" % [number, int(width)])
 		var enemies := 0
 		for enemy in get_nodes_in_group("enemies"):
 			if level.is_ancestor_of(enemy):

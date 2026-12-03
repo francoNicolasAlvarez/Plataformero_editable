@@ -1,14 +1,15 @@
 class_name LevelThirtysevenLayout
 extends RefCounted
+## 2026-12-03: 2100 px más (~15 %) con perseguidores y enemigos nuevos.
 ## Nivel 37 (2026-12-02): "HUNDIMIENTO" (8-2), mundo 8 VOLCÁN. Plataformas que se hunden sobre fosos de 650 px, géiseres y un tramo de lava con 2 amenazas.
 ## Segmentos de 1050 px de `VolcanoKit` (ver `LabKit` para la filosofía): 14500 px,
 ## un control a mitad, enemigos de suelo entre ranuras, tramos de lava de 3 200 px
 ## con una plataforma segura central y 2 amenaza(s) encima (1 en el 8-1, +1 por nivel).
 
-const WIDTH := 14500.0
+const WIDTH := 16600.0
 const G := VolcanoKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["fire", "fire_cont", "fire_cont", "fire_cont", "rest", "sink", "geysers", "sink", "elementals", "sink", "rocks", "geysers"]
+const KINDS := ["fire", "fire_cont", "fire_cont", "fire_cont", "rest", "sink", "geysers", "sink", "elementals", "sink", "rocks", "geysers", "chase", "magma"]
 const FIRE_THREATS := 2
 const CHECKPOINT_SLOT := 4
 const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)

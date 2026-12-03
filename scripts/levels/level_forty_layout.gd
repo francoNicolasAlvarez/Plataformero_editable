@@ -1,14 +1,15 @@
 class_name LevelFortyLayout
 extends RefCounted
+## 2026-12-03: 2100 px más (~15 %) con perseguidores y enemigos nuevos.
 ## Nivel 40 (2026-12-02): "CORAZÓN DEL VOLCÁN" (8-5), mundo 8 VOLCÁN. Final: un muro de lava persigue al jugador (persecución) mientras cruza elementales, hundimientos y un tramo de lava con las 5 amenazas.
 ## Segmentos de 1050 px de `VolcanoKit` (ver `LabKit` para la filosofía): 13700 px,
 ## un control a mitad, enemigos de suelo entre ranuras, tramos de lava de 3 200 px
 ## con una plataforma segura central y 5 amenaza(s) encima (1 en el 8-1, +1 por nivel).
 
-const WIDTH := 13700.0
+const WIDTH := 15800.0
 const G := VolcanoKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["geysers", "sink", "elementals", "rest", "rocks", "fire", "fire_cont", "fire_cont", "fire_cont", "sink", "elementals", "rocks"]
+const KINDS := ["geysers", "sink", "elementals", "rest", "rocks", "fire", "fire_cont", "fire_cont", "fire_cont", "sink", "elementals", "rocks", "chase", "magma"]
 const FIRE_THREATS := 5
 const CHECKPOINT_SLOT := 3
 const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)

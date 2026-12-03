@@ -1,67 +1,71 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1_y5j58"]
-[ext_resource type="Script" path="res://scripts/levels/level_one_extension.gd" id="2_4ygw7"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_x2n12"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="4_ho60b"]
-[ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="5_es0fo"]
-[ext_resource type="PackedScene" path="res://scenes/world/exit_portal.tscn" id="6_wbiap"]
-[ext_resource type="Script" path="res://scripts/world/exit_portal.gd" id="7_eswal"]
-[ext_resource type="PackedScene" path="res://scenes/camera/horizontal_camera.tscn" id="8_vp5da"]
-[ext_resource type="Script" path="res://scripts/camera/horizontal_camera.gd" id="9_0ilf5"]
-[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="10_mspuc"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_overlay.tscn" id="11_w5yfu"]
-[ext_resource type="Script" path="res://scripts/ui/pause_overlay.gd" id="12_vm5k6"]
-[ext_resource type="Script" path="res://scripts/decor/city_layer.gd" id="13_mrpcn"]
-[ext_resource type="PackedScene" path="res://scenes/world/platform.tscn" id="14_s2l10"]
-[ext_resource type="Script" path="res://scripts/world/platform.gd" id="15_3m5n0"]
-[ext_resource type="Script" path="res://scripts/world/linked_portal.gd" id="16_wsqh1"]
-[ext_resource type="Script" path="res://scripts/world/laser_beam.gd" id="17_bb1xa"]
-[ext_resource type="PackedScene" path="res://scenes/world/spike_trap.tscn" id="18_hgypi"]
-[ext_resource type="Script" path="res://scripts/world/spike_trap.gd" id="19_7yu1f"]
-[ext_resource type="Script" path="res://scripts/world/electric_floor.gd" id="20_m0k43"]
-[ext_resource type="Script" path="res://scripts/enemies/flying_spawner.gd" id="21_b0355"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/patrol_drone.tscn" id="22_odnbb"]
-[ext_resource type="Script" path="res://scripts/enemies/patrol_drone.gd" id="23_tsxy5"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/turret_enemy.tscn" id="24_gno84"]
-[ext_resource type="Script" path="res://scripts/enemies/turret_enemy.gd" id="25_7hi8b"]
-[ext_resource type="PackedScene" path="res://scenes/world/saw_trap.tscn" id="26_ks035"]
-[ext_resource type="Script" path="res://scripts/world/saw_trap.gd" id="27_3uxg0"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/ranged_enemy.tscn" id="28_j4j7m"]
-[ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="29_edpp4"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/slug_enemy.tscn" id="30_y3dwu"]
-[ext_resource type="Script" path="res://scripts/enemies/slug_enemy.gd" id="31_222bl"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/spread_enemy.tscn" id="32_pfo8m"]
-[ext_resource type="Script" path="res://scripts/enemies/spread_enemy.gd" id="33_6kbys"]
-[ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="34_13jln"]
-[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="35_dh2p3"]
-[ext_resource type="PackedScene" path="res://scenes/world/fall_zone.tscn" id="36_p17j7"]
-[ext_resource type="Script" path="res://scripts/world/fall_zone.gd" id="37_7j0sn"]
+[ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1_es0fo"]
+[ext_resource type="Script" path="res://scripts/levels/level_one_extension.gd" id="2_wbiap"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_eswal"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="4_vp5da"]
+[ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="5_0ilf5"]
+[ext_resource type="PackedScene" path="res://scenes/world/exit_portal.tscn" id="6_mspuc"]
+[ext_resource type="Script" path="res://scripts/world/exit_portal.gd" id="7_w5yfu"]
+[ext_resource type="PackedScene" path="res://scenes/camera/horizontal_camera.tscn" id="8_vm5k6"]
+[ext_resource type="Script" path="res://scripts/camera/horizontal_camera.gd" id="9_mrpcn"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="10_s2l10"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_overlay.tscn" id="11_3m5n0"]
+[ext_resource type="Script" path="res://scripts/ui/pause_overlay.gd" id="12_wsqh1"]
+[ext_resource type="Script" path="res://scripts/decor/city_layer.gd" id="13_bb1xa"]
+[ext_resource type="PackedScene" path="res://scenes/world/platform.tscn" id="14_hgypi"]
+[ext_resource type="Script" path="res://scripts/world/platform.gd" id="15_7yu1f"]
+[ext_resource type="Script" path="res://scripts/world/linked_portal.gd" id="16_m0k43"]
+[ext_resource type="Script" path="res://scripts/world/laser_beam.gd" id="17_b0355"]
+[ext_resource type="PackedScene" path="res://scenes/world/spike_trap.tscn" id="18_odnbb"]
+[ext_resource type="Script" path="res://scripts/world/spike_trap.gd" id="19_tsxy5"]
+[ext_resource type="Script" path="res://scripts/world/electric_floor.gd" id="20_gno84"]
+[ext_resource type="Script" path="res://scripts/enemies/flying_spawner.gd" id="21_7hi8b"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/patrol_drone.tscn" id="22_ks035"]
+[ext_resource type="Script" path="res://scripts/enemies/patrol_drone.gd" id="23_3uxg0"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/turret_enemy.tscn" id="24_j4j7m"]
+[ext_resource type="Script" path="res://scripts/enemies/turret_enemy.gd" id="25_edpp4"]
+[ext_resource type="PackedScene" path="res://scenes/world/saw_trap.tscn" id="26_y3dwu"]
+[ext_resource type="Script" path="res://scripts/world/saw_trap.gd" id="27_222bl"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/chaser_enemy.tscn" id="28_pfo8m"]
+[ext_resource type="Script" path="res://scripts/enemies/chaser_enemy.gd" id="29_6kbys"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/tesla_enemy.tscn" id="30_13jln"]
+[ext_resource type="Script" path="res://scripts/enemies/tesla_enemy.gd" id="31_dh2p3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ranged_enemy.tscn" id="32_p17j7"]
+[ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="33_7j0sn"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/slug_enemy.tscn" id="34_m7o2p"]
+[ext_resource type="Script" path="res://scripts/enemies/slug_enemy.gd" id="35_kup5a"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spread_enemy.tscn" id="36_h3bat"]
+[ext_resource type="Script" path="res://scripts/enemies/spread_enemy.gd" id="37_pg0lk"]
+[ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="38_dbrch"]
+[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="39_a42lv"]
+[ext_resource type="PackedScene" path="res://scenes/world/fall_zone.tscn" id="40_ebl81"]
+[ext_resource type="Script" path="res://scripts/world/fall_zone.gd" id="41_j206s"]
 
-[sub_resource type="Gradient" id="Gradient_m7o2p"]
+[sub_resource type="Gradient" id="Gradient_0mwn0"]
 offsets = PackedFloat32Array(0, 0.55, 1)
 colors = PackedColorArray(0.101960786, 0.03137255, 0.047058824, 1, 0.26666668, 0.078431375, 0.10980392, 1, 0.54901963, 0.22745098, 0.22745098, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_kup5a"]
-gradient = SubResource("Gradient_m7o2p")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_k5au6"]
+gradient = SubResource("Gradient_0mwn0")
 width = 16
 height = 256
 fill_to = Vector2(0, 1)
 
-[node name="LevelThirtyfive" type="Node2D" unique_id=1518555343]
-script = ExtResource("1_y5j58")
+[node name="LevelThirtyfive" type="Node2D" unique_id=797863953]
+script = ExtResource("1_es0fo")
 level_variant = 35
 next_level_path = "res://scenes/levels/level_thirtysix.tscn"
 level_name = "NIVEL 7-5"
 baked = true
-route_points = PackedVector2Array(150, 616, 13450, 616)
-gold_medal_time = 34.0
-silver_medal_time = 42.5
+route_points = PackedVector2Array(150, 616, 15550, 616)
+gold_medal_time = 39.0
+silver_medal_time = 49.0
 metadata/start_point = Vector2(150, 610)
 
-[node name="Brightness" type="CanvasModulate" parent="." unique_id=1790624261]
+[node name="Brightness" type="CanvasModulate" parent="." unique_id=228904940]
 
-[node name="Background" type="ColorRect" parent="." unique_id=1101025274]
+[node name="Background" type="ColorRect" parent="." unique_id=1570717316]
 visible = false
 z_index = -20
 offset_right = 22400.0
@@ -69,861 +73,939 @@ offset_bottom = 720.0
 mouse_filter = 2
 color = Color(0.0705882, 0.105882, 0.156863, 1)
 
-[node name="BackgroundDecor" type="Parallax2D" parent="." unique_id=1649888360]
+[node name="BackgroundDecor" type="Parallax2D" parent="." unique_id=1552449168]
 visible = false
 z_index = -16
 scroll_scale = Vector2(0.3, 1)
 screen_offset = Vector2(353.0323, 36)
 
-[node name="Hill1" type="Polygon2D" parent="BackgroundDecor" unique_id=1503133066]
+[node name="Hill1" type="Polygon2D" parent="BackgroundDecor" unique_id=1128922720]
 position = Vector2(250, 640)
 color = Color(0.0862745, 0.145098, 0.2, 1)
 polygon = PackedVector2Array(-250, 0, 0, -170, 250, 0)
 
-[node name="Hill2" type="Polygon2D" parent="BackgroundDecor" unique_id=599547909]
+[node name="Hill2" type="Polygon2D" parent="BackgroundDecor" unique_id=318737828]
 position = Vector2(760, 640)
 color = Color(0.101961, 0.168627, 0.227451, 1)
 polygon = PackedVector2Array(-300, 0, -40, -135, 210, 0)
 
-[node name="Hill3" type="Polygon2D" parent="BackgroundDecor" unique_id=1033129012]
+[node name="Hill3" type="Polygon2D" parent="BackgroundDecor" unique_id=279675534]
 position = Vector2(1500, 640)
 color = Color(0.0862745, 0.145098, 0.2, 1)
 polygon = PackedVector2Array(-420, 0, -120, -205, 190, 0)
 
-[node name="Hill4" type="Polygon2D" parent="BackgroundDecor" unique_id=561259039]
+[node name="Hill4" type="Polygon2D" parent="BackgroundDecor" unique_id=196537622]
 position = Vector2(2230, 640)
 color = Color(0.101961, 0.168627, 0.227451, 1)
 polygon = PackedVector2Array(-320, 0, 0, -160, 300, 0)
 
-[node name="Hill5" type="Polygon2D" parent="BackgroundDecor" unique_id=640997721]
+[node name="Hill5" type="Polygon2D" parent="BackgroundDecor" unique_id=1624863533]
 position = Vector2(3150, 640)
 color = Color(0.0862745, 0.145098, 0.2, 1)
 polygon = PackedVector2Array(-250, 0, 0, -170, 250, 0)
 
-[node name="Hill6" type="Polygon2D" parent="BackgroundDecor" unique_id=1325601045]
+[node name="Hill6" type="Polygon2D" parent="BackgroundDecor" unique_id=1422215681]
 position = Vector2(3660, 640)
 color = Color(0.101961, 0.168627, 0.227451, 1)
 polygon = PackedVector2Array(-300, 0, -40, -135, 210, 0)
 
-[node name="Hill7" type="Polygon2D" parent="BackgroundDecor" unique_id=256009680]
+[node name="Hill7" type="Polygon2D" parent="BackgroundDecor" unique_id=240844969]
 position = Vector2(4400, 640)
 color = Color(0.0862745, 0.145098, 0.2, 1)
 polygon = PackedVector2Array(-420, 0, -120, -205, 190, 0)
 
-[node name="Hill8" type="Polygon2D" parent="BackgroundDecor" unique_id=323143808]
+[node name="Hill8" type="Polygon2D" parent="BackgroundDecor" unique_id=1849536961]
 position = Vector2(5030, 640)
 color = Color(0.101961, 0.168627, 0.227451, 1)
 polygon = PackedVector2Array(-320, 0, 0, -160, 300, 0)
 
-[node name="Hill9" type="Polygon2D" parent="BackgroundDecor" unique_id=1681982248]
+[node name="Hill9" type="Polygon2D" parent="BackgroundDecor" unique_id=1116367213]
 position = Vector2(6050, 640)
 color = Color(0.0862745, 0.145098, 0.2, 1)
 polygon = PackedVector2Array(-250, 0, 0, -170, 250, 0)
 
-[node name="Hill10" type="Polygon2D" parent="BackgroundDecor" unique_id=305213689]
+[node name="Hill10" type="Polygon2D" parent="BackgroundDecor" unique_id=160772469]
 position = Vector2(6560, 640)
 color = Color(0.101961, 0.168627, 0.227451, 1)
 polygon = PackedVector2Array(-300, 0, -40, -135, 210, 0)
 
-[node name="Hill11" type="Polygon2D" parent="BackgroundDecor" unique_id=1520512711]
+[node name="Hill11" type="Polygon2D" parent="BackgroundDecor" unique_id=326528169]
 position = Vector2(7300, 640)
 color = Color(0.0862745, 0.145098, 0.2, 1)
 polygon = PackedVector2Array(-420, 0, -120, -205, 190, 0)
 
-[node name="Hill12" type="Polygon2D" parent="BackgroundDecor" unique_id=1158125371]
+[node name="Hill12" type="Polygon2D" parent="BackgroundDecor" unique_id=972552064]
 position = Vector2(7930, 640)
 color = Color(0.101961, 0.168627, 0.227451, 1)
 polygon = PackedVector2Array(-320, 0, 0, -160, 300, 0)
 
-[node name="LevelOneExtension" type="Node2D" parent="." unique_id=1184718405]
-script = ExtResource("2_4ygw7")
+[node name="LevelOneExtension" type="Node2D" parent="." unique_id=217057189]
+script = ExtResource("2_wbiap")
 
-[node name="Platforms" type="Node2D" parent="." unique_id=1593838469]
+[node name="Platforms" type="Node2D" parent="." unique_id=1635915988]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1156126715 groups=["player"] instance=ExtResource("3_x2n12")]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=949666140 groups=["player"] instance=ExtResource("3_eswal")]
 position = Vector2(150, 610)
 collision_layer = 2
 collision_mask = 5
 floor_snap_length = 6.0
-script = ExtResource("4_ho60b")
-stats = ExtResource("5_es0fo")
+script = ExtResource("4_vp5da")
+stats = ExtResource("5_0ilf5")
 one_hit = true
 
-[node name="ExitPortal" type="Area2D" parent="." unique_id=1314294234 instance=ExtResource("6_wbiap")]
+[node name="ExitPortal" type="Area2D" parent="." unique_id=1228139368 instance=ExtResource("6_mspuc")]
 z_index = -1
-position = Vector2(13450, 580)
+position = Vector2(15550, 580)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("7_eswal")
+script = ExtResource("7_w5yfu")
 
-[node name="Camera" type="Camera2D" parent="." unique_id=1176689374 groups=["camera"] instance=ExtResource("8_vp5da")]
+[node name="Camera" type="Camera2D" parent="." unique_id=1840636206 groups=["camera"] instance=ExtResource("8_vm5k6")]
 position = Vector2(150, 360)
 zoom = Vector2(0.62, 0.62)
 limit_left = 0
 limit_top = 0
-limit_right = 13700
+limit_right = 15800
 limit_bottom = 720
 limit_smoothed = true
-script = ExtResource("9_0ilf5")
+script = ExtResource("9_mrpcn")
 target_path = NodePath("../Player")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1913398666 instance=ExtResource("10_mspuc")]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1913398666 instance=ExtResource("10_s2l10")]
 layer = 10
 
-[node name="PauseOverlay" type="CanvasLayer" parent="." unique_id=1357568509 instance=ExtResource("11_w5yfu")]
+[node name="PauseOverlay" type="CanvasLayer" parent="." unique_id=414408146 instance=ExtResource("11_3m5n0")]
 process_mode = 3
 layer = 20
 visible = false
-script = ExtResource("12_vm5k6")
+script = ExtResource("12_wsqh1")
 
-[node name="LevelThirtyfiveGenerated" type="Node2D" parent="." unique_id=384875266]
+[node name="LevelThirtyfiveGenerated" type="Node2D" parent="." unique_id=418997686]
 
-[node name="SkyBackdrop" type="TextureRect" parent="LevelThirtyfiveGenerated" unique_id=19108033]
+[node name="SkyBackdrop" type="TextureRect" parent="LevelThirtyfiveGenerated" unique_id=47900736]
 z_index = -30
 offset_left = -300.0
 offset_top = -300.0
-offset_right = 14000.0
+offset_right = 16100.0
 offset_bottom = 1100.0
 mouse_filter = 2
-texture = SubResource("GradientTexture2D_kup5a")
+texture = SubResource("GradientTexture2D_k5au6")
 
-[node name="DecorCloud" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=402740334]
+[node name="DecorCloud" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=848494876]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(-160, -210)
 scale = Vector2(0.8, 0.8)
 
-[node name="Polygon2D_1" type="Polygon2D" parent="LevelThirtyfiveGenerated/DecorCloud" unique_id=1962553744]
+[node name="Polygon2D_1" type="Polygon2D" parent="LevelThirtyfiveGenerated/DecorCloud" unique_id=1947702160]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_2" type="Polygon2D" parent="LevelThirtyfiveGenerated/DecorCloud" unique_id=1429300573]
+[node name="Polygon2D_2" type="Polygon2D" parent="LevelThirtyfiveGenerated/DecorCloud" unique_id=351329211]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_3" type="Polygon2D" parent="LevelThirtyfiveGenerated/DecorCloud" unique_id=1086975416]
+[node name="Polygon2D_3" type="Polygon2D" parent="LevelThirtyfiveGenerated/DecorCloud" unique_id=1961978401]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_4" type="Polygon2D" parent="LevelThirtyfiveGenerated/DecorCloud" unique_id=1098755403]
+[node name="Polygon2D_4" type="Polygon2D" parent="LevelThirtyfiveGenerated/DecorCloud" unique_id=1761574220]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_5" type="Polygon2D" parent="LevelThirtyfiveGenerated/DecorCloud" unique_id=1556010532]
+[node name="Polygon2D_5" type="Polygon2D" parent="LevelThirtyfiveGenerated/DecorCloud" unique_id=1364432369]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_6" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=349282572]
+[node name="Node2D_6" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=205471128]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(573, 331)
 scale = Vector2(1.05, 1.05)
 
-[node name="Polygon2D_7" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_6" unique_id=239833822]
+[node name="Polygon2D_7" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_6" unique_id=816242052]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_8" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_6" unique_id=338170219]
+[node name="Polygon2D_8" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_6" unique_id=397169751]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_9" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_6" unique_id=1488740613]
+[node name="Polygon2D_9" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_6" unique_id=1901816836]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_10" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_6" unique_id=695714960]
+[node name="Polygon2D_10" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_6" unique_id=1919452540]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_11" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_6" unique_id=849250845]
+[node name="Polygon2D_11" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_6" unique_id=172171431]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_12" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=17258655]
+[node name="Node2D_12" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=283548577]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(1306, 872)
 scale = Vector2(1.3, 1.3)
 
-[node name="Polygon2D_13" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_12" unique_id=1619859466]
+[node name="Polygon2D_13" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_12" unique_id=1088825647]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_14" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_12" unique_id=420330242]
+[node name="Polygon2D_14" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_12" unique_id=1899760827]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_15" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_12" unique_id=1971988921]
+[node name="Polygon2D_15" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_12" unique_id=879719284]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_16" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_12" unique_id=1497012206]
+[node name="Polygon2D_16" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_12" unique_id=1514894269]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_17" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_12" unique_id=1799529699]
+[node name="Polygon2D_17" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_12" unique_id=79083130]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_18" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1238548278]
+[node name="Node2D_18" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=779895618]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(2039, 13)
 scale = Vector2(1.55, 1.55)
 
-[node name="Polygon2D_19" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_18" unique_id=409334153]
+[node name="Polygon2D_19" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_18" unique_id=1974136705]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_20" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_18" unique_id=140148647]
+[node name="Polygon2D_20" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_18" unique_id=1155584074]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_21" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_18" unique_id=627151529]
+[node name="Polygon2D_21" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_18" unique_id=1169960300]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_22" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_18" unique_id=1288463965]
+[node name="Polygon2D_22" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_18" unique_id=361581125]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_23" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_18" unique_id=1683163382]
+[node name="Polygon2D_23" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_18" unique_id=1647939085]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_24" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=847240564]
+[node name="Node2D_24" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1704973754]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(2772, 554)
 scale = Vector2(0.8, 0.8)
 
-[node name="Polygon2D_25" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_24" unique_id=252316009]
+[node name="Polygon2D_25" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_24" unique_id=1441411351]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_26" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_24" unique_id=358648272]
+[node name="Polygon2D_26" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_24" unique_id=409166590]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_27" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_24" unique_id=69872695]
+[node name="Polygon2D_27" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_24" unique_id=1240806567]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_28" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_24" unique_id=529872513]
+[node name="Polygon2D_28" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_24" unique_id=766483782]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_29" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_24" unique_id=763586156]
+[node name="Polygon2D_29" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_24" unique_id=1962375128]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_30" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=2117980619]
+[node name="Node2D_30" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=366025637]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(3505, 1095)
 scale = Vector2(1.05, 1.05)
 
-[node name="Polygon2D_31" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_30" unique_id=1640336294]
+[node name="Polygon2D_31" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_30" unique_id=1432272402]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_32" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_30" unique_id=1698594499]
+[node name="Polygon2D_32" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_30" unique_id=434713441]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_33" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_30" unique_id=1972693177]
+[node name="Polygon2D_33" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_30" unique_id=618508322]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_34" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_30" unique_id=906457187]
+[node name="Polygon2D_34" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_30" unique_id=1210392708]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_35" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_30" unique_id=2099394225]
+[node name="Polygon2D_35" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_30" unique_id=1615134320]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_36" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=592201613]
+[node name="Node2D_36" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1503807681]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(4238, 236)
 scale = Vector2(1.3, 1.3)
 
-[node name="Polygon2D_37" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_36" unique_id=1696869154]
+[node name="Polygon2D_37" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_36" unique_id=113537423]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_38" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_36" unique_id=1508132732]
+[node name="Polygon2D_38" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_36" unique_id=593193165]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_39" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_36" unique_id=1500827798]
+[node name="Polygon2D_39" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_36" unique_id=2079679855]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_40" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_36" unique_id=1329741824]
+[node name="Polygon2D_40" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_36" unique_id=340077344]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_41" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_36" unique_id=1208947466]
+[node name="Polygon2D_41" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_36" unique_id=661452134]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_42" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=724740003]
+[node name="Node2D_42" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1968075349]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(4971, 777)
 scale = Vector2(1.55, 1.55)
 
-[node name="Polygon2D_43" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_42" unique_id=1856475422]
+[node name="Polygon2D_43" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_42" unique_id=183457169]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_44" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_42" unique_id=193328477]
+[node name="Polygon2D_44" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_42" unique_id=1417770844]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_45" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_42" unique_id=861122975]
+[node name="Polygon2D_45" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_42" unique_id=645271432]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_46" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_42" unique_id=1136753118]
+[node name="Polygon2D_46" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_42" unique_id=774779384]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_47" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_42" unique_id=810732483]
+[node name="Polygon2D_47" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_42" unique_id=258826264]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_48" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1712428418]
+[node name="Node2D_48" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=2003844286]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(5704, -82)
 scale = Vector2(0.8, 0.8)
 
-[node name="Polygon2D_49" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_48" unique_id=2112223058]
+[node name="Polygon2D_49" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_48" unique_id=86970353]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_50" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_48" unique_id=601822110]
+[node name="Polygon2D_50" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_48" unique_id=1643639853]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_51" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_48" unique_id=1243463479]
+[node name="Polygon2D_51" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_48" unique_id=542481243]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_52" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_48" unique_id=2134358707]
+[node name="Polygon2D_52" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_48" unique_id=415367854]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_53" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_48" unique_id=1391395651]
+[node name="Polygon2D_53" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_48" unique_id=1897808725]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_54" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1388251639]
+[node name="Node2D_54" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=2141320454]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(6437, 459)
 scale = Vector2(1.05, 1.05)
 
-[node name="Polygon2D_55" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_54" unique_id=1875924158]
+[node name="Polygon2D_55" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_54" unique_id=91079034]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_56" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_54" unique_id=780550914]
+[node name="Polygon2D_56" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_54" unique_id=1425358309]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_57" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_54" unique_id=1082778752]
+[node name="Polygon2D_57" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_54" unique_id=1061847011]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_58" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_54" unique_id=1963318166]
+[node name="Polygon2D_58" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_54" unique_id=1940678962]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_59" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_54" unique_id=965454093]
+[node name="Polygon2D_59" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_54" unique_id=188635816]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_60" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1769847304]
+[node name="Node2D_60" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=822425756]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(7170, 1000)
 scale = Vector2(1.3, 1.3)
 
-[node name="Polygon2D_61" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_60" unique_id=680930836]
+[node name="Polygon2D_61" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_60" unique_id=392622299]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_62" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_60" unique_id=667224104]
+[node name="Polygon2D_62" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_60" unique_id=738093793]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_63" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_60" unique_id=649849234]
+[node name="Polygon2D_63" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_60" unique_id=1609139149]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_64" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_60" unique_id=1769540909]
+[node name="Polygon2D_64" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_60" unique_id=1940526629]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_65" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_60" unique_id=1660055729]
+[node name="Polygon2D_65" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_60" unique_id=625887769]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_66" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=341746311]
+[node name="Node2D_66" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1010724539]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(7903, 141)
 scale = Vector2(1.55, 1.55)
 
-[node name="Polygon2D_67" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_66" unique_id=2090371907]
+[node name="Polygon2D_67" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_66" unique_id=1608933285]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_68" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_66" unique_id=223746857]
+[node name="Polygon2D_68" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_66" unique_id=1375528353]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_69" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_66" unique_id=789912313]
+[node name="Polygon2D_69" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_66" unique_id=784111610]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_70" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_66" unique_id=30125262]
+[node name="Polygon2D_70" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_66" unique_id=1759423971]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_71" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_66" unique_id=1699724584]
+[node name="Polygon2D_71" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_66" unique_id=1269809253]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_72" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1901277474]
+[node name="Node2D_72" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1266950250]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(8636, 682)
 scale = Vector2(0.8, 0.8)
 
-[node name="Polygon2D_73" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_72" unique_id=1555475389]
+[node name="Polygon2D_73" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_72" unique_id=1984177800]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_74" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_72" unique_id=1748106276]
+[node name="Polygon2D_74" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_72" unique_id=1503686902]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_75" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_72" unique_id=1486904971]
+[node name="Polygon2D_75" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_72" unique_id=1625527996]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_76" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_72" unique_id=717347390]
+[node name="Polygon2D_76" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_72" unique_id=1284500195]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_77" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_72" unique_id=1486702307]
+[node name="Polygon2D_77" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_72" unique_id=669919714]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_78" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1151435905]
+[node name="Node2D_78" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=279197108]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(9369, -177)
 scale = Vector2(1.05, 1.05)
 
-[node name="Polygon2D_79" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_78" unique_id=246125119]
+[node name="Polygon2D_79" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_78" unique_id=1992344769]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_80" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_78" unique_id=1730507058]
+[node name="Polygon2D_80" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_78" unique_id=235001547]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_81" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_78" unique_id=1300125283]
+[node name="Polygon2D_81" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_78" unique_id=1793720523]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_82" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_78" unique_id=454239536]
+[node name="Polygon2D_82" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_78" unique_id=696754451]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_83" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_78" unique_id=1594141581]
+[node name="Polygon2D_83" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_78" unique_id=1598536709]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_84" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=37009581]
+[node name="Node2D_84" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=624419637]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(10102, 364)
 scale = Vector2(1.3, 1.3)
 
-[node name="Polygon2D_85" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_84" unique_id=1533901267]
+[node name="Polygon2D_85" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_84" unique_id=862703135]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_86" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_84" unique_id=1557767646]
+[node name="Polygon2D_86" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_84" unique_id=1143190447]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_87" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_84" unique_id=989340054]
+[node name="Polygon2D_87" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_84" unique_id=801570915]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_88" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_84" unique_id=705645145]
+[node name="Polygon2D_88" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_84" unique_id=1391133348]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_89" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_84" unique_id=190589027]
+[node name="Polygon2D_89" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_84" unique_id=786996410]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_90" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=737247625]
+[node name="Node2D_90" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1659067227]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(10835, 905)
 scale = Vector2(1.55, 1.55)
 
-[node name="Polygon2D_91" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_90" unique_id=712932728]
+[node name="Polygon2D_91" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_90" unique_id=10976978]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_92" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_90" unique_id=381996261]
+[node name="Polygon2D_92" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_90" unique_id=1775158842]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_93" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_90" unique_id=114452154]
+[node name="Polygon2D_93" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_90" unique_id=1621671880]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_94" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_90" unique_id=1301161265]
+[node name="Polygon2D_94" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_90" unique_id=104381049]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_95" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_90" unique_id=1261421880]
+[node name="Polygon2D_95" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_90" unique_id=2137316443]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_96" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=2090267377]
+[node name="Node2D_96" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=171922490]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(11568, 46)
 scale = Vector2(0.8, 0.8)
 
-[node name="Polygon2D_97" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_96" unique_id=341250154]
+[node name="Polygon2D_97" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_96" unique_id=1962442022]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_98" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_96" unique_id=741233326]
+[node name="Polygon2D_98" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_96" unique_id=1163735902]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_99" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_96" unique_id=1256476496]
+[node name="Polygon2D_99" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_96" unique_id=900174982]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_100" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_96" unique_id=1577762684]
+[node name="Polygon2D_100" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_96" unique_id=277756699]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_101" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_96" unique_id=965531097]
+[node name="Polygon2D_101" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_96" unique_id=584838581]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_102" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=687224480]
+[node name="Node2D_102" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=24455764]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(12301, 587)
 scale = Vector2(1.05, 1.05)
 
-[node name="Polygon2D_103" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_102" unique_id=1752127752]
+[node name="Polygon2D_103" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_102" unique_id=710565745]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_104" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_102" unique_id=1406595413]
+[node name="Polygon2D_104" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_102" unique_id=1493933627]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_105" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_102" unique_id=1599715807]
+[node name="Polygon2D_105" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_102" unique_id=807344015]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_106" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_102" unique_id=840999599]
+[node name="Polygon2D_106" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_102" unique_id=707066951]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_107" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_102" unique_id=302081770]
+[node name="Polygon2D_107" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_102" unique_id=1436526592]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_108" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=416605059]
+[node name="Node2D_108" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=716187408]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(13034, -272)
 scale = Vector2(1.3, 1.3)
 
-[node name="Polygon2D_109" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_108" unique_id=782605108]
+[node name="Polygon2D_109" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_108" unique_id=360072876]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_110" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_108" unique_id=2140734200]
+[node name="Polygon2D_110" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_108" unique_id=1711223210]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_111" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_108" unique_id=994609594]
+[node name="Polygon2D_111" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_108" unique_id=1012243715]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_112" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_108" unique_id=196214342]
+[node name="Polygon2D_112" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_108" unique_id=80830024]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_113" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_108" unique_id=690425430]
+[node name="Polygon2D_113" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_108" unique_id=130677285]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_114" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=406621134]
+[node name="Node2D_114" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=14921812]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
 position = Vector2(13767, 269)
 scale = Vector2(1.55, 1.55)
 
-[node name="Polygon2D_115" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_114" unique_id=168045465]
+[node name="Polygon2D_115" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_114" unique_id=1279443099]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_116" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_114" unique_id=1598381162]
+[node name="Polygon2D_116" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_114" unique_id=1919423232]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_117" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_114" unique_id=1416128185]
+[node name="Polygon2D_117" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_114" unique_id=1306106905]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_118" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_114" unique_id=823892403]
+[node name="Polygon2D_118" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_114" unique_id=933875322]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_119" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_114" unique_id=1276880549]
+[node name="Polygon2D_119" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_114" unique_id=1575494411]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_120" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1026335426]
+[node name="Node2D_120" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=596035673]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
-position = Vector2(200, 810)
+position = Vector2(14500, 810)
 scale = Vector2(0.8, 0.8)
 
-[node name="Polygon2D_121" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_120" unique_id=858099326]
+[node name="Polygon2D_121" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_120" unique_id=1590225309]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_122" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_120" unique_id=1058608492]
+[node name="Polygon2D_122" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_120" unique_id=62782389]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_123" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_120" unique_id=1389468146]
+[node name="Polygon2D_123" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_120" unique_id=1488624260]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_124" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_120" unique_id=659121322]
+[node name="Polygon2D_124" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_120" unique_id=214285564]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_125" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_120" unique_id=323698976]
+[node name="Polygon2D_125" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_120" unique_id=1119963909]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_126" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=884989111]
+[node name="Node2D_126" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1224564045]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
-position = Vector2(933, -49)
+position = Vector2(15233, -49)
 scale = Vector2(1.05, 1.05)
 
-[node name="Polygon2D_127" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_126" unique_id=19768081]
+[node name="Polygon2D_127" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_126" unique_id=1670443785]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_128" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_126" unique_id=128085031]
+[node name="Polygon2D_128" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_126" unique_id=1043169414]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_129" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_126" unique_id=1338642138]
+[node name="Polygon2D_129" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_126" unique_id=879754011]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_130" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_126" unique_id=1257064790]
+[node name="Polygon2D_130" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_126" unique_id=1029388641]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_131" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_126" unique_id=1304458818]
+[node name="Polygon2D_131" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_126" unique_id=708880114]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_132" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=657705859]
+[node name="Node2D_132" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1743212380]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
-position = Vector2(1666, 492)
+position = Vector2(15966, 492)
 scale = Vector2(1.3, 1.3)
 
-[node name="Polygon2D_133" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_132" unique_id=300748886]
+[node name="Polygon2D_133" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_132" unique_id=1238819414]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_134" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_132" unique_id=1995098730]
+[node name="Polygon2D_134" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_132" unique_id=2100129198]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_135" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_132" unique_id=1952811067]
+[node name="Polygon2D_135" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_132" unique_id=2059870974]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_136" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_132" unique_id=5167327]
+[node name="Polygon2D_136" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_132" unique_id=321340806]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_137" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_132" unique_id=105578421]
+[node name="Polygon2D_137" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_132" unique_id=631615828]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_138" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=2094863934]
+[node name="Node2D_138" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=955829564]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
-position = Vector2(2399, 1033)
+position = Vector2(299, 1033)
 scale = Vector2(1.55, 1.55)
 
-[node name="Polygon2D_139" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_138" unique_id=1300638696]
+[node name="Polygon2D_139" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_138" unique_id=1437605108]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_140" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_138" unique_id=871141900]
+[node name="Polygon2D_140" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_138" unique_id=344247467]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_141" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_138" unique_id=1981802711]
+[node name="Polygon2D_141" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_138" unique_id=1519690116]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_142" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_138" unique_id=940651041]
+[node name="Polygon2D_142" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_138" unique_id=456320031]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_143" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_138" unique_id=2104765480]
+[node name="Polygon2D_143" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_138" unique_id=606490471]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_144" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1950274670]
+[node name="Node2D_144" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1356564856]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
-position = Vector2(3132, 174)
+position = Vector2(1032, 174)
 scale = Vector2(0.8, 0.8)
 
-[node name="Polygon2D_145" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_144" unique_id=1873543180]
+[node name="Polygon2D_145" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_144" unique_id=1964703276]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_146" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_144" unique_id=1835059521]
+[node name="Polygon2D_146" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_144" unique_id=920841487]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_147" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_144" unique_id=551517200]
+[node name="Polygon2D_147" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_144" unique_id=1396807726]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_148" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_144" unique_id=1501907831]
+[node name="Polygon2D_148" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_144" unique_id=805756087]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_149" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_144" unique_id=1045623877]
+[node name="Polygon2D_149" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_144" unique_id=729080038]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_150" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=158390953]
+[node name="Node2D_150" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1453332967]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
-position = Vector2(3865, 715)
+position = Vector2(1765, 715)
 scale = Vector2(1.05, 1.05)
 
-[node name="Polygon2D_151" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_150" unique_id=128453499]
+[node name="Polygon2D_151" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_150" unique_id=1868966148]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_152" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_150" unique_id=1315612089]
+[node name="Polygon2D_152" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_150" unique_id=1516992233]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_153" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_150" unique_id=1805442351]
+[node name="Polygon2D_153" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_150" unique_id=136096690]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_154" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_150" unique_id=932131822]
+[node name="Polygon2D_154" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_150" unique_id=2084977478]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_155" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_150" unique_id=1741650158]
+[node name="Polygon2D_155" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_150" unique_id=1808674927]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_156" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=42168488]
+[node name="Node2D_156" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=291776120]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
-position = Vector2(4598, -144)
+position = Vector2(2498, -144)
 scale = Vector2(1.3, 1.3)
 
-[node name="Polygon2D_157" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_156" unique_id=1561378146]
+[node name="Polygon2D_157" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_156" unique_id=523626904]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_158" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_156" unique_id=1740433720]
+[node name="Polygon2D_158" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_156" unique_id=2058329889]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_159" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_156" unique_id=305338979]
+[node name="Polygon2D_159" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_156" unique_id=869951949]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_160" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_156" unique_id=574167004]
+[node name="Polygon2D_160" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_156" unique_id=1402324284]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_161" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_156" unique_id=693080636]
+[node name="Polygon2D_161" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_156" unique_id=1934358459]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Node2D_162" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=913773415]
+[node name="Node2D_162" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=685409955]
 modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
 z_index = -20
-position = Vector2(5331, 397)
+position = Vector2(3231, 397)
 scale = Vector2(1.55, 1.55)
 
-[node name="Polygon2D_163" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_162" unique_id=1231297082]
+[node name="Polygon2D_163" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_162" unique_id=1875661027]
 position = Vector2(-60, 10)
 polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
 
-[node name="Polygon2D_164" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_162" unique_id=1770130296]
+[node name="Polygon2D_164" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_162" unique_id=1194814541]
 position = Vector2(-20, -10)
 polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
 
-[node name="Polygon2D_165" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_162" unique_id=1622452060]
+[node name="Polygon2D_165" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_162" unique_id=110608320]
 position = Vector2(30, -4)
 polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
 
-[node name="Polygon2D_166" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_162" unique_id=1636045215]
+[node name="Polygon2D_166" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_162" unique_id=400841999]
 position = Vector2(66, 12)
 polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
 
-[node name="Polygon2D_167" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_162" unique_id=1761010069]
+[node name="Polygon2D_167" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_162" unique_id=2131221325]
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="CityFarParallax" type="Parallax2D" parent="LevelThirtyfiveGenerated" unique_id=1388511936]
+[node name="Node2D_168" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1497694577]
+modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
+z_index = -20
+position = Vector2(3964, 938)
+scale = Vector2(0.8, 0.8)
+
+[node name="Polygon2D_169" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_168" unique_id=1334058021]
+position = Vector2(-60, 10)
+polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
+
+[node name="Polygon2D_170" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_168" unique_id=190582882]
+position = Vector2(-20, -10)
+polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
+
+[node name="Polygon2D_171" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_168" unique_id=1223846132]
+position = Vector2(30, -4)
+polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
+
+[node name="Polygon2D_172" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_168" unique_id=1851692287]
+position = Vector2(66, 12)
+polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
+
+[node name="Polygon2D_173" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_168" unique_id=1917331684]
+position = Vector2(0, 14)
+polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
+
+[node name="Node2D_174" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=670641533]
+modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
+z_index = -20
+position = Vector2(4697, 79)
+scale = Vector2(1.05, 1.05)
+
+[node name="Polygon2D_175" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_174" unique_id=356190501]
+position = Vector2(-60, 10)
+polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
+
+[node name="Polygon2D_176" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_174" unique_id=1812534137]
+position = Vector2(-20, -10)
+polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
+
+[node name="Polygon2D_177" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_174" unique_id=1055151361]
+position = Vector2(30, -4)
+polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
+
+[node name="Polygon2D_178" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_174" unique_id=1065408435]
+position = Vector2(66, 12)
+polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
+
+[node name="Polygon2D_179" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_174" unique_id=281676487]
+position = Vector2(0, 14)
+polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
+
+[node name="Node2D_180" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1889811847]
+modulate = Color(0.47843137, 0.22745098, 0.26666668, 0.85)
+z_index = -20
+position = Vector2(5430, 620)
+scale = Vector2(1.3, 1.3)
+
+[node name="Polygon2D_181" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_180" unique_id=1156573738]
+position = Vector2(-60, 10)
+polygon = PackedVector2Array(28, 0, 25.227127, 12.148746, 17.457714, 21.891281, 6.2305875, 27.297981, -6.2305865, 27.297981, -17.457714, 21.891281, -25.227127, 12.1487465, -28, -2.4478377e-06, -25.227127, -12.148746, -17.45771, -21.891285, -6.230588, -27.297981, 6.230589, -27.297981, 17.45771, -21.891285, 25.227127, -12.148746)
+
+[node name="Polygon2D_182" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_180" unique_id=40164503]
+position = Vector2(-20, -10)
+polygon = PackedVector2Array(38, 0, 34.236816, 16.487583, 23.692612, 29.709597, 8.455797, 37.04726, -8.455796, 37.04726, -23.692612, 29.709597, -34.236816, 16.487585, -38, -3.3220656e-06, -34.236816, -16.487583, -23.692606, -29.709602, -8.455798, -37.04726, 8.455799, -37.04726, 23.692608, -29.709602, 34.236816, -16.487583)
+
+[node name="Polygon2D_183" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_180" unique_id=677898149]
+position = Vector2(30, -4)
+polygon = PackedVector2Array(34, 0, 30.63294, 14.752048, 21.198652, 26.582272, 7.5657134, 33.14755, -7.565712, 33.14755, -21.198652, 26.582272, -30.63294, 14.752049, -34, -2.9723744e-06, -30.63294, -14.752048, -21.198647, -26.582275, -7.5657144, -33.14755, 7.5657153, -33.14755, 21.198648, -26.582275, 30.63294, -14.752048)
+
+[node name="Polygon2D_184" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_180" unique_id=832101058]
+position = Vector2(66, 12)
+polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.7855453, 25.348125, -5.7855444, 25.348125, -16.210735, 20.32762, -23.42519, 11.280979, -26, -2.272992e-06, -23.42519, -11.280977, -16.21073, -20.327621, -5.7855463, -25.348125, 5.785547, -25.348125, 16.210732, -20.327621, 23.42519, -11.280977)
+
+[node name="Polygon2D_185" type="Polygon2D" parent="LevelThirtyfiveGenerated/Node2D_180" unique_id=520892362]
+position = Vector2(0, 14)
+polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
+
+[node name="CityFarParallax" type="Parallax2D" parent="LevelThirtyfiveGenerated" unique_id=1601926170]
 z_index = -16
 scroll_scale = Vector2(0.12, 1)
 repeat_size = Vector2(2400, 0)
 repeat_times = 4
 screen_offset = Vector2(353.0323, 36)
 
-[node name="CityFar" type="Node2D" parent="LevelThirtyfiveGenerated/CityFarParallax" unique_id=732988998]
-script = ExtResource("13_mrpcn")
+[node name="CityFar" type="Node2D" parent="LevelThirtyfiveGenerated/CityFarParallax" unique_id=482893331]
+script = ExtResource("13_bb1xa")
 pattern_width = 2400.0
 min_height = 380.0
 max_height = 560.0
@@ -935,15 +1017,15 @@ lit_chance = 0.0
 with_windows = false
 seed_value = 131
 
-[node name="CityMidParallax" type="Parallax2D" parent="LevelThirtyfiveGenerated" unique_id=1808113138]
+[node name="CityMidParallax" type="Parallax2D" parent="LevelThirtyfiveGenerated" unique_id=184768051]
 z_index = -14
 scroll_scale = Vector2(0.28, 1)
 repeat_size = Vector2(2400, 0)
 repeat_times = 4
 screen_offset = Vector2(353.0323, 36)
 
-[node name="CityMid" type="Node2D" parent="LevelThirtyfiveGenerated/CityMidParallax" unique_id=1987455349]
-script = ExtResource("13_mrpcn")
+[node name="CityMid" type="Node2D" parent="LevelThirtyfiveGenerated/CityMidParallax" unique_id=683571607]
+script = ExtResource("13_bb1xa")
 pattern_width = 2400.0
 min_height = 260.0
 max_height = 460.0
@@ -954,172 +1036,172 @@ floor_line_color = Color(0.13764706, 0.050980393, 0.06882353, 1)
 lit_chance = 0.18
 seed_value = 143
 
-[node name="DecorPipe" type="Line2D" parent="LevelThirtyfiveGenerated" unique_id=1050825750]
+[node name="DecorPipe" type="Line2D" parent="LevelThirtyfiveGenerated" unique_id=828408288]
 z_index = -11
-points = PackedVector2Array(-200, 90, 13900, 90)
+points = PackedVector2Array(-200, 90, 16000, 90)
 width = 16.0
 default_color = Color(0.2, 0.38, 0.45, 0.8)
 
-[node name="Core0Wall" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=1607049395 instance=ExtResource("14_s2l10")]
+[node name="Core0Wall" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=2036862137 instance=ExtResource("14_hgypi")]
 position = Vector2(1750, 410)
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_3m5n0")
+script = ExtResource("15_7yu1f")
 platform_size = Vector2(60, 460)
 platform_color = Color(0.3372549, 0.41960785, 0.47843137, 1)
 
-[node name="Core0PortalA" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1674961767]
+[node name="Core0PortalA" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1618757206]
 position = Vector2(1610, 598)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_wsqh1")
+script = ExtResource("16_m0k43")
 link_id = "Core0"
 exit_offset = Vector2(-70, 0)
 
-[node name="Core0PortalB" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1847260638]
+[node name="Core0PortalB" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1644658997]
 position = Vector2(1890, 598)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_wsqh1")
+script = ExtResource("16_m0k43")
 link_id = "Core0"
 exit_offset = Vector2(70, 0)
 ring_color = Color(1, 0.65, 0.3, 1)
 
-[node name="Core0WallLaser" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=2085784005]
+[node name="Core0WallLaser" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=66432611]
 z_index = 2
 position = Vector2(2180, 100)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 540.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 0.4
 
-[node name="SpikeTrap" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=100634301 groups=["spikes", "traps"] instance=ExtResource("18_hgypi")]
+[node name="SpikeTrap" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=239614545 groups=["spikes", "traps"] instance=ExtResource("18_odnbb")]
 z_index = -1
 position = Vector2(2410, 632)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("19_7yu1f")
+script = ExtResource("19_tsxy5")
 
-[node name="Core1GateA" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1448928863]
+[node name="Core1GateA" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1341290890]
 z_index = 2
 position = Vector2(2550, 100)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 540.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 
-[node name="Core1GateB" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1698786950]
+[node name="Core1GateB" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=153617923]
 z_index = 2
 position = Vector2(3000, 100)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 540.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 1.9
 
-[node name="Area2D_168" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=545477146 groups=["spikes", "traps"] instance=ExtResource("18_hgypi")]
+[node name="Area2D_186" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=2095547551 groups=["spikes", "traps"] instance=ExtResource("18_odnbb")]
 z_index = -1
 position = Vector2(2775, 632)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("19_7yu1f")
+script = ExtResource("19_tsxy5")
 
-[node name="Core2Belt" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=1451929982 instance=ExtResource("14_s2l10")]
+[node name="Core2Belt" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=1509747308 instance=ExtResource("14_hgypi")]
 position = Vector2(3870, 680)
 collision_mask = 0
 constant_linear_velocity = Vector2(260, 0)
 sync_to_physics = false
-script = ExtResource("15_3m5n0")
+script = ExtResource("15_7yu1f")
 platform_size = Vector2(600, 80)
 platform_color = Color(0.3372549, 0.41960785, 0.47843137, 1)
 conveyor_speed = 260.0
 
-[node name="Core2BeltLaser" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=777495342]
+[node name="Core2BeltLaser" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=2071337303]
 z_index = 2
 position = Vector2(3870, 100)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 540.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 0.4
 
-[node name="Area2D_169" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1417077907 groups=["spikes", "traps"] instance=ExtResource("18_hgypi")]
+[node name="Area2D_187" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=901166394 groups=["spikes", "traps"] instance=ExtResource("18_odnbb")]
 z_index = -1
 position = Vector2(4220, 632)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("19_7yu1f")
+script = ExtResource("19_tsxy5")
 
-[node name="Core3FenceA" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=45561554]
+[node name="Core3FenceA" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=753038454]
 z_index = 2
 position = Vector2(4580, 540)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 100.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 
-[node name="Core3OverheadA" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1301034308]
+[node name="Core3OverheadA" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=775069031]
 z_index = 2
 position = Vector2(4830, 100)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 440.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 1.2
 
-[node name="Core3FenceB" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1753531714]
+[node name="Core3FenceB" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1717898336]
 z_index = 2
 position = Vector2(5080, 540)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 100.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 2.4
 
-[node name="Core3OverheadB" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=107039619]
+[node name="Core3OverheadB" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=355530497]
 z_index = 2
 position = Vector2(5330, 100)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 440.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 0.6
 
-[node name="Core5Fire" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=313513376]
+[node name="Core5Fire" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1950256045]
 z_index = 1
 position = Vector2(8600, 640)
-script = ExtResource("20_m0k43")
+script = ExtResource("20_gno84")
 floor_width = 3200.0
 warning_time = 0.9
 active_time = 1.3
 cooldown_time = 4.4
 
-[node name="Core5Safe" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=1653400843 instance=ExtResource("14_s2l10")]
+[node name="Core5Safe" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=1045194916 instance=ExtResource("14_hgypi")]
 position = Vector2(8600, 462)
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_3m5n0")
+script = ExtResource("15_7yu1f")
 platform_color = Color(0.5411765, 0.6431373, 0.7058824, 1)
 
-[node name="Core5ThreatBats" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=169811663]
-script = ExtResource("21_b0355")
+[node name="Core5ThreatBats" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=929026147]
+script = ExtResource("21_7hi8b")
 spawn_interval = 2.6
 initial_delay = 1.0
 min_height = 130.0
@@ -1128,227 +1210,280 @@ side_margin = 40.0
 zone_from = 7000.0
 zone_to = 10200.0
 
-[node name="Core5ThreatLaserA" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1851543317]
+[node name="Core5ThreatLaserA" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=876627158]
 z_index = 2
 position = Vector2(7704, 100)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 540.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 
-[node name="Core5ThreatLaserB" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=584067704]
+[node name="Core5ThreatLaserB" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=2057906281]
 z_index = 2
 position = Vector2(9496, 100)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 540.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 1.7
 
-[node name="Core5ThreatDrone0" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=276185212 groups=["enemies"] instance=ExtResource("22_odnbb")]
+[node name="Core5ThreatDrone0" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=19257583 groups=["enemies"] instance=ExtResource("22_ks035")]
 position = Vector2(7384, 340)
 collision_layer = 4
-script = ExtResource("23_tsxy5")
+script = ExtResource("23_3uxg0")
 patrol_distance = 160.0
 contact_damage = 25
 
-[node name="Core5ThreatDrone1" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=1249326350 groups=["enemies"] instance=ExtResource("22_odnbb")]
+[node name="Core5ThreatDrone1" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=1319080102 groups=["enemies"] instance=ExtResource("22_ks035")]
 position = Vector2(8280, 290)
 collision_layer = 4
-script = ExtResource("23_tsxy5")
+script = ExtResource("23_3uxg0")
 patrol_distance = 160.0
 contact_damage = 25
 
-[node name="Core5ThreatDrone2" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=58759870 groups=["enemies"] instance=ExtResource("22_odnbb")]
+[node name="Core5ThreatDrone2" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=292412582 groups=["enemies"] instance=ExtResource("22_ks035")]
 position = Vector2(9816, 340)
 collision_layer = 4
-script = ExtResource("23_tsxy5")
+script = ExtResource("23_3uxg0")
 patrol_distance = 160.0
 contact_damage = 25
 
-[node name="Core5ThreatOverheadA" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=479179434]
+[node name="Core5ThreatOverheadA" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1703148600]
 z_index = 2
 position = Vector2(8024, 100)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 440.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 0.9
 
-[node name="Core5ThreatOverheadB" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1871335369]
+[node name="Core5ThreatOverheadB" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=23784212]
 z_index = 2
 position = Vector2(9176, 100)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 440.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 2.4
 
-[node name="Core5ThreatPerch0" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=2053017310 instance=ExtResource("14_s2l10")]
+[node name="Core5ThreatPerch0" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=1420082404 instance=ExtResource("14_hgypi")]
 position = Vector2(7384, 222)
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_3m5n0")
+script = ExtResource("15_7yu1f")
 platform_size = Vector2(120, 24)
 platform_color = Color(0.5411765, 0.6431373, 0.7058824, 1)
 
-[node name="Core5ThreatTurret0" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=1490649368 groups=["enemies"] instance=ExtResource("24_gno84")]
+[node name="Core5ThreatTurret0" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=2078609290 groups=["enemies"] instance=ExtResource("24_j4j7m")]
 position = Vector2(7384, 186)
 collision_layer = 4
-script = ExtResource("25_7hi8b")
+script = ExtResource("25_edpp4")
 contact_damage = 25
 
-[node name="Core5ThreatPerch1" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=297908797 instance=ExtResource("14_s2l10")]
+[node name="Core5ThreatPerch1" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=2015459600 instance=ExtResource("14_hgypi")]
 position = Vector2(9816, 222)
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_3m5n0")
+script = ExtResource("15_7yu1f")
 platform_size = Vector2(120, 24)
 platform_color = Color(0.5411765, 0.6431373, 0.7058824, 1)
 
-[node name="Core5ThreatTurret1" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=2085539444 groups=["enemies"] instance=ExtResource("24_gno84")]
+[node name="Core5ThreatTurret1" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=487709816 groups=["enemies"] instance=ExtResource("24_j4j7m")]
 position = Vector2(9816, 186)
 collision_layer = 4
-script = ExtResource("25_7hi8b")
+script = ExtResource("25_edpp4")
 contact_damage = 25
 
-[node name="Core9PortalA" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=791874662]
+[node name="Core9PortalA" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1680144192]
 position = Vector2(10970, 598)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_wsqh1")
+script = ExtResource("16_m0k43")
 link_id = "Core9"
 exit_offset = Vector2(-70, 0)
 
-[node name="Core9PortalB" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1831912192]
+[node name="Core9PortalB" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1191080447]
 position = Vector2(11580, 598)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("16_wsqh1")
+script = ExtResource("16_m0k43")
 link_id = "Core9"
 exit_offset = Vector2(70, 0)
 ring_color = Color(1, 0.65, 0.3, 1)
 
-[node name="Core9Island" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=230708128 instance=ExtResource("14_s2l10")]
+[node name="Core9Island" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=919618736 instance=ExtResource("14_hgypi")]
 position = Vector2(11265, 600)
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_3m5n0")
+script = ExtResource("15_7yu1f")
 platform_size = Vector2(110, 24)
 platform_color = Color(0.5411765, 0.6431373, 0.7058824, 1)
 
-[node name="Area2D_170" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=517234890 groups=["spikes", "traps"] instance=ExtResource("18_hgypi")]
+[node name="Area2D_188" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1180584336 groups=["spikes", "traps"] instance=ExtResource("18_odnbb")]
 z_index = -1
 position = Vector2(11860, 632)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("19_7yu1f")
+script = ExtResource("19_tsxy5")
 
-[node name="Core10TurretLedge" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=1714994331 instance=ExtResource("14_s2l10")]
+[node name="Core10TurretLedge" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=484654936 instance=ExtResource("14_hgypi")]
 position = Vector2(12390, 482)
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_3m5n0")
+script = ExtResource("15_7yu1f")
 platform_size = Vector2(240, 24)
 platform_color = Color(0.5411765, 0.6431373, 0.7058824, 1)
 
-[node name="Core10Turret" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=1319201823 groups=["enemies"] instance=ExtResource("24_gno84")]
+[node name="Core10Turret" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=241732102 groups=["enemies"] instance=ExtResource("24_j4j7m")]
 position = Vector2(12450, 446)
 collision_layer = 4
-script = ExtResource("25_7hi8b")
+script = ExtResource("25_edpp4")
 contact_damage = 25
 
-[node name="Area2D_171" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1138134655 groups=["spikes", "traps"] instance=ExtResource("18_hgypi")]
+[node name="Area2D_189" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=113394380 groups=["spikes", "traps"] instance=ExtResource("18_odnbb")]
 z_index = -1
 position = Vector2(12530, 632)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("19_7yu1f")
+script = ExtResource("19_tsxy5")
 
-[node name="Core10Saw" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=947099918 groups=["saws", "traps"] instance=ExtResource("26_ks035")]
+[node name="Core10Saw" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1031940967 groups=["saws", "traps"] instance=ExtResource("26_y3dwu")]
 position = Vector2(12230, 610)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("27_3uxg0")
+script = ExtResource("27_222bl")
 move_range = 40.0
 move_speed = 1.4
 
-[node name="Core10TurretFence" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1018995177]
+[node name="Core10TurretFence" type="Node2D" parent="LevelThirtyfiveGenerated" unique_id=1711979489]
 z_index = 2
 position = Vector2(11990, 540)
 rotation = 1.5707964
-script = ExtResource("17_bb1xa")
+script = ExtResource("17_b0355")
 beam_length = 100.0
 warning_time = 0.9
 active_time = 1.0
 cooldown_time = 1.9
 initial_delay = 0.8
 
-[node name="Core10Cover" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=1922643810 instance=ExtResource("14_s2l10")]
+[node name="Core10Cover" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=68407856 instance=ExtResource("14_hgypi")]
 position = Vector2(12080, 522)
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_3m5n0")
+script = ExtResource("15_7yu1f")
 platform_size = Vector2(150, 24)
 platform_color = Color(0.5411765, 0.6431373, 0.7058824, 1)
 
-[node name="LabGround0" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=1827739102 instance=ExtResource("14_s2l10")]
+[node name="Area2D_190" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=2113712668 groups=["spikes", "traps"] instance=ExtResource("18_odnbb")]
+z_index = -1
+position = Vector2(12910, 632)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_tsxy5")
+
+[node name="Core11ChaserAir" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=1398823649 groups=["enemies"] instance=ExtResource("28_pfo8m")]
+position = Vector2(13320, 410)
+collision_layer = 4
+floor_snap_length = 6.0
+script = ExtResource("29_6kbys")
+
+[node name="Area2D_191" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=323307976 groups=["spikes", "traps"] instance=ExtResource("18_odnbb")]
+z_index = -1
+position = Vector2(13420, 632)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_tsxy5")
+
+[node name="Core11ChaserFoot" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=73199545 groups=["enemies"] instance=ExtResource("28_pfo8m")]
+position = Vector2(13660, 620)
+collision_layer = 4
+floor_snap_length = 6.0
+script = ExtResource("29_6kbys")
+flying = false
+
+[node name="Area2D_192" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=700096344 groups=["spikes", "traps"] instance=ExtResource("18_odnbb")]
+z_index = -1
+position = Vector2(13960, 632)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_tsxy5")
+
+[node name="Core12TeslaA" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=2063694326 groups=["enemies"] instance=ExtResource("30_13jln")]
+position = Vector2(14240, 620)
+collision_layer = 4
+floor_snap_length = 6.0
+script = ExtResource("31_dh2p3")
+
+[node name="Area2D_193" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=584087433 groups=["spikes", "traps"] instance=ExtResource("18_odnbb")]
+z_index = -1
+position = Vector2(14470, 632)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_tsxy5")
+
+[node name="Core12TeslaB" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=1206804459 groups=["enemies"] instance=ExtResource("30_13jln")]
+position = Vector2(14700, 620)
+collision_layer = 4
+floor_snap_length = 6.0
+script = ExtResource("31_dh2p3")
+
+[node name="LabGround0" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=7497132 instance=ExtResource("14_hgypi")]
 position = Vector2(1785, 680)
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_3m5n0")
+script = ExtResource("15_7yu1f")
 platform_size = Vector2(3570, 80)
 platform_color = Color(0.23137255, 0.2901961, 0.34509805, 1)
 
-[node name="LabGround1" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=826195938 instance=ExtResource("14_s2l10")]
+[node name="LabGround1" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=565411486 instance=ExtResource("14_hgypi")]
 position = Vector2(7600, 680)
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_3m5n0")
+script = ExtResource("15_7yu1f")
 platform_size = Vector2(6860, 80)
 platform_color = Color(0.23137255, 0.2901961, 0.34509805, 1)
 
-[node name="LabGround2" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=311911095 instance=ExtResource("14_s2l10")]
-position = Vector2(12600, 680)
+[node name="LabGround2" type="AnimatableBody2D" parent="LevelThirtyfiveGenerated" unique_id=1733708391 instance=ExtResource("14_hgypi")]
+position = Vector2(13650, 680)
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_3m5n0")
-platform_size = Vector2(2200, 80)
+script = ExtResource("15_7yu1f")
+platform_size = Vector2(4300, 80)
 platform_color = Color(0.23137255, 0.2901961, 0.34509805, 1)
 
-[node name="CoreFiller0" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=1303586988 groups=["enemies"] instance=ExtResource("22_odnbb")]
+[node name="CoreFiller0" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=1451953421 groups=["enemies"] instance=ExtResource("22_ks035")]
 position = Vector2(1803, 100)
 collision_layer = 4
-script = ExtResource("23_tsxy5")
+script = ExtResource("23_3uxg0")
 patrol_distance = 160.0
 contact_damage = 25
 
-[node name="CoreFiller1" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=372584747 groups=["enemies"] instance=ExtResource("28_j4j7m")]
+[node name="CoreFiller1" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=470975411 groups=["enemies"] instance=ExtResource("32_p17j7")]
 position = Vector2(3323, 586)
 collision_layer = 4
 floor_snap_length = 6.0
-script = ExtResource("29_edpp4")
+script = ExtResource("33_7j0sn")
 shoot_range = 520.0
 patrol_distance = 30.0
 
-[node name="CoreFiller2" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=1972919142 groups=["enemies"] instance=ExtResource("30_y3dwu")]
+[node name="CoreFiller2" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=697129846 groups=["enemies"] instance=ExtResource("34_m7o2p")]
 position = Vector2(4373, 622)
 collision_layer = 4
-script = ExtResource("31_222bl")
+script = ExtResource("35_kup5a")
 
-[node name="CoreFiller3" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=199918865 groups=["enemies"] instance=ExtResource("32_pfo8m")]
+[node name="CoreFiller3" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=2059390153 groups=["enemies"] instance=ExtResource("36_h3bat")]
 position = Vector2(5423, 588)
 collision_layer = 4
 floor_snap_length = 6.0
-script = ExtResource("33_6kbys")
+script = ExtResource("37_pg0lk")
 shoot_range = 620.0
 shoot_interval = 2.1
 projectile_speed = 300.0
@@ -1356,29 +1491,29 @@ gravity = 1600.0
 patrol_distance = 30.0
 contact_damage = 25
 
-[node name="CoreFiller9" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=2096758595 groups=["enemies"] instance=ExtResource("22_odnbb")]
+[node name="CoreFiller9" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=1071732469 groups=["enemies"] instance=ExtResource("22_ks035")]
 position = Vector2(11253, 320)
 collision_layer = 4
-script = ExtResource("23_tsxy5")
+script = ExtResource("23_3uxg0")
 patrol_distance = 160.0
 contact_damage = 25
 
-[node name="CoreFiller10" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=789317121 groups=["enemies"] instance=ExtResource("30_y3dwu")]
+[node name="CoreFiller10" type="CharacterBody2D" parent="LevelThirtyfiveGenerated" unique_id=2143428583 groups=["enemies"] instance=ExtResource("34_m7o2p")]
 position = Vector2(12773, 622)
 collision_layer = 4
-script = ExtResource("31_222bl")
+script = ExtResource("35_kup5a")
 
-[node name="Checkpoint" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1346076628 instance=ExtResource("34_13jln")]
+[node name="Checkpoint" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=996964244 instance=ExtResource("38_dbrch")]
 z_index = -1
 position = Vector2(5975, 592)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("35_dh2p3")
+script = ExtResource("39_a42lv")
 
-[node name="FallZone" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1963418463 instance=ExtResource("36_p17j7")]
-position = Vector2(6850, 780)
+[node name="FallZone" type="Area2D" parent="LevelThirtyfiveGenerated" unique_id=1031956384 instance=ExtResource("40_ebl81")]
+position = Vector2(7900, 780)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("37_7j0sn")
-zone_size = Vector2(14500, 120)
+script = ExtResource("41_j206s")
+zone_size = Vector2(16600, 120)

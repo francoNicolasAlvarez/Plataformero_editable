@@ -293,7 +293,7 @@ static func seg_rest(world: Node2D, x0: float, tag: String, _tier: int) -> void:
 ## cerca del control: reparte ~1,3 enemigos por 1000 px junto a torretas y drones.
 static func fillers(world: Node2D, kinds: Array, first_x: float, prefix: String, checkpoint_slot: int) -> void:
 	for index in kinds.size():
-		if index == checkpoint_slot or ["gravity", "rest", "calm", "fire", "fire_cont", "lavaway", "lavaway_cont"].has(String(kinds[index])):
+		if index == checkpoint_slot or ["gravity", "rest", "calm", "fire", "fire_cont", "lavaway", "lavaway_cont", "chase", "tesla", "magma"].has(String(kinds[index])):
 			continue
 		var x := first_x + SLOT * float(index) + 1023.0
 		var node_name := "%sFiller%d" % [prefix, index]
@@ -324,7 +324,7 @@ static func fillers(world: Node2D, kinds: Array, first_x: float, prefix: String,
 ## descanso): refuerzo de enemigos voladores (nivel 31).
 static func sky_drones(world: Node2D, kinds: Array, first_x: float, prefix: String, checkpoint_slot: int) -> void:
 	for index in kinds.size():
-		if absi(index - checkpoint_slot) <= 1 or ["rest", "calm", "gravity", "fire", "fire_cont"].has(String(kinds[index])):
+		if absi(index - checkpoint_slot) <= 1 or ["rest", "calm", "gravity", "fire", "fire_cont", "chase", "tesla"].has(String(kinds[index])):
 			continue
 		var x0 := first_x + SLOT * float(index)
 		# R12: x entre láseres de cada tipo de segmento y patrulla corta.
@@ -345,6 +345,69 @@ static func seg_gravity(world: Node2D, x0: float, tag: String, tier: int) -> voi
 		LevelKit.spike(world, left + 70.0 + 130.0 * float(index), GROUND)
 	laser_v(world, left + 230.0, CEILING_Y + CEILING_THICKNESS, CEILING_Y + CEILING_THICKNESS + 100.0, "%sCeilingFenceA" % tag, 0.5, tier)
 	laser_v(world, left + 470.0, CEILING_Y + CEILING_THICKNESS, CEILING_Y + CEILING_THICKNESS + 100.0, "%sCeilingFenceB" % tag, 1.7, tier)
+
+
+static func enemy(world: Node2D, scene: String, node_name: String, x: float, y: float) -> Node2D:
+	var node := (load("res://scenes/enemies/%s.tscn" % scene) as PackedScene).instantiate() as Node2D
+	node.name = node_name
+	node.position = Vector2(x, y)
+	world.add_child(node)
+	return node
+
+
+static func chaser(world: Node2D, node_name: String, x: float, y: float, skin: int, flying: bool) -> ChaserEnemy:
+	var node := enemy(world, "chaser_enemy", node_name, x, y) as ChaserEnemy
+	node.look = skin as ChaserEnemy.Look
+	node.flying = flying
+	return node
+
+
+## Perseguidores lentos (2026-12-03): uno flotante y otro a pie.
+static func seg_chase(world: Node2D, x0: float, tag: String, skin: int) -> void:
+	spikes(world, x0 + 110.0)
+	chaser(world, "%sChaserAir" % tag, x0 + 520.0, GROUND - 230.0, skin, true)
+	spikes(world, x0 + 620.0)
+	chaser(world, "%sChaserFoot" % tag, x0 + 860.0, GROUND - 20.0, skin, false)
+
+
+## Dos bobinas Tesla (2026-12-03): cruzar entre descarga y descarga.
+static func seg_tesla(world: Node2D, x0: float, tag: String) -> void:
+	spikes(world, x0 + 110.0)
+	enemy(world, "tesla_enemy", "%sTeslaA" % tag, x0 + 390.0, GROUND - 20.0)
+	spikes(world, x0 + 620.0)
+	enemy(world, "tesla_enemy", "%sTeslaB" % tag, x0 + 850.0, GROUND - 20.0)
+
+
+## CAMINO SUPERIOR (2026-12-03) sobre `slots` ranuras desde `first_slot_x`:
+## plataformas fijas y móviles a ~290 px del suelo (se sube con doble salto
+## desde el escalón de entrada), con sierras, enemigos y láser propios y
+## una hierba de premio al final. Nunca pasa por encima de un tramo de fuego.
+static func skyway(world: Node2D, first_slot_x: float, slots: int, tag: String, volcano: bool) -> void:
+	var color: Color = VolcanoKit.ROCK if volcano else PANEL
+	var top := GROUND - 290.0
+	var y := top + 12.0
+	LevelKit.platform(world, Vector2(first_slot_x - 120.0, GROUND - 140.0 + 12.0), Vector2(120.0, 24.0), color, Platform.Kind.STATIC, "%sSkyStep" % tag)
+	for index in slots:
+		var x0 := first_slot_x + SLOT * float(index)
+		var name_base := "%sSky%d" % [tag, index]
+		LevelKit.platform(world, Vector2(x0 + 110.0, y), Vector2(170.0, 24.0), color, Platform.Kind.STATIC, "%sIn" % name_base)
+		LevelKit.moving(world, Vector2(x0 + 270.0, y), Vector2(110.0, 22.0), Vector2(170.0, 0.0), 1.5, color, "%sSlide" % name_base)
+		LevelKit.platform(world, Vector2(x0 + 640.0, y), Vector2(200.0, 24.0), color, Platform.Kind.STATIC, "%sMid" % name_base)
+		LevelKit.moving(world, Vector2(x0 + 870.0, y), Vector2(110.0, 22.0), Vector2(0.0, -90.0), 1.7, color, "%sLift" % name_base)
+		match index % 4:
+			0:
+				LevelKit.saw(world, Vector2(x0 + 640.0, top - 24.0), 70.0, 1.3).name = "%sSill" % name_base
+			1:
+				if volcano:
+					chaser(world, "%sEnemy" % name_base, x0 + 700.0, top - 120.0, 1, true)
+				else:
+					turret(world, "%sEnemy" % name_base, x0 + 700.0, top)
+			2:
+				LevelKit.saw(world, Vector2(x0 + 640.0, top - 90.0), 60.0, 1.6).name = "%sSaw" % name_base
+				chaser(world, "%sGhost" % name_base, x0 + 960.0, top - 110.0, 1 if volcano else 0, true)
+			3:
+				laser_v(world, x0 + 640.0, 60.0, top, "%sLaser" % name_base, 0.7, 2)
+	LevelKit.herb(world, first_slot_x + SLOT * float(slots - 1) + 640.0 + 60.0, top)
 
 
 ## Construye una secuencia de segmentos. `kinds` = nombres; devuelve los huecos
@@ -380,6 +443,10 @@ static func sequence(world: Node2D, kinds: Array, first_x: float, tag_prefix: St
 				seg_belt(world, x0, tag, level_tier, gaps)
 			"rest":
 				seg_rest(world, x0, tag, level_tier)
+			"chase":
+				seg_chase(world, x0, tag, 0)
+			"tesla":
+				seg_tesla(world, x0, tag)
 			"calm":
 				pass
 	return gaps

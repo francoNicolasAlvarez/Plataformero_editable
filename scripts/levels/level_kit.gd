@@ -262,6 +262,25 @@ static func spike(world: Node2D, x: float, top: float) -> Node2D:
 	return spawn(SPIKE_SCENE, world, Vector2(x, top - 8.0))
 
 
+## Plataforma móvil de `size` que va y viene desde `center` hasta `center + travel`.
+static func moving(world: Node2D, center: Vector2, size: Vector2, travel: Vector2, speed: float, color: Color, node_name: String) -> Node2D:
+	var node := (load("res://scenes/world/moving_platform.tscn") as PackedScene).instantiate() as Node2D
+	node.name = node_name
+	node.position = center
+	node.set("travel", travel)
+	node.set("speed", speed)
+	var rectangle := RectangleShape2D.new()
+	rectangle.size = size
+	(node.get_node("CollisionShape2D") as CollisionShape2D).shape = rectangle
+	var visual := node.get_node_or_null("Visual") as Polygon2D
+	if visual != null:
+		var half := size * 0.5
+		visual.color = color
+		visual.polygon = PackedVector2Array([-half, Vector2(half.x, -half.y), half, Vector2(-half.x, half.y)])
+	world.add_child(node)
+	return node
+
+
 static func herb(world: Node2D, x: float, top: float) -> Node2D:
 	return spawn(HERB_SCENE, world, Vector2(x, top - 34.0))
 

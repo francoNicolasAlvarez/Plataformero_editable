@@ -113,7 +113,8 @@ func raise_bridge() -> void:
 		return
 	is_down = false
 	for lever in get_tree().get_nodes_in_group("levers"):
-		if lever is LeverSwitch and (lever as LeverSwitch).channel == channel:
+		# Solo se reinician los botones; las palancas quedan puestas (2026-12-03).
+		if lever is FloorButton and (lever as LeverSwitch).channel == channel:
 			(lever as LeverSwitch).reset()
 	_animate(_up_rotation())
 	_place_label()

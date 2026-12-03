@@ -995,3 +995,25 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("40_e36fg")
 zone_size = Vector2(4400, 120)
+
+[node name="ThroneLeverDoor2Ledge" parent="LevelThirtyGenerated" instance=ExtResource("13_khsnh")]
+position = Vector2(500, 82)
+platform_size = Vector2(150, 24)
+platform_color = Color(0.43, 0.41, 0.5, 1)
+
+[node name="ThroneLeverDoor2" type="Area2D" parent="LevelThirtyGenerated"]
+z_index = -1
+position = Vector2(500, 70)
+script = ExtResource("28_872ad")
+channel = "D"
+
+[node name="ThroneLeverWallCLedge" parent="LevelThirtyGenerated" instance=ExtResource("13_khsnh")]
+position = Vector2(1780, -718)
+platform_size = Vector2(150, 24)
+platform_color = Color(0.43, 0.41, 0.5, 1)
+
+[node name="ThroneLeverWallC" type="Area2D" parent="LevelThirtyGenerated"]
+z_index = -1
+position = Vector2(1780, -730)
+script = ExtResource("28_872ad")
+channel = "W"

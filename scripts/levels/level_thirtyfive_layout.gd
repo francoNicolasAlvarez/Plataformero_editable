@@ -1,15 +1,16 @@
 class_name LevelThirtyfiveLayout
 extends RefCounted
+## 2026-12-03: 2100 px más (~15 %) con perseguidores y enemigos nuevos.
 ## Nivel 35 (2026-12-01): "NÚCLEO" (7-5), final del laboratorio con la REGLA DE
 ## UN SOLO GOLPE: cualquier golpe derrota al jugador (`LevelRules.one_hit`) y las
 ## hierbas no sirven (no hay ninguna). Mezcla láseres, portales, suelo eléctrico,
 ## torretas y drones en 11 segmentos de 14 000 px; el control del centro y el
 ## aviso de cada trampa hacen que sea justo.
 
-const WIDTH := 13700.0
+const WIDTH := 15800.0
 const G := LabKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["wall_portal", "gate", "belt", "fences", "calm", "fire", "fire_cont", "fire_cont", "fire_cont", "pit_portal", "turret"]
+const KINDS := ["wall_portal", "gate", "belt", "fences", "calm", "fire", "fire_cont", "fire_cont", "fire_cont", "pit_portal", "turret", "chase", "tesla"]
 const FIRE_THREATS := 5
 const CHECKPOINT_SLOT := 4
 const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)

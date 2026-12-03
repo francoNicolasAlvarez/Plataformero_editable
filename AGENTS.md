@@ -79,14 +79,18 @@ Motor (no está en el PATH):
 | Medallas | Oro / plata calculadas por longitud de ruta (`MedalRules.thresholds_for_route`); bronce = 70 s |
 | Desbloqueo | La zona n+1 se abre al completar todos los niveles de la zona n seguidos en una pasada. `SaveGame.DEV_UNLOCK_ALL` abre todo solo al ejecutar desde el editor |
 | Movimiento | Corre siempre (532 px/s); salto 125 px + doble salto siempre disponible (~312 px con ambos); S/abajo: caída rápida (clavado si se mantiene al aterrizar) |
-| Impulso (Ctrl) | 0,135 s (~154 px), enfriamiento 0,4 s; no gasta el doble salto; atraviesa enemigos y proyectiles (intangible + 0,15 s), no trampas ni pozos |
+| Impulso (Tab) | 0,135 s (~154 px), enfriamiento 0,4 s; no gasta el doble salto; atraviesa enemigos y proyectiles (intangible + 0,15 s), no trampas ni pozos |
 | Botones y palancas (zona 6) | Funcionan igual (canal `channel`). Convención: un BOTÓN para un cambio inmediato (puerta, resorte que aparece, puente que baja, gravedad, portal) y varias PALANCAS para un cambio mayor (pared, grupo de plataformas). `ChannelReveal` hace aparecer/desaparecer nodos (`targets`) al cumplirse un canal |
-| Objetos sujetables (zona 6) | Caja (peldaño), roca (Ctrl la lanza), resorte (salto x1,55 tres veces). Los gastados (roca lanzada, resorte agotado) reaparecen a los 8 s (`respawn_time`) |
+| Objetos sujetables (zona 6) | Caja (peldaño), roca (usar objeto, Ctrl, la lanza; la caja se deja igual), resorte (salto x1,55 tres veces). Los gastados (roca lanzada, resorte agotado) reaparecen a los 8 s (`respawn_time`) |
+| Enemigos (2026-12-03) | Torreta cada 1,5 s y atraviesa su plataforma; bruto lanza cada 2 s siempre hacia el jugador; aspirador: objeto cada 1,5 s; perseguidores lentos, bobina Tesla (31-35) y escupelava (36-40) |
+| Rocas que caen | Invisibles e inofensivas hasta que arrancan (solo se ve la marca) |
+| Puzles (zona 6) | 6-1, 6-3 y 6-5 piden palancas además de los botones; al subir un puente solo se reinician los botones |
+| HUD / info | Tres diseños según el cielo (`HudTheme`); INFO DE NIVEL en la selección abre una ficha leída de la escena (`LevelGuide`: añadir ahí cada mecánica nueva) |
 | Unidad | 1 J = 48 px (altura del jugador; ancho 30 px), `GameUnits` |
 
 Controles (reconfigurables en Opciones): A/D o flechas mover · Espacio saltar
-· S/abajo caer rápido · Ctrl impulso · Enter pausa. Mando (fijo,
-`GamepadBindings`): stick/DPAD, A saltar, X impulso, Start pausa. No existen
+· S/abajo caer rápido · Tab impulso · Ctrl usar objeto · Enter pausa. Mando (fijo,
+`GamepadBindings`): stick/DPAD, A saltar, X impulso, Y usar objeto, Start pausa. No existen
 las acciones `attack`, `run`, `item_1`, `item_2` ni `inventory` (lo verifican
 `no_combat_smoke_test` y `player_smoke_test`).
 
@@ -172,12 +176,13 @@ objetos apoyados -1 (su base queda tapada), suelo/plataformas/jugador/enemigos 0
    Herramientas: `tools/level_metrics.gd` (métricas por nivel),
    `tools/soak_levels.gd` (corre cada nivel buscando errores) y
    `tools/add_enemies.gd` (refuerza niveles con pocos enemigos).
-3. **Zona 8 — VOLCÁN (36-40)**: construida (2026-12-02) con `VolcanoKit` y la
+3. Zonas 7 y 8 miden ahora ~16 600 / 15 800 px, con caminos superiores en 7-4, 8-3 y 8-4 (`LabKit.skyway`); falta jugarlas.
+4. **Zona 8 — VOLCÁN (36-40)**: construida (2026-12-02) con `VolcanoKit` y la
    misma filosofía que la zona 7 (tramos de fuego de 3 200 px con una plataforma
    segura central y amenazas 1..5, R12, métricas de referencia); falta jugarla.
    Mecánicas: géiser, plataforma que se hunde, suelo de lava, muro de lava que
    persigue (8-5); enemigo: elemental de fuego. Ver `DISENO_NIVELES.md`.
-4. **Publicación**: créditos ampliados y re-exportar `dist/` al cerrar cada zona.
+5. **Publicación**: créditos ampliados y re-exportar `dist/` al cerrar cada zona.
 
 ## 8. Convenciones y reglas para agentes
 

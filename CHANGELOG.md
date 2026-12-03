@@ -2028,3 +2028,17 @@ se añaden al final con el número siguiente.
        ventana animada (`LevelInfoPopup`) con reglas, mecánicas, peligros y
        enemigos leídos de la propia escena (`LevelGuide`).
      - Prueba nueva: `level_info_smoke_test`.
+
+112. **Zonas 7 y 8 ampliadas y enemigos nuevos (2026-12-03)**. Rollback previo:
+     `git reset --hard rollback/2026-12-03-03-antes-enemigos-niveles`.
+     - Niveles 31-40: 2100 px más (~15 %), regenerados desde sus generadores.
+     - `ChaserEnemy` (rastreador / ánima de ceniza, a pie o flotante),
+       `TeslaEnemy` y `MagmaSpitter`.
+     - Camino superior con plataformas móviles en 34, 38 y 39 (nunca sobre
+       los tramos de fuego).
+     - Prueba nueva: `new_enemies_smoke_test`.
+
+113. **Puzles con más pasos (2026-12-03)**. Editadas las escenas 26, 28 y 30
+     (sin regenerar): palancas nuevas sobre repisas (puentes A y C del 6-1,
+     rastrillo derecho del 6-3, puerta y pared del 6-5). Al subir un puente ya
+     no se reinician las palancas, solo los botones.

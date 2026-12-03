@@ -940,3 +940,14 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("41_sn6qu")
 zone_size = Vector2(7200, 120)
+
+[node name="DungeonLeverR2Ledge" parent="LevelTwentyeightGenerated" instance=ExtResource("13_mhd4r")]
+position = Vector2(3260, 482)
+platform_size = Vector2(150, 24)
+platform_color = Color(0.43, 0.41, 0.5, 1)
+
+[node name="DungeonLeverR2" type="Area2D" parent="LevelTwentyeightGenerated"]
+z_index = -1
+position = Vector2(3260, 470)
+script = ExtResource("16_j6d81")
+channel = "R"

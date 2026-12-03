@@ -1,15 +1,16 @@
 class_name LevelThirtytwoLayout
 extends RefCounted
+## 2026-12-03: 2100 px más (~15 %) con perseguidores y enemigos nuevos.
 ## Nivel 32 (2026-12-01): "PORTALES" (7-2). Presenta los portales enlazados:
 ## muros de 460 px que solo se pasan por el par de portales y fosos de 470 px
 ## que también se cruzan con una isla intermedia (el portal es el atajo). Con
 ## torretas, drones, láseres y suelo eléctrico en los tramos intermedios.
 ## 14 500 px, 12 segmentos.
 
-const WIDTH := 14500.0
+const WIDTH := 16600.0
 const G := LabKit.GROUND
 const FIRST_X := 1250.0
-const KINDS := ["wall_portal", "turret", "pit_portal", "drone", "rest", "wall_portal", "fences", "fire", "fire_cont", "fire_cont", "fire_cont", "pit_portal"]
+const KINDS := ["wall_portal", "turret", "pit_portal", "drone", "rest", "wall_portal", "fences", "fire", "fire_cont", "fire_cont", "fire_cont", "pit_portal", "chase", "tesla"]
 const FIRE_THREATS := 2
 const CHECKPOINT_SLOT := 4
 const PORTAL_POSITION := Vector2(WIDTH - 250.0, G - 60.0)
