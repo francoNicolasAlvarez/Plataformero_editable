@@ -5,12 +5,14 @@ extends TrainingDummy
 ## línea roja muestra la dirección; en los últimos 0,3 s el cañón se BLOQUEA
 ## (la línea parpadea) y dispara hacia ese punto: se esquiva moviéndose. No se
 ## mueve; se derriba como el resto (rocas lanzadas, zona 6).
+## 2026-12-03: dispara el doble de seguido (1,5 s) y sus disparos atraviesan la
+## plataforma sobre la que está.
 
 const PROJECTILE_SCENE := preload("res://scenes/enemies/enemy_projectile.tscn")
 const LOCK_TIME := 0.3
 
 @export_range(100.0, 1200.0, 10.0) var shoot_range: float = 760.0
-@export_range(0.8, 8.0, 0.1) var shoot_interval: float = 3.0
+@export_range(0.8, 8.0, 0.1) var shoot_interval: float = 1.5
 @export_range(0.4, 2.0, 0.05) var telegraph_time: float = 0.9
 @export_range(100.0, 700.0, 10.0) var projectile_speed: float = 300.0
 
@@ -109,7 +111,16 @@ func _fire() -> void:
 	projectile.velocity = _aim * projectile_speed
 	projectile.rotation = _aim.angle()
 	projectile.use_sentry_style()
+	projectile.ignored_body = support_body()
 	Sfx.play("sentry", -12.0)
+
+
+## Cuerpo sólido sobre el que se apoya la torreta (null si no hay).
+func support_body() -> Node:
+	var query := PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(0.0, 48.0 * _gravity_sign), 1)
+	query.exclude = [get_rid()]
+	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	return null if hit.is_empty() else hit["collider"] as Node
 
 
 func _build_visual() -> void:

@@ -27,9 +27,9 @@ enum Phase { SHOOT, SUCK }
 @export_range(2.0, 40.0, 0.5) var suction_interval: float = 4.0
 @export_range(1.0, 10.0, 0.1) var suction_duration: float = 7.0
 ## Objetos aspirados (2026-11-24): uno cada `object_interval` s y como mucho
-## `max_objects` a la vez.
-@export_range(0.1, 5.0, 0.05) var object_interval: float = 0.5
-@export_range(1, 12, 1) var max_objects: int = 2
+## `max_objects` a la vez. 2026-12-03: uno nuevo cada 1,5 s (tope 6).
+@export_range(0.1, 5.0, 0.05) var object_interval: float = 1.5
+@export_range(1, 12, 1) var max_objects: int = 6
 @export_range(80.0, 600.0, 10.0) var projectile_speed: float = 250.0
 @export_range(0.0, 300.0, 1.0) var left_margin: float = 120.0
 @export_range(0.0, 300.0, 1.0) var bottom_margin: float = 110.0

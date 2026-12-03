@@ -2008,3 +2008,15 @@ se añaden al final con el número siguiente.
      `git reset --hard rollback/2026-12-02-11-antes-8-2-sin-altas`. Se quitan
      las 16 plataformas altas del nivel 37 añadidas en el ítem 106 (y
      `VolcanoKit.extra_platforms`). Queda la plataforma segura del tramo de lava.
+
+110. **Ajustes de enemigos, rocas, controles y viento (2026-12-03)**. Rollback
+     previo: `git reset --hard rollback/2026-12-03-01-antes-encargo-3h`.
+     - Rocas que caen: invisibles e inofensivas hasta que arrancan.
+     - Bruto: lanza cada 2 s siempre, hacia el lado del jugador.
+     - Torreta: dispara cada 1,5 s y sus tiros atraviesan su plataforma.
+     - Dron: hélice grande y boca de disparo visible.
+     - Centinela aspirador: un objeto cada 1,5 s (tope 6).
+     - Ruedas de cuchillas: silueta de X marcada.
+     - Impulso en Tab; nueva acción `use_item` (Ctrl, mando Y) para dejar la
+       caja y lanzar la roca. Los ajustes antiguos con Ctrl migran solos.
+     - Viento: líneas onduladas con remolinos y hojas arrastradas.

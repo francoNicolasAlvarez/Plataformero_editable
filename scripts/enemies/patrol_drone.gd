@@ -5,7 +5,8 @@ extends TrainingDummy
 ## `trigger_x` px en horizontal y a la vista) se detiene, su luz roja parpadea
 ## `telegraph_time` s y suelta una bomba que cae en vertical; la bomba estalla
 ## al tocar el suelo o al jugador. No cae ni choca con el mundo: solo daña por
-## contacto o con la bomba. Se derriba con rocas lanzadas (zona 6).
+## contacto o con la bomba. 2026-12-03: hélice de dos palas bien visible y boca
+## de disparo grande bajo el cuerpo. Se derriba con rocas lanzadas (zona 6).
 
 const PROJECTILE_SCENE := preload("res://scenes/enemies/enemy_projectile.tscn")
 
@@ -50,7 +51,7 @@ func _process(delta: float) -> void:
 		return
 	_time += delta
 	if _rotor != null:
-		_rotor.scale.x = 0.4 + 0.6 * absf(sin(_time * 40.0))
+		_rotor.scale.x = 0.15 + 0.85 * absf(sin(_time * 24.0))
 	var target := EnemySenses.player(self)
 	if target == null or not EnemySenses.on_screen(self):
 		_release()
@@ -122,22 +123,40 @@ func _build_visual() -> void:
 	outline.width = 2.5
 	outline.default_color = Color.BLACK
 	body.add_child(outline)
+	# Boca de disparo: tobera ancha con aro rojo bajo el cuerpo.
+	_part(visual, "Nozzle", PackedVector2Array([Vector2(-9, 9), Vector2(9, 9), Vector2(14, 24), Vector2(-14, 24)]), Color("#3a4356"))
+	var ring := PackedVector2Array()
+	for step in 16:
+		var angle := TAU * float(step) / 16.0
+		ring.append(Vector2(cos(angle) * 12.0, sin(angle) * 11.0 + 19.0))
+	_part(visual, "Muzzle", ring, Color("#d9463a"))
 	_light = Polygon2D.new()
 	_light.color = Color(0.35, 0.95, 0.8)
 	var lamp := PackedVector2Array()
 	for step in 10:
-		lamp.append(Vector2.from_angle(TAU * float(step) / 10.0) * 5.0)
+		lamp.append(Vector2.from_angle(TAU * float(step) / 10.0) * 7.0)
 	_light.polygon = lamp
-	_light.position = Vector2(0.0, 6.0)
+	_light.position = Vector2(0.0, 19.0)
 	visual.add_child(_light)
+	_part(visual, "Mast", PackedVector2Array([Vector2(-3, -24), Vector2(3, -24), Vector2(3, -11), Vector2(-3, -11)]), Color("#2b3140"))
 	_rotor = Node2D.new()
-	_rotor.position = Vector2(0.0, -16.0)
+	_rotor.name = "Propeller"
+	_rotor.position = Vector2(0.0, -25.0)
 	visual.add_child(_rotor)
-	var blade := Polygon2D.new()
-	blade.color = Color("#2b3140")
-	blade.polygon = PackedVector2Array([Vector2(-26, -2), Vector2(26, -2), Vector2(26, 2), Vector2(-26, 2)])
-	_rotor.add_child(blade)
-	var mast := Polygon2D.new()
-	mast.color = Color("#2b3140")
-	mast.polygon = PackedVector2Array([Vector2(-2, -16), Vector2(2, -16), Vector2(2, 0), Vector2(-2, 0)])
-	_rotor.add_child(mast)
+	for side in [-1.0, 1.0]:
+		_part(_rotor, "Blade%d" % int(side + 1.0), PackedVector2Array([Vector2(0, -2), Vector2(14.0 * side, -6), Vector2(32.0 * side, -5), Vector2(36.0 * side, 0), Vector2(30.0 * side, 4), Vector2(0, 2)]), Color("#e8eef6"))
+	_part(_rotor, "Cap", PackedVector2Array([Vector2(-4, -5), Vector2(4, -5), Vector2(4, 3), Vector2(-4, 3)]), Color("#d9463a"))
+
+
+func _part(parent: Node2D, node_name: String, points: PackedVector2Array, color: Color) -> void:
+	var polygon := Polygon2D.new()
+	polygon.name = node_name
+	polygon.polygon = points
+	polygon.color = color
+	parent.add_child(polygon)
+	var edge := Line2D.new()
+	edge.points = points
+	edge.closed = true
+	edge.width = 2.0
+	edge.default_color = Color.BLACK
+	polygon.add_child(edge)

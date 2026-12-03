@@ -125,6 +125,7 @@ func _physics_process(delta: float) -> void:
 
 	_tick_timers(delta)
 	_update_jump_windows(delta)
+	_handle_item_input()
 	_handle_dash_input()
 	_update_intangibility(delta)
 	if _dash_time_left > 0.0:
@@ -204,7 +205,7 @@ func _handle_horizontal_movement(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	if inverted_controls:
 		direction = -direction
-	# Se corre siempre por defecto (2026-11-18); Ctrl es ahora el impulso.
+	# Se corre siempre por defecto (2026-11-18); el impulso va en Tab.
 	_is_running = not is_zero_approx(direction)
 
 	if not is_zero_approx(direction):
@@ -228,13 +229,17 @@ func _handle_horizontal_movement(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, target_speed, current_acceleration * delta)
 
 
+func _handle_item_input() -> void:
+	## Usar el objeto que se lleva (Ctrl por defecto, 2026-12-03).
+	if held_item != null and Input.is_action_just_pressed("use_item"):
+		held_item.use()
+
+
 func _handle_dash_input() -> void:
-	## Impulso rápido hacia delante (Ctrl), en el suelo y en el aire. Ya no
+	## Impulso rápido hacia delante (Tab), en el suelo y en el aire. Ya no
 	## cuenta como doble salto (2026-11-18) y mientras dura el jugador atraviesa
 	## enemigos y proyectiles sin recibir daño (ver `take_damage`).
 	if not Input.is_action_just_pressed("dash") or _dash_cooldown_left > 0.0:
-		return
-	if held_item != null and held_item.wants_dash():
 		return
 	if _dash_time_left > 0.0:
 		return

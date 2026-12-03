@@ -61,7 +61,7 @@ func _run() -> void:
 	_check(rock.state == FallingRock.State.WARNING and rock.is_triggered(), "Al indicarse el punto de impacto empieza la cuenta")
 	_check(absf((markers[0] as Node2D).global_position.y - LevelNineLayout.GROUND_TOP) < 2.0, "El marcador está sobre la superficie de impacto")
 	_check(absf((markers[0] as Node2D).global_position.x - x) < 2.0, "El marcador está en la columna de impacto")
-	_check(rock.global_position.y < LevelNineLayout.GROUND_TOP - 200.0 and rock.get_node("Rock").visible, "La roca cuelga visible arriba")
+	_check(rock.global_position.y < LevelNineLayout.GROUND_TOP - 200.0 and not rock.get_node("Rock").visible, "La roca espera arriba, invisible")
 	_check(rock.get_node("Rock").find_child("Ball", true, false) != null, "Es una bola de hierro")
 	_check(rock.get_node("Rock").find_child("Flame0", true, false) == null, "Ya no lleva llamas")
 	var spikes := 0
@@ -71,19 +71,20 @@ func _run() -> void:
 	_check(spikes == FallingRock.SPIKE_COUNT, "La bola lleva púas (%d)" % spikes)
 
 	await _wait_physics(58)
-	_check(rock.state == FallingRock.State.WARNING, "A ~1 s del aviso la bola sigue colgada")
+	_check(rock.state == FallingRock.State.WARNING, "A ~1 s del aviso la bola aún no se mueve")
 	_check(player.health.current_health == hp_before, "Colgada no hace daño a distancia")
 
 	# Tocar la bola colgada (inmóvil) también hace daño.
 	player.global_position = rock.global_position + Vector2(0.0, -34.0)
 	player.velocity = Vector2.ZERO
 	await _wait_physics(2)
-	_check(player.health.current_health == hp_before - 1, "Tocar la bola colgada quita un golpe")
-	_check(rock.state == FallingRock.State.WARNING, "La bola sigue colgada tras el contacto")
+	_check(player.health.current_health == hp_before, "Mientras es invisible no puede golpear")
+	_check(rock.state == FallingRock.State.WARNING, "Sigue esperando tras pasar por su sitio")
 	player.global_position = Vector2(x - 500.0, 600.0)
 	player.velocity = Vector2.ZERO
 	await _wait_physics(40)
 	_check(not is_instance_valid(rock) or rock.state != FallingRock.State.WARNING, "Cae %.1f s después de indicarse el punto de impacto" % FallingRock.TRIGGER_DELAY)
+	_check(not is_instance_valid(rock) or rock.get_node("Rock").visible, "Al moverse la bola se hace visible")
 	player.health.heal(99)
 	await _wait_physics(40)
 	hp_before = player.health.current_health

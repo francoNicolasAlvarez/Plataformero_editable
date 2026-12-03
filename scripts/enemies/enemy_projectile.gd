@@ -22,6 +22,8 @@ var direction: float = 1.0
 var vertical_speed: float = 0.0
 var velocity: Vector2 = Vector2.ZERO
 var impact_color: Color = FIRE_IMPACT
+## Cuerpo que el proyectil atraviesa (la plataforma donde se apoya la torreta).
+var ignored_body: Node = null
 var _life_left: float = 0.0
 var _spin_rate: float = 4.0
 var _sentry_style: bool = false
@@ -98,6 +100,8 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	# El impulso del jugador atraviesa los proyectiles sin dañar ni detenerlos.
 	if body is Player and (body as Player).is_intangible():
+		return
+	if ignored_body != null and body == ignored_body:
 		return
 	if body.has_method("take_damage") and not body.is_in_group("enemies"):
 		body.take_damage(_damage_against(body), self)

@@ -6,6 +6,7 @@ extends RefCounted
 const BUTTON_ACTIONS := {
 	"jump": JOY_BUTTON_A,
 	"dash": JOY_BUTTON_X,
+	"use_item": JOY_BUTTON_Y,
 	"pause": JOY_BUTTON_START,
 }
 

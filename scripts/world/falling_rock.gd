@@ -20,6 +20,9 @@ extends Area2D
 ## `TRIGGER_DELAY` (1,5 s) después de aparecer el marcador que indica dónde va a
 ## caer; el marcador parpadea cada vez más rápido (como mucho ~3 Hz).
 
+## 2026-12-03: mientras solo está el marcador la bola es INVISIBLE y no hace
+## daño; aparece (y puede golpear) cuando empieza a moverse.
+
 const TRIGGER_DELAY := 1.5
 const FALL_SPEED := 1500.0
 const OVERSHOOT := 260.0
@@ -58,6 +61,7 @@ func _ready() -> void:
 	add_child(shape)
 
 	_rock = _build_rock()
+	_rock.visible = false
 	add_child(_rock)
 
 	_marker = _build_marker()
@@ -83,13 +87,15 @@ func _physics_process(delta: float) -> void:
 	match state:
 		State.WARNING:
 			_time += delta
-			_hurt_touching_player()
 			_trigger_left -= delta
 			if _trigger_left <= 0.0:
 				_start_falling()
 			_update_marker()
 		State.FALLING:
 			global_position.y += FALL_SPEED * delta
+			_hurt_touching_player()
+			if state != State.FALLING:
+				return
 			if global_position.y >= target_y + OVERSHOOT:
 				_impact()
 
@@ -98,16 +104,17 @@ func _process(_delta: float) -> void:
 	_animate_flames()
 
 
-## Daño por contacto mientras cuelga (la invulnerabilidad del jugador evita
-## golpes repetidos en cada frame).
+## El jugador que ya estaba dentro cuando la bola arranca no dispara
+## `body_entered`: se comprueba también en cada frame de la caída.
 func _hurt_touching_player() -> void:
 	for body in get_overlapping_bodies():
 		if body is Player and not (body as Player).health.is_dead:
-			(body as Player).take_damage(damage, self)
+			_on_body_entered(body)
 
 
 func _start_falling() -> void:
 	state = State.FALLING
+	_rock.visible = true
 	_marker.modulate.a = 1.0
 
 
@@ -133,10 +140,6 @@ func _animate_flames() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if state == State.WARNING:
-		if body is Player:
-			(body as Player).take_damage(damage, self)
-		return
 	if state != State.FALLING:
 		return
 	if body is Player:

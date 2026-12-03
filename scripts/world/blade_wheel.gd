@@ -8,10 +8,12 @@ extends Area2D
 ##  - `spin_speed`: vueltas por segundo (más alto = más rápida).
 ##  - `arm_length`: largo de cada cuchilla en px (radio total de la rueda).
 ##  - `start_angle_degrees`: ángulo inicial (para desfasar varias ruedas).
+## 2026-12-03: hélice con silueta de X más marcada (brazos estrechos junto al
+## eje, punta ancha y eje pequeño; empieza en diagonal).
 ## En el editor se ve la rueda inmóvil; gira al ejecutar el nivel.
 
 const BLADE_COUNT := 4
-const HUB_RADIUS := 30.0
+const HUB_RADIUS := 20.0
 
 @export var clockwise: bool = true
 @export_range(0.05, 3.0, 0.05) var spin_speed: float = 0.5
@@ -105,10 +107,18 @@ func _rebuild() -> void:
 ## Cuchilla apuntando a +x: base ancha junto al eje y punta en `arm_length`.
 func _blade_points() -> PackedVector2Array:
 	var base := HUB_RADIUS * 0.6
-	return PackedVector2Array([
-		Vector2(base, -26.0),
-		Vector2(arm_length * 0.55, -34.0),
+	return _diagonal([
+		Vector2(base, -9.0),
+		Vector2(arm_length * 0.78, -21.0),
 		Vector2(arm_length, 0.0),
-		Vector2(arm_length * 0.55, 34.0),
-		Vector2(base, 26.0),
+		Vector2(arm_length * 0.78, 21.0),
+		Vector2(base, 9.0),
 	])
+
+
+## Gira la cuchilla 45° para que la rueda forme una X con el ángulo 0.
+func _diagonal(points: Array) -> PackedVector2Array:
+	var result := PackedVector2Array()
+	for point in points:
+		result.append((point as Vector2).rotated(PI * 0.25))
+	return result

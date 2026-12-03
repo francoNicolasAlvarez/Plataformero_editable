@@ -8,13 +8,14 @@ const BUS_MUSIC := "Music"
 const BUS_SFX := "SFX"
 const MIN_BRIGHTNESS := 0.55
 const MAX_BRIGHTNESS := 1.35
-const CONTROLS := ["move_left", "move_right", "move_down", "jump", "dash", "pause"]
+const CONTROLS := ["move_left", "move_right", "move_down", "jump", "dash", "use_item", "pause"]
 const DEFAULT_KEYS := {
 	"move_left": KEY_A,
 	"move_right": KEY_D,
 	"move_down": KEY_S,
 	"jump": KEY_SPACE,
-	"dash": KEY_CTRL,
+	"dash": KEY_TAB,
+	"use_item": KEY_CTRL,
 	"pause": KEY_ENTER,
 }
 const CONTROL_LABELS := {
@@ -23,6 +24,7 @@ const CONTROL_LABELS := {
 	"move_down": "Caer rápido",
 	"jump": "Saltar",
 	"dash": "Impulso",
+	"use_item": "Usar objeto",
 	"pause": "Pausa",
 }
 # Teclas secundarias fijas que se conservan aunque se remapee la principal
@@ -72,6 +74,9 @@ static func ensure_loaded() -> void:
 		var keycode := int(config.get_value("controls", action, bindings[action]))
 		if keycode > 0:
 			bindings[action] = keycode
+	# Ajustes guardados antes del 2026-12-03: Ctrl era el impulso.
+	if not config.has_section_key("controls", "use_item") and int(bindings["dash"]) == KEY_CTRL:
+		bindings["dash"] = KEY_TAB
 	_apply_bindings()
 	if fullscreen:
 		apply_display()

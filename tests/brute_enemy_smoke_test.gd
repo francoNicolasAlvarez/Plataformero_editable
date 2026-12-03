@@ -143,7 +143,7 @@ func _run() -> void:
 	await _wait_physics(10)
 	_check(is_instance_valid(passing) and not passing.is_queued_for_deletion(), "El peñasco no se rompe contra la pila de rocas")
 	var fresh_brute := BruteEnemy.new()
-	_check(is_equal_approx(fresh_brute.throw_interval, 4.4 / 1.25), "El bruto lanza un 25 %% más a menudo (%.2f s)" % fresh_brute.throw_interval)
+	_check(is_equal_approx(fresh_brute.throw_interval, 2.0), "El bruto lanza cada 2 s (%.2f s)" % fresh_brute.throw_interval)
 	fresh_brute.free()
 
 	print("")

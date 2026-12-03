@@ -6,6 +6,8 @@ extends Node2D
 ## Cada frame de física escribe `Player.wind_speed`. Dibuja rayas de viento en
 ## pantalla y una etiqueta con la dirección. Los tramos son diccionarios
 ## {"from": x, "to": x, "speed": px/s con signo}; fuera de ellos no hay viento.
+## 2026-12-03: líneas de viento onduladas con cola que se desvanece, remolinos y
+## hojas/arena arrastradas; más largas y rápidas cuanto más fuerte sopla.
 
 @export var segments: Array[Dictionary] = []
 @export var gust_period: float = 7.0
@@ -19,6 +21,11 @@ var _layer: CanvasLayer
 var _label: Label
 var _streaks: Array[Line2D] = []
 var _streak_offsets: Array[float] = []
+var _motes: Array[Polygon2D] = []
+
+const STREAKS := 34
+const MOTES := 18
+const STREAK_POINTS := 14
 
 
 func _ready() -> void:
@@ -60,14 +67,37 @@ func _process(delta: float) -> void:
 	var direction := signf(current_speed)
 	_label.text = "VIENTO " + ("»»»" if direction > 0.0 else "«««")
 	_label.modulate.a = 0.5 + 0.5 * strength
+	var span := size.x + 400.0
+	var area := size.y - 140.0
 	for index in _streaks.size():
 		var streak := _streaks[index]
-		var length := 40.0 + 120.0 * strength
-		_streak_offsets[index] += direction * (260.0 + 700.0 * strength) * delta
-		var x := fposmod(_streak_offsets[index], size.x + 200.0) - 100.0
-		var y := fposmod(float(index) * 97.0, size.y - 140.0) + 100.0
-		streak.points = PackedVector2Array([Vector2(x, y), Vector2(x - direction * length, y)])
-		streak.default_color = Color(1.0, 1.0, 1.0, 0.18 + 0.25 * strength)
+		var depth := 0.55 + 0.45 * float(index % 4) / 3.0
+		var length := (70.0 + 190.0 * strength) * depth
+		_streak_offsets[index] += direction * (260.0 + 700.0 * strength) * depth * delta
+		var head := fposmod(_streak_offsets[index], span) - 200.0
+		var y := fposmod(float(index) * 97.0, area) + 90.0
+		var points := PackedVector2Array()
+		for step in STREAK_POINTS:
+			# De la cola (0) a la cabeza (1).
+			var t := float(step) / float(STREAK_POINTS - 1)
+			var x := head - direction * length * (1.0 - t)
+			var point := Vector2(x, y + sin(x * 0.022 + float(index)) * 9.0 * depth)
+			# Una de cada seis acaba en un remolino.
+			if index % 6 == 0 and t > 0.7:
+				var curl := (t - 0.7) / 0.3
+				var angle := curl * TAU * 0.85
+				point += Vector2(direction * sin(angle), cos(angle) - 1.0) * 13.0 * depth
+			points.append(point)
+		streak.points = points
+		streak.width = 1.5 + 2.5 * depth * strength
+		streak.modulate.a = 0.35 + 0.55 * strength
+	for index in _motes.size():
+		var mote := _motes[index]
+		var x := fposmod(_time * (direction * (320.0 + 520.0 * strength)) + float(index) * 211.0, span) - 200.0
+		var y := fposmod(float(index) * 61.0, area) + 90.0 + sin(_time * 3.0 + float(index)) * 18.0
+		mote.position = Vector2(x, y)
+		mote.rotation = _time * (4.0 + float(index % 3)) * direction
+		mote.modulate.a = strength
 
 
 func _build_effects() -> void:
@@ -81,9 +111,21 @@ func _build_effects() -> void:
 	_label.add_theme_color_override("font_outline_color", Color("#16303f"))
 	_label.add_theme_constant_override("outline_size", 5)
 	_layer.add_child(_label)
-	for index in 22:
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1.0, 1.0, 1.0, 0.0))
+	fade.set_color(1, Color(1.0, 1.0, 1.0, 0.85))
+	for index in STREAKS:
 		var streak := Line2D.new()
-		streak.width = 2.0
+		streak.name = "Streak%d" % index
+		streak.gradient = fade
+		streak.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		streak.end_cap_mode = Line2D.LINE_CAP_ROUND
 		_layer.add_child(streak)
 		_streaks.append(streak)
-		_streak_offsets.append(float(index) * 83.0)
+		_streak_offsets.append(float(index) * 163.0)
+	for index in MOTES:
+		var mote := Polygon2D.new()
+		mote.polygon = PackedVector2Array([Vector2(-5, 0), Vector2(0, -2.5), Vector2(5, 0), Vector2(0, 2.5)])
+		mote.color = Color("#d8b56a") if index % 3 != 0 else Color("#8fbf5a")
+		_layer.add_child(mote)
+		_motes.append(mote)

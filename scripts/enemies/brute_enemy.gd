@@ -6,6 +6,9 @@ extends TrainingDummy
 ## a 45 grados que dibuja una parábola. Calcula la velocidad para que la roca
 ## caiga donde está el jugador (la gravedad del proyectil y el ángulo son
 ## fijos); el peñasco mide 1,5 veces el modelo del jugador (ver ThrownBoulder).
+## 2026-12-03: lanza SIEMPRE, cada `throw_interval` (2 s) hacia el lado donde
+## está el jugador, aunque no lo vea; a tiro apunta a su posición y si no,
+## tira hasta el final de su alcance. El aviso (temblor) se mantiene.
 
 
 const HEIGHT_FACTOR := 1.3
@@ -17,7 +20,7 @@ const FALLBACK_SPEED := 700.0
 
 @export_range(100.0, 900.0, 10.0) var throw_range: float = 560.0
 @export_range(60.0, 400.0, 10.0) var min_range: float = 120.0
-@export_range(0.5, 6.0, 0.05) var throw_interval: float = 3.52
+@export_range(0.5, 6.0, 0.05) var throw_interval: float = 2.0
 @export_range(0.0, 3000.0, 10.0) var gravity: float = 1400.0
 @export var boulder_gravity: float = 1200.0
 
@@ -58,22 +61,22 @@ func _process(delta: float) -> void:
 		return
 	_cooldown -= delta
 	var target := EnemySenses.player(self)
-	if target == null:
+	if target == null or target.health.is_dead:
+		_end_telegraph()
+		_cooldown = maxf(_cooldown, telegraph_time)
 		return
 	var offset := target.global_position - global_position
 	var direction := 1.0 if offset.x >= 0.0 else -1.0
 	visual.scale.x = direction * absf(visual.scale.y)
-	if absf(offset.x) < min_range or not EnemySenses.can_engage(self, offset, throw_range, 260.0):
-		_end_telegraph()
-		# Siempre hay aviso (2026-11-27): nunca lanza sin temblar antes.
-		_cooldown = maxf(_cooldown, telegraph_time)
-		return
 	if _cooldown > 0.0:
 		if _cooldown <= telegraph_time:
 			_update_telegraph(1.0 - _cooldown / telegraph_time, delta)
 		return
 	_end_telegraph()
-	throw_boulder(target.global_position)
+	if EnemySenses.can_engage(self, offset, throw_range, 260.0):
+		throw_boulder(target.global_position)
+	else:
+		throw_boulder(global_position + Vector2(direction * throw_range, 0.0))
 	_cooldown = throw_interval
 
 
@@ -162,7 +165,8 @@ func throw_boulder(target_position: Vector2) -> Node:
 	boulder.velocity = Vector2(direction * cos(angle), -sin(angle) * _gravity_sign) * speed
 	get_parent().add_child(boulder)
 	boulder.global_position = origin
-	Sfx.play("bomb", -14.0)
+	if EnemySenses.on_screen(self):
+		Sfx.play("bomb", -14.0)
 	return boulder
 
 

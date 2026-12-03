@@ -226,7 +226,7 @@ func _test_items_and_gravity() -> void:
 	await _wait_physics(5)
 	_check(player.held_item == rock, "roca: se agarra")
 	_check(locked != null and bool(locked.get_meta("channel_locked", false)), "roca: el guardián de la celda tiene escudo")
-	_check(rock.wants_dash() and rock.thrown, "roca: Ctrl la lanza")
+	_check(rock.throw_rock() and rock.thrown, "roca: usar objeto la lanza")
 	rock.global_position = target.global_position + Vector2(-70.0, -4.0)
 	rock.velocity = Vector2(500.0, 0.0)
 	await _wait_physics(60)

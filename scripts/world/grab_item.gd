@@ -2,9 +2,9 @@ class_name GrabItem
 extends CharacterBody2D
 ## Objeto sujetable (2026-11-24, mundo 6). Al tocarlo el jugador lo agarra y lo
 ## lleva sobre la cabeza (solo uno a la vez). Tres tipos:
-##  - CRATE (caja): con ABAJO en el suelo se deja delante y queda fija como un
+##  - CRATE (caja): con USAR OBJETO (Ctrl) en el suelo se deja delante y queda fija como un
 ##    peldaño sólido para llegar más alto.
-##  - ROCK (roca): con IMPULSO (Ctrl) se lanza hacia delante; derriba a los
+##  - ROCK (roca): con USAR OBJETO (Ctrl) se lanza hacia delante; derriba a los
 ##    enemigos sin candado (`ChannelLock`) y se rompe al chocar.
 ##  - SPRING (resorte): mientras se lleva, los saltos son un 55 % más altos;
 ##    gasta una carga por salto (3) y desaparece al agotarse.
@@ -143,9 +143,9 @@ func grab(player: Player) -> void:
 func _hint_text() -> String:
 	match kind:
 		Kind.CRATE:
-			return "ABAJO: dejar"
+			return "%s: dejar" % GameSettings.get_key_label("use_item")
 		Kind.ROCK:
-			return "IMPULSO: lanzar"
+			return "%s: lanzar" % GameSettings.get_key_label("use_item")
 	return "SALTO x%d" % charges
 
 
@@ -155,10 +155,8 @@ func _update_held() -> void:
 		return
 	var gsign := -1.0 if held_by.inverted_gravity else 1.0
 	global_position = held_by.global_position + Vector2(0.0, -46.0 * gsign)
-	if _hint.text == "SIN ESPACIO" and not Input.is_action_pressed("move_down"):
+	if _hint.text == "SIN ESPACIO" and not Input.is_action_pressed("use_item"):
 		_hint.text = _hint_text()
-	if kind == Kind.CRATE and Input.is_action_just_pressed("move_down") and held_by.is_on_floor():
-		place()
 
 
 func _detach() -> void:
@@ -192,8 +190,17 @@ func place() -> void:
 	Sfx.play("bomb", -16.0)
 
 
-## Lo llama Player antes del impulso: devuelve true si el objeto lo consume.
-func wants_dash() -> bool:
+## Botón USAR OBJETO: la caja se deja (en el suelo), la roca se lanza.
+func use() -> void:
+	if kind == Kind.CRATE:
+		if held_by != null and held_by.is_on_floor():
+			place()
+	elif kind == Kind.ROCK:
+		throw_rock()
+
+
+## Lanza la roca hacia delante; devuelve false si no hay roca en la mano.
+func throw_rock() -> bool:
 	if kind != Kind.ROCK or held_by == null:
 		return false
 	var player := held_by
