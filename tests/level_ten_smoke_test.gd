@@ -93,7 +93,7 @@ func _run() -> void:
 	var spawner := world.get_node_or_null("FlyingSpawner") as FlyingSpawner
 	_check(spawner != null and is_equal_approx(spawner.spawn_interval, 4.0), "Un murciélago cada 4 s")
 	_check(get_nodes_in_group("checkpoints").size() == 1, "El nivel 10 tiene un único control")
-	_check(get_nodes_in_group("healing_pickups").size() == 3, "El nivel 10 incluye tres hierbas")
+	_check(get_nodes_in_group("healing_pickups").size() == 2, "El nivel 10 incluye dos curas")
 	_check(get_nodes_in_group("coins").is_empty(), "El nivel 10 no tiene monedas")
 	_check(portal.global_position.x >= LevelTenLayout.END_START_X, "El portal está en la isla final")
 	_check(camera.limit_right == int(LevelTenLayout.LEVEL_WIDTH), "La cámara cubre todo el nivel 10")

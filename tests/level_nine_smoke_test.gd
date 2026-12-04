@@ -78,7 +78,7 @@ func _run() -> void:
 
 	_check(get_nodes_in_group("saws").size() == 3, "Hay una sierra en tres secciones")
 	_check(get_nodes_in_group("checkpoints").size() == 1, "El nivel 9 tiene un único control")
-	_check(get_nodes_in_group("healing_pickups").size() == 3, "El nivel 9 incluye tres hierbas")
+	_check(get_nodes_in_group("healing_pickups").size() == 2, "El nivel 9 incluye dos curas")
 	var checkpoint: Node2D = get_nodes_in_group("checkpoints")[0]
 	var expected_x := LevelNineLayout.section_start(LevelNineLayout.CHECKPOINT_SECTION) + 80.0
 	_check(absf(checkpoint.global_position.x - expected_x) < 1.0, "El control está en la sección central")

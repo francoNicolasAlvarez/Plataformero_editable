@@ -2042,3 +2042,10 @@ se añaden al final con el número siguiente.
      (sin regenerar): palancas nuevas sobre repisas (puentes A y C del 6-1,
      rastrillo derecho del 6-3, puerta y pared del 6-5). Al subir un puente ya
      no se reinician las palancas, solo los botones.
+
+114. **Curas al 30 % y 70 % (2026-12-04)**. Rollback previo:
+     `git reset --hard rollback/2026-12-04-01-antes-curas`. Cada nivel queda con
+     dos curas a esas alturas del recorrido y se eliminan las demás (el 7-5
+     sigue sin ninguna). En el 1-4 flotan sobre el pozo porque ahí no hay suelo
+     fijo. Herramienta `tools/place_herbs.gd`; prueba
+     `herb_placement_smoke_test`.

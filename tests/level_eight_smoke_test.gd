@@ -92,10 +92,7 @@ func _run() -> void:
 		_check(_has_node_at_x(spreads, expected_x, 616.0, 800.0, 40.0), "Arquero cerca de x=%d" % int(expected_x))
 
 	var herbs := level.get_tree().get_nodes_in_group("healing_pickups")
-	_check(herbs.size() == 6, "El nivel 8 conserva las 6 hierbas")
-	var herb_originals := [1450.0, 3950.0, 6450.0, 8850.0, 11250.0, 12200.0]
-	for original_x in herb_originals:
-		_check(_has_node_at_x(herbs, LevelEightLayout.mirror_x(original_x), 618.0), "Hierba reflejada en x=%d" % int(LevelEightLayout.mirror_x(original_x)))
+	_check(herbs.size() == 2, "El nivel 8 tiene sus dos curas")
 
 	Input.action_press("move_right")
 	await _wait_physics(10)

@@ -76,7 +76,7 @@ func _run() -> void:
 	_check(_count_named(level, "Tree") == 0, "El nivel 3 no tiene árboles")
 	_check(_count_named(level, "Bush") == 0, "El nivel 3 no tiene arbustos")
 	_check(coins.is_empty(), "La granja ya no tiene monedas")
-	_check(herbs.size() >= 3, "La granja contiene varias curaciones")
+	_check(herbs.size() == 2, "La granja contiene dos curaciones")
 	_check(portal.monitoring, "El portal del nivel 3 está activo desde el inicio")
 	_check(get_nodes_in_group("checkpoints").size() == 1, "La granja tiene un único control a mitad del recorrido")
 	_check(not hint.visible, "No hay aviso de portal bloqueado")

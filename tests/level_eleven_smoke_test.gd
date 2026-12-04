@@ -98,7 +98,7 @@ func _run() -> void:
 			fell += 1
 	_check(fell == 0, "Ningún enemigo cae al vacío")
 	_check(get_nodes_in_group("checkpoints").size() == 1, "El nivel 11 tiene un único control")
-	_check(get_nodes_in_group("healing_pickups").size() == 3, "El nivel 11 incluye tres hierbas")
+	_check(get_nodes_in_group("healing_pickups").size() == 2, "El nivel 11 incluye dos curas")
 	_check(get_nodes_in_group("coins").is_empty(), "El nivel 11 no tiene monedas")
 	_check(portal.global_position.x >= LevelElevenLayout.END_START_X, "El portal está en la isla final")
 	_check(camera.limit_right == int(LevelElevenLayout.LEVEL_WIDTH), "La cámara cubre todo el nivel 11")

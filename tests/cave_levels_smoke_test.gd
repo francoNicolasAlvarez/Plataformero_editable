@@ -98,7 +98,7 @@ func _check_sixteen(level: Node) -> void:
 	_check(crumbling.size() == 10, "Nivel 16: 10 plataformas que se derrumban (una por foso)")
 	_check(_of_type(world, SteamVent).is_empty(), "Nivel 16: sin respiraderos (presenta solo el derrumbe)")
 	_check(get_nodes_in_group("gimmick_zones").is_empty(), "Nivel 16: sin zonas oscuras")
-	_check(get_nodes_in_group("healing_herbs").size() == 3 or _herbs(level) == 3, "Nivel 16: tres hierbas")
+	_check(get_nodes_in_group("healing_herbs").size() == 3 or _herbs(level) == 2, "Nivel 16: dos curas")
 	_check(_crumbling_reaches_ground(crumbling, LevelSixteenLayout.START_WIDTH, LevelSixteenLayout.SECTION_START_X), "Nivel 16: cada plataforma que se derrumba alcanza los dos bordes del foso")
 
 
@@ -112,7 +112,7 @@ func _check_seventeen(level: Node) -> void:
 	_check(delays.size() >= 2, "Nivel 17: los respiraderos están desfasados")
 	_check(world.get_node_or_null("RockfallSpawner") != null, "Nivel 17: caen rocas")
 	_check(_of_type(world, CrumblingPlatform).is_empty(), "Nivel 17: sin plataformas que se derrumban")
-	_check(_herbs(level) == 3, "Nivel 17: tres hierbas")
+	_check(_herbs(level) == 2, "Nivel 17: dos curas")
 
 
 func _check_eighteen(level: Node) -> void:
@@ -127,7 +127,7 @@ func _check_eighteen(level: Node) -> void:
 	_check(lit, "Nivel 18: el control queda fuera de la oscuridad")
 	_check(world.get_node_or_null("FlyingSpawner") != null, "Nivel 18: hay murciélagos")
 	_check(_of_type(world, SteamVent).size() == 2, "Nivel 18: dos respiraderos entre las zonas")
-	_check(_herbs(level) == 3, "Nivel 18: tres hierbas")
+	_check(_herbs(level) == 2, "Nivel 18: dos curas")
 
 
 func _check_nineteen(level: Node) -> void:
@@ -142,7 +142,7 @@ func _check_nineteen(level: Node) -> void:
 	_check(_of_type(world, SteamVent).size() == 2, "Nivel 19: dos respiraderos en las cornisas")
 	_check(_of_type(world, DarkZone).size() == 1, "Nivel 19: un tramo a oscuras")
 	_check(not get_nodes_in_group("sky_sentries").is_empty(), "Nivel 19: hay centinela superior")
-	_check(_herbs(level) == 3, "Nivel 19: tres hierbas")
+	_check(_herbs(level) == 2, "Nivel 19: dos curas")
 	var max_gap := 0.0
 	for index in range(LevelNineteenLayout.ROUTE_COUNT - 1):
 		var width_a := LevelNineteenLayout.LEDGE_WIDTH if index in LevelNineteenLayout.LEDGES else LevelNineteenLayout.PLATFORM_WIDTH
@@ -165,7 +165,7 @@ func _check_twenty(level: Node) -> void:
 	_check(world.get_node_or_null("FlyingSpawner") != null, "Nivel 20: hay murciélagos")
 	_check(not get_nodes_in_group("sky_sentries").is_empty(), "Nivel 20: hay centinela superior")
 	_check(_of_type(world, DarkZone).size() == 1, "Nivel 20: último tramo a oscuras")
-	_check(_herbs(level) == 1, "Nivel 20: una hierba en la isla del control")
+	_check(_herbs(level) == 2, "Nivel 20: dos curas")
 	_check(world.get_node_or_null("CollapseFinalBrute") != null, "Nivel 20: bruto en la isla final")
 	var max_gap := 0.0
 	for chain in LevelTwentyLayout.ISLAND_COUNT + 1:

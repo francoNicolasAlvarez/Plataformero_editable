@@ -122,7 +122,7 @@ func _check_twelve(level: Node) -> void:
 	_check(_count(_is_orb) == 2 and get_nodes_in_group("enemies").filter(func(e: Node) -> bool: return e is OrbEnemy and e.axis == OrbEnemy.Axis.VERTICAL).size() == 1, "Nivel 12: 2 orbes, 1 vertical")
 	_check(_count(_is_archer) == 3 and _count(_is_mage) == 2, "Nivel 12: arqueros y magos")
 	_check(get_nodes_in_group("saws").size() == 2, "Nivel 12: sierras en el suelo")
-	_check(get_nodes_in_group("healing_pickups").size() == 3, "Nivel 12: tres hierbas")
+	_check(get_nodes_in_group("healing_pickups").size() == 2, "Nivel 12: dos curas")
 	var kinds := {}
 	for node in world.get_children():
 		if node is Platform:
