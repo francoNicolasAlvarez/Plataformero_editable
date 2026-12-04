@@ -124,10 +124,9 @@ func _vertical_patrol() -> void:
 		_vertical_dir = -1.0
 	elif global_position.y <= _origin_y - vertical_range:
 		_vertical_dir = 1.0
+	# Atraviesa plataformas (2026-12-04): se mueve sin colisionar.
 	velocity = Vector2(0.0, _vertical_dir * vertical_speed)
-	move_and_slide()
-	if get_slide_collision_count() > 0:
-		_vertical_dir = -_vertical_dir
+	global_position += velocity * get_physics_process_delta_time()
 
 
 func _in_range(target: Node2D, factor: float) -> bool:

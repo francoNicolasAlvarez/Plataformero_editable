@@ -18,6 +18,9 @@ extends Node2D
 ## Camino de la salida (solo niveles con ruta, como el laberinto): puntos que
 ## alimentan la barra de progreso y las medallas.
 @export var route_points: PackedVector2Array = PackedVector2Array()
+## Cuenta atrás al reaparecer según cuántas banderas se activaron (1, 2, 3...).
+## Vacío = regla normal (el tiempo que quedaba al activar el control).
+@export var respawn_times_by_flags: PackedFloat32Array = PackedFloat32Array()
 @export var gold_medal_time: float = 35.0
 @export var silver_medal_time: float = 50.0
 @export var bronze_medal_time: float = 70.0
@@ -54,6 +57,7 @@ var _route_length: float = 0.0
 var _timer_expired: bool = false
 var _lives: int = MAX_LIVES
 var _level_deaths: int = 0
+var _flags_taken: int = 0
 var _respawn_point: Vector2 = Vector2.ZERO
 ## Tiempo que sobraba al activar el último control (2026-11-24); al reaparecer la
 ## cuenta regresiva vuelve a ese valor. Sin control activado, el límite completo.
@@ -790,6 +794,9 @@ func _on_checkpoint_activated(checkpoint: Checkpoint) -> void:
 		_time_left = _timer.remaining
 		_update_timer_label()
 	_respawn_time_left = _timer.remaining
+	_flags_taken += 1
+	if not respawn_times_by_flags.is_empty():
+		_respawn_time_left = respawn_times_by_flags[mini(_flags_taken, respawn_times_by_flags.size()) - 1]
 	SaveGame.set_level(level_variant)
 	_show_checkpoint_banner()
 

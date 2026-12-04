@@ -3,37 +3,25 @@
 [ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1_ihmsl"]
 [ext_resource type="Script" path="res://scripts/levels/level_one_extension.gd" id="2_gxg2x"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_tic65"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="4_sspwa"]
 [ext_resource type="Script" path="res://scripts/player/player_stats.gd" id="5_3v66v"]
 [ext_resource type="PackedScene" path="res://scenes/world/exit_portal.tscn" id="6_cik5h"]
-[ext_resource type="Script" path="res://scripts/world/exit_portal.gd" id="7_5r7hx"]
 [ext_resource type="PackedScene" path="res://scenes/camera/horizontal_camera.tscn" id="8_jyv07"]
-[ext_resource type="Script" path="res://scripts/camera/horizontal_camera.gd" id="9_h68or"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="10_1dyuw"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_overlay.tscn" id="11_d4qi5"]
-[ext_resource type="Script" path="res://scripts/ui/pause_overlay.gd" id="12_fcxcv"]
 [ext_resource type="PackedScene" path="res://scenes/world/platform.tscn" id="13_i3t1i"]
-[ext_resource type="Script" path="res://scripts/world/platform.gd" id="14_pmrcu"]
 [ext_resource type="PackedScene" path="res://scenes/world/fall_zone.tscn" id="15_vh1ih"]
-[ext_resource type="Script" path="res://scripts/world/fall_zone.gd" id="16_v8va5"]
 [ext_resource type="PackedScene" path="res://scenes/world/launch_pad.tscn" id="17_p4t10"]
-[ext_resource type="Script" path="res://scripts/world/launch_pad.gd" id="18_1p1v7"]
 [ext_resource type="PackedScene" path="res://scenes/world/blade_wheel.tscn" id="19_lyn6m"]
-[ext_resource type="Script" path="res://scripts/world/blade_wheel.gd" id="20_o05l8"]
 [ext_resource type="PackedScene" path="res://scenes/world/proximity_mine.tscn" id="21_fjyak"]
-[ext_resource type="Script" path="res://scripts/world/proximity_mine.gd" id="22_jj05x"]
+[ext_resource type="Script" path="res://scripts/decor/front_clouds.gd" id="22_d6rqg"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spread_enemy.tscn" id="23_0vrhr"]
-[ext_resource type="Script" path="res://scripts/enemies/spread_enemy.gd" id="24_4erkw"]
+[ext_resource type="Script" path="res://scripts/enemies/eagle_spawner.gd" id="23_f7ofv"]
+[ext_resource type="Script" path="res://scripts/decor/theme_decor.gd" id="24_3754n"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/ranged_enemy.tscn" id="25_idnx6"]
-[ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="26_1ruw1"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slug_enemy.tscn" id="27_781yo"]
-[ext_resource type="Script" path="res://scripts/enemies/slug_enemy.gd" id="28_504og"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spearman_enemy.tscn" id="29_wgijk"]
-[ext_resource type="Script" path="res://scripts/enemies/spearman_enemy.gd" id="30_egcgy"]
 [ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="31_sivvt"]
-[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="32_k2gwi"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/healing_herb.tscn" id="33_jx1rv"]
-[ext_resource type="Script" path="res://scripts/pickups/healing_herb.gd" id="34_b82uc"]
 [ext_resource type="Script" path="res://scripts/enemies/flying_spawner.gd" id="35_gamqk"]
 [ext_resource type="Script" path="res://scripts/enemies/vacuum_sentry.gd" id="36_x5l0x"]
 
@@ -61,6 +49,7 @@ next_level_path = "res://scenes/levels/level_twentyfive.tscn"
 level_name = "NIVEL 5-4"
 baked = true
 route_points = PackedVector2Array(150, 616, 920, 616, 1500, 563, 2300, 523, 3100, 573, 3900, 503, 4700, 563, 5500, 533, 6300, 483, 7100, 543, 7900, 563, 8650, 616, 9150, 616)
+respawn_times_by_flags = PackedFloat32Array()
 gold_medal_time = 23.0
 silver_medal_time = 29.0
 metadata/start_point = Vector2(150, 610)
@@ -146,39 +135,25 @@ script = ExtResource("2_gxg2x")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=640113124]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1644761851 groups=["player"] instance=ExtResource("3_tic65")]
+[node name="Player" parent="." unique_id=1644761851 instance=ExtResource("3_tic65")]
 position = Vector2(150, 610)
-collision_layer = 2
-collision_mask = 5
-floor_snap_length = 6.0
-script = ExtResource("4_sspwa")
 stats = SubResource("Resource_ogwxw")
 
-[node name="ExitPortal" type="Area2D" parent="." unique_id=54501048 instance=ExtResource("6_cik5h")]
+[node name="ExitPortal" parent="." unique_id=54501048 instance=ExtResource("6_cik5h")]
 position = Vector2(9150, 580)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_5r7hx")
 
-[node name="Camera" type="Camera2D" parent="." unique_id=958878309 groups=["camera"] instance=ExtResource("8_jyv07")]
+[node name="Camera" parent="." unique_id=958878309 instance=ExtResource("8_jyv07")]
 position = Vector2(150, 360)
-zoom = Vector2(0.62, 0.62)
 limit_left = 0
 limit_top = 0
 limit_right = 9400
 limit_bottom = 720
-limit_smoothed = true
-script = ExtResource("9_h68or")
 target_path = NodePath("../Player")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1913398666 instance=ExtResource("10_1dyuw")]
-layer = 10
+[node name="HUD" parent="." unique_id=1913398666 instance=ExtResource("10_1dyuw")]
 
-[node name="PauseOverlay" type="CanvasLayer" parent="." unique_id=979263267 instance=ExtResource("11_d4qi5")]
-process_mode = 3
-layer = 20
+[node name="PauseOverlay" parent="." unique_id=979263267 instance=ExtResource("11_d4qi5")]
 visible = false
-script = ExtResource("12_fcxcv")
 
 [node name="LevelTwentyfourGenerated" type="Node2D" parent="." unique_id=39841203]
 
@@ -763,277 +738,185 @@ polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Platform" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=1250534747 instance=ExtResource("13_i3t1i")]
+[node name="Platform" parent="LevelTwentyfourGenerated" unique_id=1250534747 instance=ExtResource("13_i3t1i")]
 position = Vector2(500, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
 
-[node name="AnimatableBody2D_132" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=2088951441 instance=ExtResource("13_i3t1i")]
+[node name="AnimatableBody2D_132" parent="LevelTwentyfourGenerated" unique_id=2088951441 instance=ExtResource("13_i3t1i")]
 position = Vector2(8950, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(900, 80)
 platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
 
-[node name="CloudLow0" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=211074300 instance=ExtResource("13_i3t1i")]
+[node name="CloudLow0" parent="LevelTwentyfourGenerated" unique_id=211074300 instance=ExtResource("13_i3t1i")]
 position = Vector2(1500, 600)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(340, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudLow1" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=942343098 instance=ExtResource("13_i3t1i")]
+[node name="CloudLow1" parent="LevelTwentyfourGenerated" unique_id=942343098 instance=ExtResource("13_i3t1i")]
 position = Vector2(2300, 560)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(340, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudLow2" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=654447477 instance=ExtResource("13_i3t1i")]
+[node name="CloudLow2" parent="LevelTwentyfourGenerated" unique_id=654447477 instance=ExtResource("13_i3t1i")]
 position = Vector2(3100, 610)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(340, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudLow3" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=1759279725 instance=ExtResource("13_i3t1i")]
+[node name="CloudLow3" parent="LevelTwentyfourGenerated" unique_id=1759279725 instance=ExtResource("13_i3t1i")]
 position = Vector2(3900, 540)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(340, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudLow4" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=435206893 instance=ExtResource("13_i3t1i")]
+[node name="CloudLow4" parent="LevelTwentyfourGenerated" unique_id=435206893 instance=ExtResource("13_i3t1i")]
 position = Vector2(4700, 600)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(520, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudLow5" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=2126019502 instance=ExtResource("13_i3t1i")]
+[node name="CloudLow5" parent="LevelTwentyfourGenerated" unique_id=2126019502 instance=ExtResource("13_i3t1i")]
 position = Vector2(5500, 570)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(340, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudLow6" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=2127352879 instance=ExtResource("13_i3t1i")]
+[node name="CloudLow6" parent="LevelTwentyfourGenerated" unique_id=2127352879 instance=ExtResource("13_i3t1i")]
 position = Vector2(6300, 520)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(340, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudLow7" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=1058040593 instance=ExtResource("13_i3t1i")]
+[node name="CloudLow7" parent="LevelTwentyfourGenerated" unique_id=1058040593 instance=ExtResource("13_i3t1i")]
 position = Vector2(7100, 580)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(340, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudLow8" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=982172801 instance=ExtResource("13_i3t1i")]
+[node name="CloudLow8" parent="LevelTwentyfourGenerated" unique_id=982172801 instance=ExtResource("13_i3t1i")]
 position = Vector2(7900, 600)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(340, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudHigh0" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=1376310840 instance=ExtResource("13_i3t1i")]
+[node name="CloudHigh0" parent="LevelTwentyfourGenerated" unique_id=1376310840 instance=ExtResource("13_i3t1i")]
 position = Vector2(2820, 220)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(320, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudHigh1" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=18010132 instance=ExtResource("13_i3t1i")]
+[node name="CloudHigh1" parent="LevelTwentyfourGenerated" unique_id=18010132 instance=ExtResource("13_i3t1i")]
 position = Vector2(3560, 180)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(320, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudHigh2" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=742782637 instance=ExtResource("13_i3t1i")]
+[node name="CloudHigh2" parent="LevelTwentyfourGenerated" unique_id=742782637 instance=ExtResource("13_i3t1i")]
 position = Vector2(4300, 200)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(320, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="CloudHigh3" type="AnimatableBody2D" parent="LevelTwentyfourGenerated" unique_id=1453591646 instance=ExtResource("13_i3t1i")]
+[node name="CloudHigh3" parent="LevelTwentyfourGenerated" unique_id=1453591646 instance=ExtResource("13_i3t1i")]
 position = Vector2(5040, 230)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_pmrcu")
 platform_size = Vector2(320, 26)
 platform_color = Color(0.9098039, 0.94509804, 0.98039216, 1)
 
-[node name="FallZoneClouds" type="Area2D" parent="LevelTwentyfourGenerated" unique_id=9259974 instance=ExtResource("15_vh1ih")]
+[node name="FallZoneClouds" parent="LevelTwentyfourGenerated" unique_id=9259974 instance=ExtResource("15_vh1ih")]
 position = Vector2(4700, 780)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_v8va5")
 zone_size = Vector2(10200, 120)
 
-[node name="CloudBouncePad" type="Area2D" parent="LevelTwentyfourGenerated" unique_id=1803274567 instance=ExtResource("17_p4t10")]
+[node name="CloudBouncePad" parent="LevelTwentyfourGenerated" unique_id=1803274567 instance=ExtResource("17_p4t10")]
 position = Vector2(2190, 535)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("18_1p1v7")
 mode = 1
 launch_direction = Vector2(0.35, -1)
 launch_speed = 850.0
 control_lock = 0.15
 zone_size = Vector2(90, 24)
 
-[node name="CloudWheel0" type="Area2D" parent="LevelTwentyfourGenerated" unique_id=585297172 instance=ExtResource("19_lyn6m")]
+[node name="CloudWheel0" parent="LevelTwentyfourGenerated" unique_id=585297172 instance=ExtResource("19_lyn6m")]
 position = Vector2(3100, 477)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("20_o05l8")
 spin_speed = 0.3
 arm_length = 90.0
 
-[node name="CloudWheel1" type="Area2D" parent="LevelTwentyfourGenerated" unique_id=566535153 instance=ExtResource("19_lyn6m")]
+[node name="CloudWheel1" parent="LevelTwentyfourGenerated" unique_id=566535153 instance=ExtResource("19_lyn6m")]
 position = Vector2(6300, 387)
 rotation = 0.7853982
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("20_o05l8")
 clockwise = false
 spin_speed = 0.3
 arm_length = 90.0
 start_angle_degrees = 45.0
 
-[node name="CloudMine0" type="Node2D" parent="LevelTwentyfourGenerated" unique_id=180535203 groups=["traps"] instance=ExtResource("21_fjyak")]
+[node name="CloudMine0" parent="LevelTwentyfourGenerated" unique_id=180535203 instance=ExtResource("21_fjyak")]
 position = Vector2(3990, 527)
-script = ExtResource("22_jj05x")
 active_time = 0.4
 cooldown_time = 1000000000.0
 auto_cycle = false
 
-[node name="CloudMine1" type="Node2D" parent="LevelTwentyfourGenerated" unique_id=2088922581 groups=["traps"] instance=ExtResource("21_fjyak")]
+[node name="CloudMine1" parent="LevelTwentyfourGenerated" unique_id=2088922581 instance=ExtResource("21_fjyak")]
 position = Vector2(7010, 567)
-script = ExtResource("22_jj05x")
 active_time = 0.4
 cooldown_time = 1000000000.0
 auto_cycle = false
 
-[node name="CloudMine2" type="Node2D" parent="LevelTwentyfourGenerated" unique_id=1380255006 groups=["traps"] instance=ExtResource("21_fjyak")]
+[node name="CloudMine2" parent="LevelTwentyfourGenerated" unique_id=1380255006 instance=ExtResource("21_fjyak")]
 position = Vector2(2405, 547)
-script = ExtResource("22_jj05x")
 active_time = 0.4
 cooldown_time = 1000000000.0
 auto_cycle = false
 
-[node name="CloudArcher0" type="CharacterBody2D" parent="LevelTwentyfourGenerated" unique_id=649911031 groups=["enemies"] instance=ExtResource("23_0vrhr")]
+[node name="CloudArcher0" parent="LevelTwentyfourGenerated" unique_id=649911031 instance=ExtResource("23_0vrhr")]
 position = Vector2(1570, 535)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("24_4erkw")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="CloudMage0" type="CharacterBody2D" parent="LevelTwentyfourGenerated" unique_id=1786706608 groups=["enemies"] instance=ExtResource("25_idnx6")]
+[node name="CloudMage0" parent="LevelTwentyfourGenerated" unique_id=1786706608 instance=ExtResource("25_idnx6")]
 position = Vector2(5560, 503)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("26_1ruw1")
 shoot_range = 520.0
 
-[node name="CloudSlug0" type="CharacterBody2D" parent="LevelTwentyfourGenerated" unique_id=1967634213 groups=["enemies"] instance=ExtResource("27_781yo")]
+[node name="CloudSlug0" parent="LevelTwentyfourGenerated" unique_id=1967634213 instance=ExtResource("27_781yo")]
 position = Vector2(4540, 569)
-collision_layer = 4
-script = ExtResource("28_504og")
 
-[node name="CloudArcher1" type="CharacterBody2D" parent="LevelTwentyfourGenerated" unique_id=1202905927 groups=["enemies"] instance=ExtResource("23_0vrhr")]
+[node name="CloudArcher1" parent="LevelTwentyfourGenerated" unique_id=1202905927 instance=ExtResource("23_0vrhr")]
 position = Vector2(7990, 535)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("24_4erkw")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="CloudHighMage0" type="CharacterBody2D" parent="LevelTwentyfourGenerated" unique_id=1276825763 groups=["enemies"] instance=ExtResource("25_idnx6")]
+[node name="CloudHighMage0" parent="LevelTwentyfourGenerated" unique_id=1276825763 instance=ExtResource("25_idnx6")]
 position = Vector2(2910, 153)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("26_1ruw1")
 shoot_range = 520.0
 
-[node name="CloudHighMage1" type="CharacterBody2D" parent="LevelTwentyfourGenerated" unique_id=1912498969 groups=["enemies"] instance=ExtResource("25_idnx6")]
+[node name="CloudHighMage1" parent="LevelTwentyfourGenerated" unique_id=1912498969 instance=ExtResource("25_idnx6")]
 position = Vector2(3650, 113)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("26_1ruw1")
 shoot_range = 520.0
 
-[node name="CloudHighMage2" type="CharacterBody2D" parent="LevelTwentyfourGenerated" unique_id=452235760 groups=["enemies"] instance=ExtResource("25_idnx6")]
+[node name="CloudHighMage2" parent="LevelTwentyfourGenerated" unique_id=452235760 instance=ExtResource("25_idnx6")]
 position = Vector2(4390, 133)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("26_1ruw1")
 shoot_range = 520.0
 
-[node name="CloudHighMage3" type="CharacterBody2D" parent="LevelTwentyfourGenerated" unique_id=1538060110 groups=["enemies"] instance=ExtResource("25_idnx6")]
+[node name="CloudHighMage3" parent="LevelTwentyfourGenerated" unique_id=1538060110 instance=ExtResource("25_idnx6")]
 position = Vector2(5130, 163)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("26_1ruw1")
 shoot_range = 520.0
 
-[node name="CloudGuard0" type="CharacterBody2D" parent="LevelTwentyfourGenerated" unique_id=631474209 groups=["enemies"] instance=ExtResource("29_wgijk")]
+[node name="CloudGuard0" parent="LevelTwentyfourGenerated" unique_id=631474209 instance=ExtResource("29_wgijk")]
 position = Vector2(8980, 610)
-collision_layer = 4
-script = ExtResource("30_egcgy")
 
-[node name="CloudGuard1" type="CharacterBody2D" parent="LevelTwentyfourGenerated" unique_id=1490869412 groups=["enemies"] instance=ExtResource("29_wgijk")]
+[node name="CloudGuard1" parent="LevelTwentyfourGenerated" unique_id=1490869412 instance=ExtResource("29_wgijk")]
 position = Vector2(9140, 610)
-collision_layer = 4
-script = ExtResource("30_egcgy")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
 
-[node name="Checkpoint" type="Area2D" parent="LevelTwentyfourGenerated" unique_id=627682686 instance=ExtResource("31_sivvt")]
+[node name="Checkpoint" parent="LevelTwentyfourGenerated" unique_id=627682686 instance=ExtResource("31_sivvt")]
 position = Vector2(4860, 539)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("32_k2gwi")
 
-[node name="HealingHerb" type="Area2D" parent="LevelTwentyfourGenerated" unique_id=1617728302 groups=["healing_pickups"] instance=ExtResource("33_jx1rv")]
+[node name="HealingHerb" parent="LevelTwentyfourGenerated" unique_id=1617728302 instance=ExtResource("33_jx1rv")]
 position = Vector2(2959, 563)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("34_b82uc")
 
-[node name="Area2D_133" type="Area2D" parent="LevelTwentyfourGenerated" unique_id=363885056 groups=["healing_pickups"] instance=ExtResource("33_jx1rv")]
+[node name="Area2D_133" parent="LevelTwentyfourGenerated" unique_id=363885056 instance=ExtResource("33_jx1rv")]
 position = Vector2(6413, 473)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("34_b82uc")
 
 [node name="FlyingSpawner" type="Node2D" parent="LevelTwentyfourGenerated" unique_id=1554044845]
 script = ExtResource("35_gamqk")
@@ -1047,3 +930,18 @@ side_margin = 40.0
 z_index = 6
 position = Vector2(120.00004, 772.5806)
 script = ExtResource("36_x5l0x")
+
+[node name="FrontClouds" type="CanvasLayer" parent="LevelTwentyfourGenerated" unique_id=523792766]
+script = ExtResource("22_d6rqg")
+
+[node name="EagleSpawner" type="Node2D" parent="LevelTwentyfourGenerated" unique_id=1454299383]
+script = ExtResource("23_f7ofv")
+spawn_interval = 4.0
+initial_delay = 3.0
+min_height = 130.0
+max_height = 560.0
+
+[node name="ThemeDecor" type="Node2D" parent="LevelTwentyfourGenerated" unique_id=306937227]
+script = ExtResource("24_3754n")
+theme = "clouds"
+level_width = 9400.0

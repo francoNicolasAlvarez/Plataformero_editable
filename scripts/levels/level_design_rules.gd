@@ -132,7 +132,10 @@ static func min_herbs(number: int) -> int:
 
 ## Controles que debe tener el nivel `number` (R7).
 static func expected_checkpoints(number: int) -> int:
-	return 0 if number in NO_CHECKPOINT_LEVELS else 1
+	if number in NO_CHECKPOINT_LEVELS:
+		return 0
+	# 5-5 (2026-12-04): una bandera en cada extremo y otra en el piso superior.
+	return 3 if number == 25 else 1
 
 
 ## R11: elementos peligrosos junto a la salida de un portal enlazado.

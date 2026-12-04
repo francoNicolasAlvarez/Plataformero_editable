@@ -41,6 +41,11 @@ const SPIKE_SOURCE_WIDTH := 140.0
 @export_range(0.0, 5.0, 0.05) var circle_speed: float = 1.0
 @export_range(-6.0, 6.0, 0.05) var rotation_speed: float = 0.0
 @export_range(1, 99, 1) var spike_damage: int = 15
+## Suelo resbaladizo (2026-12-04, gruta): al jugador le cuesta frenar y girar.
+@export var slippery: bool = false:
+	set(value):
+		slippery = value
+		_refresh()
 ## Cinta transportadora (2026-11-23): arrastra a quien está encima a esta
 ## velocidad horizontal (px/s; el signo es el sentido). 0 = plataforma normal.
 @export_range(-800.0, 800.0, 5.0) var conveyor_speed: float = 0.0:
@@ -161,8 +166,37 @@ func _refresh() -> void:
 			collision.shape = shape
 		shape.size = platform_size
 
+	_refresh_ice()
 	_refresh_conveyor()
 	_refresh_spikes()
+
+
+## Lámina brillante que delata el suelo resbaladizo.
+func _refresh_ice() -> void:
+	var old := get_node_or_null("IceSheet")
+	if old != null:
+		old.free()
+	if not slippery:
+		return
+	var sheet := Node2D.new()
+	sheet.name = "IceSheet"
+	add_child(sheet)
+	var half := platform_size * 0.5
+	var film := Polygon2D.new()
+	film.color = Color(0.72, 0.9, 1.0, 0.55)
+	film.polygon = PackedVector2Array([Vector2(-half.x, -half.y), Vector2(half.x, -half.y), Vector2(half.x, -half.y + 10.0), Vector2(-half.x, -half.y + 10.0)])
+	sheet.add_child(film)
+	var x := -half.x + 18.0
+	while x < half.x - 30.0:
+		var glint := Line2D.new()
+		glint.points = PackedVector2Array([Vector2(x, -half.y + 8.0), Vector2(x + 14.0, -half.y + 2.0)])
+		glint.width = 2.0
+		glint.default_color = Color(1.0, 1.0, 1.0, 0.85)
+		sheet.add_child(glint)
+		x += 56.0
+	var outline := get_node_or_null("Outline")
+	if outline != null:
+		move_child(outline, -1)
 
 
 func _refresh_conveyor() -> void:

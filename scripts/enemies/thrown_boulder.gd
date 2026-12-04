@@ -14,6 +14,8 @@ const DIAMETER := PLAYER_HEIGHT * SIZE_FACTOR
 @export var fall_gravity: float = 1200.0
 @export var lifetime: float = 6.0
 
+## Las del bruto atraviesan plataformas (2026-12-04); las de catapulta no.
+var pierces_platforms: bool = false
 var velocity: Vector2 = Vector2.ZERO
 
 var _life_left: float = 0.0
@@ -49,6 +51,8 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	# Las rocas del bruto no chocan con su propia pila de rocas.
 	if body is RockPile:
+		return
+	if pierces_platforms and not body is Player:
 		return
 	if body is Player and (body as Player).is_intangible():
 		return

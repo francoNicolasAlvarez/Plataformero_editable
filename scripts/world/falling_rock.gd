@@ -33,6 +33,8 @@ const SPIKE_LENGTH := 16.0
 enum State { WARNING, FALLING, DONE }
 
 @export var damage: int = 15
+## Peñasco de piedra irregular en lugar de la bola de púas.
+@export var boulder_look: bool = false
 
 var target_y: float = 0.0
 var start_y: float = 0.0
@@ -60,7 +62,7 @@ func _ready() -> void:
 	shape.shape = circle
 	add_child(shape)
 
-	_rock = _build_rock()
+	_rock = _build_boulder() if boulder_look else _build_rock()
 	_rock.visible = false
 	add_child(_rock)
 
@@ -184,6 +186,41 @@ func _build_marker() -> Node2D:
 	outline.default_color = Color.BLACK
 	marker.add_child(outline)
 	return marker
+
+
+func _build_boulder() -> Node2D:
+	var rock := Node2D.new()
+	rock.name = "Rock"
+	rock.z_index = 5
+	var factors := [1.0, 0.82, 0.98, 0.88, 1.0, 0.8, 0.95, 0.86, 1.0, 0.9]
+	var points := PackedVector2Array()
+	for index in factors.size():
+		points.append(Vector2.from_angle(TAU * float(index) / float(factors.size())) * (BALL_RADIUS + 9.0) * float(factors[index]))
+	var body := Polygon2D.new()
+	body.name = "Ball"
+	body.polygon = points
+	body.color = Color("#8a7a68")
+	rock.add_child(body)
+	var light := Polygon2D.new()
+	light.color = Color("#a8977f")
+	light.polygon = PackedVector2Array([points[6] * 0.9, points[7] * 0.9, points[8] * 0.9, Vector2(-2.0, -4.0)])
+	rock.add_child(light)
+	var shade := Polygon2D.new()
+	shade.color = Color("#5f5246")
+	shade.polygon = PackedVector2Array([points[0] * 0.92, points[1] * 0.92, points[2] * 0.92, points[3] * 0.92, Vector2(2.0, 5.0)])
+	rock.add_child(shade)
+	var crack := Line2D.new()
+	crack.points = PackedVector2Array([Vector2(-6, -16), Vector2(1, -5), Vector2(-4, 4), Vector2(3, 14)])
+	crack.width = 2.0
+	crack.default_color = Color("#3d342b")
+	rock.add_child(crack)
+	var outline := Line2D.new()
+	outline.points = points
+	outline.closed = true
+	outline.width = 3.0
+	outline.default_color = Color.BLACK
+	rock.add_child(outline)
+	return rock
 
 
 func _build_rock() -> Node2D:

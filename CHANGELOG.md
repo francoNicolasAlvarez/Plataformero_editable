@@ -2056,3 +2056,22 @@ se añaden al final con el número siguiente.
        gradualmente y se desvanecen en los bordes.
      - Centinela del cielo: colores vivos con halo, dibujado por encima del
        viñeteado, y más abajo (`top_margin` 170) para verse entero.
+
+116. **Apariencia y mecánicas de las zonas 2 a 6 (2026-12-04)**. Rollback previo:
+     `git reset --hard rollback/2026-12-04-03-antes-niveles-visual`.
+     - Decorado temático (`ThemeDecor`) en 2-5, 3-3, 3-4, 3-5 (tornados de 3
+       fotogramas), 4-1 a 4-5, 5-1 a 5-5 y 6-1.
+     - 4-1: suelo resbaladizo (`Platform.slippery`) y estalactitas que caen
+       (`Stalactite`); muchas también en 4-5.
+     - 4-2: un pozo más por galería y peñascos en lugar de bolas de púas.
+     - 4-3: 21 000 px, más enemigos y oscuridad en todo el nivel.
+     - 4-4: 20 800 px, plataformas libres que se derrumban y más móviles.
+     - 5-1: 5 teletransportes (devuelven delante del anterior) y 20 minas.
+     - 5-3: perseguidores y orbes. 5-4: nubes delante de la cámara
+       (`FrontClouds`) y águilas (`EagleSpawner`).
+     - 5-5: banderas en los dos extremos y en un piso superior nuevo (con la
+       tercera palanca); al reaparecer 30/40/50 s según banderas activadas.
+     - Perseguidores un 30 % más rápidos; el orbe vertical y las rocas del
+       hombre fuerte atraviesan plataformas.
+     - 3-5: curas bajadas a la altura del camino.
+     - Prueba `december_changes_smoke_test`.

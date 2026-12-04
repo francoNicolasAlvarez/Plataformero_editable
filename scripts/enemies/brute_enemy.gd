@@ -161,6 +161,7 @@ func throw_boulder(target_position: Vector2) -> Node:
 	var angle := deg_to_rad(LAUNCH_ANGLE_DEG)
 	var boulder := ThrownBoulder.new()
 	boulder.name = "ThrownBoulder"
+	boulder.pierces_platforms = true
 	boulder.fall_gravity = boulder_gravity
 	boulder.velocity = Vector2(direction * cos(angle), -sin(angle) * _gravity_sign) * speed
 	get_parent().add_child(boulder)

@@ -89,7 +89,7 @@ func _zone_suffix(number: int) -> String:
 
 
 func _width(number: int) -> float:
-	return {16: 15000.0, 17: 15000.0, 18: 15000.0, 19: 16000.0, 20: 16000.0}[number]
+	return {16: 15000.0, 17: 15000.0, 18: 21000.0, 19: 20800.0, 20: 16000.0}[number]
 
 
 func _check_sixteen(level: Node) -> void:
@@ -118,13 +118,7 @@ func _check_seventeen(level: Node) -> void:
 func _check_eighteen(level: Node) -> void:
 	var world := _world(level, 18)
 	var zones := _of_type(world, DarkZone)
-	_check(zones.size() == 2, "Nivel 18: dos zonas oscuras")
-	var checkpoint := get_nodes_in_group("checkpoints")[0] as Node2D
-	var lit := true
-	for zone in zones:
-		if (zone as DarkZone).contains_x(checkpoint.global_position.x):
-			lit = false
-	_check(lit, "Nivel 18: el control queda fuera de la oscuridad")
+	_check(zones.size() == 1 and (zones[0] as DarkZone).zone_size.x >= 21000.0, "Nivel 18: baja visibilidad en todo el nivel")
 	_check(world.get_node_or_null("FlyingSpawner") != null, "Nivel 18: hay murciélagos")
 	_check(_of_type(world, SteamVent).size() == 2, "Nivel 18: dos respiraderos entre las zonas")
 	_check(_herbs(level) == 2, "Nivel 18: dos curas")
@@ -137,8 +131,13 @@ func _check_nineteen(level: Node) -> void:
 		if node is Platform or node is CrumblingPlatform:
 			if String(node.name).begins_with("Gallery"):
 				steps += 1
-	_check(steps == LevelNineteenLayout.ROUTE_COUNT, "Nivel 19: 28 plataformas en la ascensión (%d)" % steps)
-	_check(not _of_type(world, CrumblingPlatform).is_empty(), "Nivel 19: hay plataformas que se derrumban")
+	_check(steps >= 50, "Nivel 19: muchas plataformas en la ascensión (%d)" % steps)
+	_check(_of_type(world, CrumblingPlatform).size() >= 20, "Nivel 19: las plataformas libres se derrumban")
+	var kinds := {}
+	for node in world.get_children():
+		if node is Platform:
+			kinds[(node as Platform).kind] = true
+	_check(kinds.has(Platform.Kind.CIRCULAR) and kinds.has(Platform.Kind.ROTATING) and kinds.has(Platform.Kind.HORIZONTAL), "Nivel 19: plataformas que orbitan, giran y se desplazan")
 	_check(_of_type(world, SteamVent).size() == 2, "Nivel 19: dos respiraderos en las cornisas")
 	_check(_of_type(world, DarkZone).size() == 1, "Nivel 19: un tramo a oscuras")
 	_check(not get_nodes_in_group("sky_sentries").is_empty(), "Nivel 19: hay centinela superior")

@@ -1,42 +1,28 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/world/lever_switch.gd" id="90_lever"]
 [ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1_khv5i"]
 [ext_resource type="Script" path="res://scripts/levels/level_one_extension.gd" id="2_t7wov"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_sbrjk"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="4_3ln8i"]
-[ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="5_iwdls"]
 [ext_resource type="PackedScene" path="res://scenes/world/exit_portal.tscn" id="6_lqd4a"]
-[ext_resource type="Script" path="res://scripts/world/exit_portal.gd" id="7_dpymn"]
 [ext_resource type="PackedScene" path="res://scenes/camera/horizontal_camera.tscn" id="8_8o4gu"]
-[ext_resource type="Script" path="res://scripts/camera/horizontal_camera.gd" id="9_i8gtx"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="10_yvhqf"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_overlay.tscn" id="11_oge43"]
-[ext_resource type="Script" path="res://scripts/ui/pause_overlay.gd" id="12_g8cb7"]
 [ext_resource type="PackedScene" path="res://scenes/world/platform.tscn" id="13_jid8j"]
-[ext_resource type="Script" path="res://scripts/world/platform.gd" id="14_blem3"]
 [ext_resource type="Script" path="res://scripts/world/floor_button.gd" id="15_rxc4a"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spearman_enemy.tscn" id="16_ocek8"]
-[ext_resource type="Script" path="res://scripts/enemies/spearman_enemy.gd" id="17_dl281"]
 [ext_resource type="Script" path="res://scripts/world/drawbridge.gd" id="18_mwk4v"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spread_enemy.tscn" id="19_8lh02"]
-[ext_resource type="Script" path="res://scripts/enemies/spread_enemy.gd" id="20_kfiij"]
 [ext_resource type="Script" path="res://scripts/world/channel_lock.gd" id="21_0eix8"]
 [ext_resource type="Script" path="res://scripts/world/grab_item.gd" id="22_1thgh"]
+[ext_resource type="Script" path="res://scripts/decor/theme_decor.gd" id="23_buouh"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/healing_herb.tscn" id="23_nbcpo"]
-[ext_resource type="Script" path="res://scripts/pickups/healing_herb.gd" id="24_euiv4"]
 [ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="25_7x7ov"]
-[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="26_mvwcp"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/ranged_enemy.tscn" id="27_nb11y"]
-[ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="28_0p85q"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slug_enemy.tscn" id="29_01c8j"]
-[ext_resource type="Script" path="res://scripts/enemies/slug_enemy.gd" id="30_gq3wu"]
 [ext_resource type="PackedScene" path="res://scenes/world/proximity_mine.tscn" id="33_kcj3u"]
-[ext_resource type="Script" path="res://scripts/world/proximity_mine.gd" id="34_55b05"]
 [ext_resource type="PackedScene" path="res://scenes/world/saw_trap.tscn" id="35_2gk5q"]
-[ext_resource type="Script" path="res://scripts/world/saw_trap.gd" id="36_msaf0"]
 [ext_resource type="PackedScene" path="res://scenes/world/fall_zone.tscn" id="37_pecs2"]
-[ext_resource type="Script" path="res://scripts/world/fall_zone.gd" id="38_kjk57"]
+[ext_resource type="Script" path="res://scripts/world/lever_switch.gd" id="90_lever"]
 
 [sub_resource type="Gradient" id="Gradient_7f0mm"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -55,6 +41,7 @@ next_level_path = "res://scenes/levels/level_twentyseven.tscn"
 level_name = "NIVEL 6-1"
 baked = true
 route_points = PackedVector2Array(150, 616, 1100, 616, 1800, 616, 2300, 616, 3200, 286, 4000, 616, 4600, 616, 7200, 616)
+respawn_times_by_flags = PackedFloat32Array()
 gold_medal_time = 18.0
 silver_medal_time = 23.0
 metadata/start_point = Vector2(150, 610)
@@ -140,40 +127,25 @@ script = ExtResource("2_t7wov")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=10884272]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=97312102 groups=["player"] instance=ExtResource("3_sbrjk")]
+[node name="Player" parent="." unique_id=97312102 instance=ExtResource("3_sbrjk")]
 position = Vector2(150, 615.9914)
-collision_layer = 2
-collision_mask = 5
-floor_snap_length = 6.0
-script = ExtResource("4_3ln8i")
-stats = ExtResource("5_iwdls")
 
-[node name="ExitPortal" type="Area2D" parent="." unique_id=1374947054 instance=ExtResource("6_lqd4a")]
+[node name="ExitPortal" parent="." unique_id=1374947054 instance=ExtResource("6_lqd4a")]
 z_index = -1
 position = Vector2(7200, 580)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_dpymn")
 
-[node name="Camera" type="Camera2D" parent="." unique_id=285304507 groups=["camera"] instance=ExtResource("8_8o4gu")]
+[node name="Camera" parent="." unique_id=285304507 instance=ExtResource("8_8o4gu")]
 position = Vector2(150, 360)
-zoom = Vector2(0.62, 0.62)
 limit_left = 0
 limit_top = 0
 limit_right = 7400
 limit_bottom = 720
-limit_smoothed = true
-script = ExtResource("9_i8gtx")
 target_path = NodePath("../Player")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1913398666 instance=ExtResource("10_yvhqf")]
-layer = 10
+[node name="HUD" parent="." unique_id=1913398666 instance=ExtResource("10_yvhqf")]
 
-[node name="PauseOverlay" type="CanvasLayer" parent="." unique_id=1352323721 instance=ExtResource("11_oge43")]
-process_mode = 3
-layer = 20
+[node name="PauseOverlay" parent="." unique_id=1352323721 instance=ExtResource("11_oge43")]
 visible = false
-script = ExtResource("12_g8cb7")
 
 [node name="LevelTwentysixGenerated" type="Node2D" parent="." unique_id=1604320337]
 
@@ -654,11 +626,9 @@ polygon = PackedVector2Array(26, 0, 23.42519, 11.280977, 16.210735, 20.32762, 5.
 position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
-[node name="Platform" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=1618923275 instance=ExtResource("13_jid8j")]
+[node name="Platform" parent="LevelTwentysixGenerated" unique_id=1618923275 instance=ExtResource("13_jid8j")]
 position = Vector2(750, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_size = Vector2(1500, 80)
 platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
 
@@ -669,11 +639,9 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("15_rxc4a")
 
-[node name="MoatSpearman0" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=116408453 groups=["enemies"] instance=ExtResource("16_ocek8")]
+[node name="MoatSpearman0" parent="LevelTwentysixGenerated" unique_id=116408453 instance=ExtResource("16_ocek8")]
 position = Vector2(1019, 616)
-collision_layer = 4
 velocity = Vector2(-70, 0)
-script = ExtResource("17_dl281")
 
 [node name="DrawbridgeA" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=1392779187]
 position = Vector2(1500, 652)
@@ -683,25 +651,15 @@ script = ExtResource("18_mwk4v")
 bridge_size = Vector2(300, 24)
 raise_after = 10.0
 
-[node name="AnimatableBody2D_108" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=1515012892 instance=ExtResource("13_jid8j")]
+[node name="AnimatableBody2D_108" parent="LevelTwentysixGenerated" unique_id=1515012892 instance=ExtResource("13_jid8j")]
 position = Vector2(3050, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_size = Vector2(2500, 80)
 platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
 
-[node name="MoatGuardA" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=419696745 groups=["enemies"] instance=ExtResource("19_8lh02")]
+[node name="MoatGuardA" parent="LevelTwentysixGenerated" unique_id=419696745 instance=ExtResource("19_8lh02")]
 position = Vector2(2150, 588)
-collision_layer = 4
 velocity = Vector2(-32, 266.6667)
-floor_snap_length = 6.0
-script = ExtResource("20_kfiij")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 metadata/channel_locked = true
 
 [node name="MoatLockA" type="Node2D" parent="LevelTwentysixGenerated" unique_id=766605171]
@@ -715,19 +673,15 @@ position = Vector2(2350, 621)
 collision_layer = 0
 script = ExtResource("22_1thgh")
 
-[node name="MoatWall" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=1640000307 instance=ExtResource("13_jid8j")]
+[node name="MoatWall" parent="LevelTwentysixGenerated" unique_id=1640000307 instance=ExtResource("13_jid8j")]
 position = Vector2(2910, 475)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_size = Vector2(60, 330)
 platform_color = Color(0.34509805, 0.3137255, 0.41568628, 1)
 
-[node name="MoatLedge" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=1174622203 instance=ExtResource("13_jid8j")]
+[node name="MoatLedge" parent="LevelTwentysixGenerated" unique_id=1174622203 instance=ExtResource("13_jid8j")]
 position = Vector2(3160, 322)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_size = Vector2(440, 24)
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
@@ -739,26 +693,17 @@ collision_mask = 2
 script = ExtResource("15_rxc4a")
 channel = "C"
 
-[node name="HealingHerb" type="Area2D" parent="LevelTwentysixGenerated" unique_id=1422118898 groups=["healing_pickups"] instance=ExtResource("23_nbcpo")]
+[node name="HealingHerb" parent="LevelTwentysixGenerated" unique_id=1422118898 instance=ExtResource("23_nbcpo")]
 z_index = -1
 position = Vector2(2760, 606)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("24_euiv4")
 
-[node name="Checkpoint" type="Area2D" parent="LevelTwentysixGenerated" unique_id=787040541 instance=ExtResource("25_7x7ov")]
+[node name="Checkpoint" parent="LevelTwentysixGenerated" unique_id=787040541 instance=ExtResource("25_7x7ov")]
 z_index = -1
 position = Vector2(3140, 592)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("26_mvwcp")
 
-[node name="MoatSpearman1" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=459731458 groups=["enemies"] instance=ExtResource("16_ocek8")]
+[node name="MoatSpearman1" parent="LevelTwentysixGenerated" unique_id=459731458 instance=ExtResource("16_ocek8")]
 position = Vector2(3900, 610)
-collision_layer = 4
 velocity = Vector2(-70, 0)
-script = ExtResource("17_dl281")
 
 [node name="DrawbridgeC" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=893582771]
 position = Vector2(4300, 652)
@@ -769,20 +714,15 @@ channel = "C"
 bridge_size = Vector2(300, 24)
 raise_after = 10.0
 
-[node name="AnimatableBody2D_109" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=150070513 instance=ExtResource("13_jid8j")]
+[node name="AnimatableBody2D_109" parent="LevelTwentysixGenerated" unique_id=150070513 instance=ExtResource("13_jid8j")]
 position = Vector2(6000, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_size = Vector2(2800, 80)
 platform_color = Color(0.41960785, 0.4509804, 0.5647059, 1)
 
-[node name="MoatGuardC" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=804277046 groups=["enemies"] instance=ExtResource("27_nb11y")]
+[node name="MoatGuardC" parent="LevelTwentysixGenerated" unique_id=804277046 instance=ExtResource("27_nb11y")]
 position = Vector2(4950, 586)
-collision_layer = 4
 velocity = Vector2(-32, 233.33331)
-floor_snap_length = 6.0
-script = ExtResource("28_0p85q")
 shoot_range = 520.0
 metadata/channel_locked = true
 
@@ -793,276 +733,184 @@ script = ExtResource("21_0eix8")
 channel = "C"
 target = NodePath("../MoatGuardC")
 
-[node name="Area2D_110" type="Area2D" parent="LevelTwentysixGenerated" unique_id=1057465921 groups=["healing_pickups"] instance=ExtResource("23_nbcpo")]
+[node name="Area2D_110" parent="LevelTwentysixGenerated" unique_id=1057465921 instance=ExtResource("23_nbcpo")]
 z_index = -1
 position = Vector2(4790, 606)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("24_euiv4")
 
-[node name="MoatSpearman2" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=526366371 groups=["enemies"] instance=ExtResource("16_ocek8")]
+[node name="MoatSpearman2" parent="LevelTwentysixGenerated" unique_id=526366371 instance=ExtResource("16_ocek8")]
 position = Vector2(5700, 610)
-collision_layer = 4
 velocity = Vector2(-70, 0)
-script = ExtResource("17_dl281")
 
-[node name="MoatArcher1" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=1544974749 groups=["enemies"] instance=ExtResource("19_8lh02")]
+[node name="MoatArcher1" parent="LevelTwentysixGenerated" unique_id=1544974749 instance=ExtResource("19_8lh02")]
 position = Vector2(6400, 588)
-collision_layer = 4
 velocity = Vector2(-32, 266.6667)
-floor_snap_length = 6.0
-script = ExtResource("20_kfiij")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="MoatSpearman3" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=774382741 groups=["enemies"] instance=ExtResource("16_ocek8")]
+[node name="MoatSpearman3" parent="LevelTwentysixGenerated" unique_id=774382741 instance=ExtResource("16_ocek8")]
 position = Vector2(6800, 610)
-collision_layer = 4
 velocity = Vector2(-70, 0)
-script = ExtResource("17_dl281")
 
-[node name="MoatSpearman4" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=2039843257 groups=["enemies"] instance=ExtResource("16_ocek8")]
+[node name="MoatSpearman4" parent="LevelTwentysixGenerated" unique_id=2039843257 instance=ExtResource("16_ocek8")]
 position = Vector2(1859, 616)
-collision_layer = 4
 velocity = Vector2(-70, 0)
-script = ExtResource("17_dl281")
 
-[node name="MoatMage0" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=1431881114 groups=["enemies"] instance=ExtResource("27_nb11y")]
+[node name="MoatMage0" parent="LevelTwentysixGenerated" unique_id=1431881114 instance=ExtResource("27_nb11y")]
 position = Vector2(1350, 586)
-collision_layer = 4
 velocity = Vector2(-32, 233.33331)
-floor_snap_length = 6.0
-script = ExtResource("28_0p85q")
 shoot_range = 520.0
 
-[node name="MoatSpearman5" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=503925813 groups=["enemies"] instance=ExtResource("16_ocek8")]
+[node name="MoatSpearman5" parent="LevelTwentysixGenerated" unique_id=503925813 instance=ExtResource("16_ocek8")]
 position = Vector2(2600, 610)
-collision_layer = 4
 velocity = Vector2(-70, 0)
-script = ExtResource("17_dl281")
 
-[node name="MoatArcher2" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=331558156 groups=["enemies"] instance=ExtResource("19_8lh02")]
+[node name="MoatArcher2" parent="LevelTwentysixGenerated" unique_id=331558156 instance=ExtResource("19_8lh02")]
 position = Vector2(3500, 588)
-collision_layer = 4
 velocity = Vector2(-32, 266.6667)
-floor_snap_length = 6.0
-script = ExtResource("20_kfiij")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="MoatSlug0" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=997899338 groups=["enemies"] instance=ExtResource("29_01c8j")]
+[node name="MoatSlug0" parent="LevelTwentysixGenerated" unique_id=997899338 instance=ExtResource("29_01c8j")]
 position = Vector2(4100, 622)
-collision_layer = 4
-script = ExtResource("30_gq3wu")
 
-[node name="MoatMage1" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=379433709 groups=["enemies"] instance=ExtResource("27_nb11y")]
+[node name="MoatMage1" parent="LevelTwentysixGenerated" unique_id=379433709 instance=ExtResource("27_nb11y")]
 position = Vector2(6050, 586)
-collision_layer = 4
 velocity = Vector2(-32, 233.33331)
-floor_snap_length = 6.0
-script = ExtResource("28_0p85q")
 shoot_range = 520.0
 
-[node name="MoatSlug1" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=390827981 groups=["enemies"] instance=ExtResource("29_01c8j")]
+[node name="MoatSlug1" parent="LevelTwentysixGenerated" unique_id=390827981 instance=ExtResource("29_01c8j")]
 position = Vector2(7050, 622)
-collision_layer = 4
-script = ExtResource("30_gq3wu")
 
-[node name="Moat0High0" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=118940223 instance=ExtResource("13_jid8j")]
+[node name="Moat0High0" parent="LevelTwentysixGenerated" unique_id=118940223 instance=ExtResource("13_jid8j")]
 position = Vector2(650, 444)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_size = Vector2(220, 24)
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
-[node name="Moat0High1" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=687018229 instance=ExtResource("13_jid8j")]
+[node name="Moat0High1" parent="LevelTwentysixGenerated" unique_id=687018229 instance=ExtResource("13_jid8j")]
 position = Vector2(1000, 314)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 kind = 3
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
-[node name="Moat0High2" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=406687837 instance=ExtResource("13_jid8j")]
+[node name="Moat0High2" parent="LevelTwentysixGenerated" unique_id=406687837 instance=ExtResource("13_jid8j")]
 position = Vector2(1950, 431)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_size = Vector2(220, 24)
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
-[node name="Moat0High2Mage" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=1745252239 groups=["enemies"] instance=ExtResource("27_nb11y")]
+[node name="Moat0High2Mage" parent="LevelTwentysixGenerated" unique_id=1745252239 instance=ExtResource("27_nb11y")]
 position = Vector2(1906, 365)
-collision_layer = 4
 velocity = Vector2(-32, 233.33331)
-floor_snap_length = 6.0
-script = ExtResource("28_0p85q")
 shoot_range = 520.0
 
-[node name="Moat0High3" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=189665713 instance=ExtResource("13_jid8j")]
+[node name="Moat0High3" parent="LevelTwentysixGenerated" unique_id=189665713 instance=ExtResource("13_jid8j")]
 position = Vector2(2300, 301)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
-[node name="Moat0High3Mine" type="Node2D" parent="LevelTwentysixGenerated" unique_id=1422555150 groups=["traps"] instance=ExtResource("33_kcj3u")]
+[node name="Moat0High3Mine" parent="LevelTwentysixGenerated" unique_id=1422555150 instance=ExtResource("33_kcj3u")]
 z_index = -1
 position = Vector2(2360, 289)
-script = ExtResource("34_55b05")
 active_time = 0.4
 cooldown_time = 1000000000.0
 auto_cycle = false
 
-[node name="Moat0High4" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=1275498021 instance=ExtResource("13_jid8j")]
+[node name="Moat0High4" parent="LevelTwentysixGenerated" unique_id=1275498021 instance=ExtResource("13_jid8j")]
 position = Vector2(3800, 431)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_size = Vector2(220, 24)
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
-[node name="Moat0High4Archer" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=252786270 groups=["enemies"] instance=ExtResource("19_8lh02")]
+[node name="Moat0High4Archer" parent="LevelTwentysixGenerated" unique_id=252786270 instance=ExtResource("19_8lh02")]
 position = Vector2(3756, 367)
-collision_layer = 4
 velocity = Vector2(-32, 266.6667)
-floor_snap_length = 6.0
-script = ExtResource("20_kfiij")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="Moat0High5" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=836881083 instance=ExtResource("13_jid8j")]
+[node name="Moat0High5" parent="LevelTwentysixGenerated" unique_id=836881083 instance=ExtResource("13_jid8j")]
 position = Vector2(4150, 301)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
-[node name="Moat0High5Mine" type="Node2D" parent="LevelTwentysixGenerated" unique_id=463378172 groups=["traps"] instance=ExtResource("33_kcj3u")]
+[node name="Moat0High5Mine" parent="LevelTwentysixGenerated" unique_id=463378172 instance=ExtResource("33_kcj3u")]
 z_index = -1
 position = Vector2(4210, 289)
-script = ExtResource("34_55b05")
 active_time = 0.4
 cooldown_time = 1000000000.0
 auto_cycle = false
 
-[node name="Moat1High0" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=590660738 instance=ExtResource("13_jid8j")]
+[node name="Moat1High0" parent="LevelTwentysixGenerated" unique_id=590660738 instance=ExtResource("13_jid8j")]
 position = Vector2(5250, 444)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_size = Vector2(220, 24)
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
-[node name="Moat1High0Mage" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=8925787 groups=["enemies"] instance=ExtResource("27_nb11y")]
+[node name="Moat1High0Mage" parent="LevelTwentysixGenerated" unique_id=8925787 instance=ExtResource("27_nb11y")]
 position = Vector2(5206, 378)
-collision_layer = 4
 velocity = Vector2(-32, 233.33331)
-floor_snap_length = 6.0
-script = ExtResource("28_0p85q")
 shoot_range = 520.0
 
-[node name="Moat1High1" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=1675871203 instance=ExtResource("13_jid8j")]
+[node name="Moat1High1" parent="LevelTwentysixGenerated" unique_id=1675871203 instance=ExtResource("13_jid8j")]
 position = Vector2(5700, 314)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
-[node name="Moat1High1Archer" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=1868214111 groups=["enemies"] instance=ExtResource("19_8lh02")]
+[node name="Moat1High1Archer" parent="LevelTwentysixGenerated" unique_id=1868214111 instance=ExtResource("19_8lh02")]
 position = Vector2(5660, 250)
-collision_layer = 4
 velocity = Vector2(-32, 266.6667)
-floor_snap_length = 6.0
-script = ExtResource("20_kfiij")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="Moat1High2" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=1635643128 instance=ExtResource("13_jid8j")]
+[node name="Moat1High2" parent="LevelTwentysixGenerated" unique_id=1635643128 instance=ExtResource("13_jid8j")]
 position = Vector2(6100, 444)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 kind = 3
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
-[node name="Moat1High3" type="AnimatableBody2D" parent="LevelTwentysixGenerated" unique_id=1764958655 instance=ExtResource("13_jid8j")]
+[node name="Moat1High3" parent="LevelTwentysixGenerated" unique_id=1764958655 instance=ExtResource("13_jid8j")]
 position = Vector2(6500, 314)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_blem3")
 platform_color = Color(0.49019608, 0.45490196, 0.53333336, 1)
 
-[node name="Moat1High3Mage" type="CharacterBody2D" parent="LevelTwentysixGenerated" unique_id=1406559856 groups=["enemies"] instance=ExtResource("27_nb11y")]
+[node name="Moat1High3Mage" parent="LevelTwentysixGenerated" unique_id=1406559856 instance=ExtResource("27_nb11y")]
 position = Vector2(6460, 248)
-collision_layer = 4
 velocity = Vector2(-32, 233.33331)
-floor_snap_length = 6.0
-script = ExtResource("28_0p85q")
 shoot_range = 520.0
 
-[node name="MoatAerialSaw0" type="Area2D" parent="LevelTwentysixGenerated" unique_id=1448718219 groups=["saws", "traps"] instance=ExtResource("35_2gk5q")]
+[node name="MoatAerialSaw0" parent="LevelTwentysixGenerated" unique_id=1448718219 instance=ExtResource("35_2gk5q")]
 position = Vector2(1750, 520)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("36_msaf0")
 move_range = 80.0
 move_speed = 1.0
 
-[node name="MoatAerialSaw1" type="Area2D" parent="LevelTwentysixGenerated" unique_id=1680818017 groups=["saws", "traps"] instance=ExtResource("35_2gk5q")]
+[node name="MoatAerialSaw1" parent="LevelTwentysixGenerated" unique_id=1680818017 instance=ExtResource("35_2gk5q")]
 position = Vector2(5200, 540)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("36_msaf0")
 move_range = 80.0
 move_speed = 1.0
 
-[node name="MoatAerialSaw2" type="Area2D" parent="LevelTwentysixGenerated" unique_id=8221190 groups=["saws", "traps"] instance=ExtResource("35_2gk5q")]
+[node name="MoatAerialSaw2" parent="LevelTwentysixGenerated" unique_id=8221190 instance=ExtResource("35_2gk5q")]
 position = Vector2(7110, 540)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("36_msaf0")
 move_range = 80.0
 move_speed = 1.0
 
-[node name="FallZone" type="Area2D" parent="LevelTwentysixGenerated" unique_id=470272687 instance=ExtResource("37_pecs2")]
+[node name="FallZone" parent="LevelTwentysixGenerated" unique_id=470272687 instance=ExtResource("37_pecs2")]
 position = Vector2(3700, 780)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("38_kjk57")
 zone_size = Vector2(8200, 120)
 
-[node name="MoatLeverA2Ledge" parent="LevelTwentysixGenerated" instance=ExtResource("13_jid8j")]
+[node name="MoatLeverA2Ledge" parent="LevelTwentysixGenerated" unique_id=2015063051 instance=ExtResource("13_jid8j")]
 position = Vector2(360, 482)
 platform_size = Vector2(150, 24)
 platform_color = Color(0.43, 0.41, 0.5, 1)
 
-[node name="MoatLeverA2" type="Area2D" parent="LevelTwentysixGenerated"]
+[node name="MoatLeverA2" type="Area2D" parent="LevelTwentysixGenerated" unique_id=913473920]
 z_index = -1
 position = Vector2(360, 470)
 script = ExtResource("90_lever")
-channel = "A"
 
-[node name="MoatLeverC2Ledge" parent="LevelTwentysixGenerated" instance=ExtResource("13_jid8j")]
+[node name="MoatLeverC2Ledge" parent="LevelTwentysixGenerated" unique_id=1951896507 instance=ExtResource("13_jid8j")]
 position = Vector2(3320, 482)
 platform_size = Vector2(150, 24)
 platform_color = Color(0.43, 0.41, 0.5, 1)
 
-[node name="MoatLeverC2" type="Area2D" parent="LevelTwentysixGenerated"]
+[node name="MoatLeverC2" type="Area2D" parent="LevelTwentysixGenerated" unique_id=2065091684]
 z_index = -1
 position = Vector2(3320, 470)
 script = ExtResource("90_lever")
 channel = "C"
+
+[node name="ThemeDecor" type="Node2D" parent="LevelTwentysixGenerated" unique_id=2049228068]
+script = ExtResource("23_buouh")
+theme = "moat"
+level_width = 7400.0

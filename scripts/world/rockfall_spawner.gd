@@ -18,6 +18,8 @@ extends Node2D
 @export var max_ahead: float = 480.0
 @export var double_gap: float = 170.0
 @export var active: bool = true
+## Rocas con forma de peñasco en vez de bola de púas (mina, 2026-12-04).
+@export var boulder_look: bool = false
 
 var _timer: float = 0.0
 
@@ -69,6 +71,7 @@ func spawn_rock_at(x: float) -> FallingRock:
 
 	var rock := FallingRock.new()
 	rock.name = "FallingRock"
+	rock.boulder_look = boulder_look
 	rock.target_y = float(hit["position"].y)
 	rock.start_y = top + 70.0  # cuelga visible, en el borde superior de la pantalla
 	rock.position = Vector2(clamped_x, rock.start_y)

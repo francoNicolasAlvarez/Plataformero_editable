@@ -3,36 +3,23 @@
 [ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1_pi4pk"]
 [ext_resource type="Script" path="res://scripts/levels/level_one_extension.gd" id="2_088u8"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_4xxpt"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="4_t78xk"]
-[ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="5_vqsgl"]
 [ext_resource type="PackedScene" path="res://scenes/world/exit_portal.tscn" id="6_7a5k6"]
-[ext_resource type="Script" path="res://scripts/world/exit_portal.gd" id="7_7k8jm"]
 [ext_resource type="PackedScene" path="res://scenes/camera/horizontal_camera.tscn" id="8_nrpx1"]
-[ext_resource type="Script" path="res://scripts/camera/horizontal_camera.gd" id="9_6c1ap"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="10_3tfh4"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_overlay.tscn" id="11_cf31q"]
-[ext_resource type="Script" path="res://scripts/ui/pause_overlay.gd" id="12_teork"]
 [ext_resource type="PackedScene" path="res://scenes/world/platform.tscn" id="13_pc0p7"]
-[ext_resource type="Script" path="res://scripts/world/platform.gd" id="14_fxdle"]
 [ext_resource type="PackedScene" path="res://scenes/world/spike_trap.tscn" id="15_5xxd3"]
-[ext_resource type="Script" path="res://scripts/world/spike_trap.gd" id="16_4yenc"]
 [ext_resource type="PackedScene" path="res://scenes/world/fall_zone.tscn" id="17_l72la"]
-[ext_resource type="Script" path="res://scripts/world/fall_zone.gd" id="18_xt445"]
+[ext_resource type="Script" path="res://scripts/world/stalactite.gd" id="19_ntskq"]
 [ext_resource type="Script" path="res://scripts/world/crumbling_platform.gd" id="19_rj1dh"]
+[ext_resource type="Script" path="res://scripts/decor/theme_decor.gd" id="20_bnbxw"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spearman_enemy.tscn" id="20_rrnyq"]
-[ext_resource type="Script" path="res://scripts/enemies/spearman_enemy.gd" id="21_3onfo"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spread_enemy.tscn" id="22_qnjkp"]
-[ext_resource type="Script" path="res://scripts/enemies/spread_enemy.gd" id="23_2w3dk"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slug_enemy.tscn" id="24_aflcl"]
-[ext_resource type="Script" path="res://scripts/enemies/slug_enemy.gd" id="25_uk65t"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/orb_enemy.tscn" id="26_fyslb"]
-[ext_resource type="Script" path="res://scripts/enemies/orb_enemy.gd" id="27_2njmi"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/healing_herb.tscn" id="28_n1j0m"]
-[ext_resource type="Script" path="res://scripts/pickups/healing_herb.gd" id="29_6qe36"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/ranged_enemy.tscn" id="30_c2mvm"]
-[ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="31_oao84"]
 [ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="32_kogso"]
-[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="33_dl3cq"]
 
 [sub_resource type="Gradient" id="Gradient_ec5fb"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -51,6 +38,7 @@ next_level_path = "res://scenes/levels/level_seventeen.tscn"
 level_name = "NIVEL 4-1"
 baked = true
 route_points = PackedVector2Array()
+respawn_times_by_flags = PackedFloat32Array()
 gold_medal_time = 36.5
 silver_medal_time = 46.0
 
@@ -135,39 +123,24 @@ script = ExtResource("2_088u8")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=851610363]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1877513594 groups=["player"] instance=ExtResource("3_4xxpt")]
+[node name="Player" parent="." unique_id=1877513594 instance=ExtResource("3_4xxpt")]
 position = Vector2(70, 600)
-collision_layer = 2
-collision_mask = 5
-floor_snap_length = 6.0
-script = ExtResource("4_t78xk")
-stats = ExtResource("5_vqsgl")
 
-[node name="ExitPortal" type="Area2D" parent="." unique_id=1450586854 instance=ExtResource("6_7a5k6")]
+[node name="ExitPortal" parent="." unique_id=1450586854 instance=ExtResource("6_7a5k6")]
 position = Vector2(14500, 580)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_7k8jm")
 
-[node name="Camera" type="Camera2D" parent="." unique_id=1988946179 groups=["camera"] instance=ExtResource("8_nrpx1")]
+[node name="Camera" parent="." unique_id=1988946179 instance=ExtResource("8_nrpx1")]
 position = Vector2(70, 360)
-zoom = Vector2(0.62, 0.62)
 limit_left = 0
 limit_top = 0
 limit_right = 15000
 limit_bottom = 720
-limit_smoothed = true
-script = ExtResource("9_6c1ap")
 target_path = NodePath("../Player")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1913398666 instance=ExtResource("10_3tfh4")]
-layer = 10
+[node name="HUD" parent="." unique_id=1913398666 instance=ExtResource("10_3tfh4")]
 
-[node name="PauseOverlay" type="CanvasLayer" parent="." unique_id=52844324 instance=ExtResource("11_cf31q")]
-process_mode = 3
-layer = 20
+[node name="PauseOverlay" parent="." unique_id=52844324 instance=ExtResource("11_cf31q")]
 visible = false
-script = ExtResource("12_teork")
 
 [node name="LevelSixteenGenerated" type="Node2D" parent="." unique_id=1613200899]
 
@@ -179,6 +152,7 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_kkpir")
 
 [node name="FarParallax" type="Parallax2D" parent="LevelSixteenGenerated" unique_id=1387515106]
+visible = false
 scroll_scale = Vector2(0.3, 1)
 screen_offset = Vector2(353.0323, 36)
 
@@ -624,322 +598,206 @@ polygon = PackedVector2Array(4, 0, 8, -49, 14, -61, 20, -43, 24, 0)
 color = Color(0.34862745, 0.62313724, 0.7, 1)
 polygon = PackedVector2Array(18, 0, 22, -78, 28, -90, 34, -72, 38, 0)
 
-[node name="Platform" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1181501680 instance=ExtResource("13_pc0p7")]
+[node name="Platform" parent="LevelSixteenGenerated" unique_id=1181501680 instance=ExtResource("13_pc0p7")]
 position = Vector2(700, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_size = Vector2(1400, 80)
 platform_color = Color(0.3019608, 0.28235295, 0.4, 1)
+slippery = true
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/Platform" unique_id=2051958909 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeLeft" parent="LevelSixteenGenerated/Platform" unique_id=2051958909 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(-672, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/Platform" unique_id=885471849 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeRight" parent="LevelSixteenGenerated/Platform" unique_id=885471849 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(672, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="AnimatableBody2D_81" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=659140283 instance=ExtResource("13_pc0p7")]
+[node name="AnimatableBody2D_81" parent="LevelSixteenGenerated" unique_id=659140283 instance=ExtResource("13_pc0p7")]
 position = Vector2(2200, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.3019608, 0.28235295, 0.4, 1)
+slippery = true
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_81" unique_id=1067274333 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeLeft" parent="LevelSixteenGenerated/AnimatableBody2D_81" unique_id=1067274333 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_81" unique_id=2033132585 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeRight" parent="LevelSixteenGenerated/AnimatableBody2D_81" unique_id=2033132585 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="AnimatableBody2D_82" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=89512920 instance=ExtResource("13_pc0p7")]
+[node name="AnimatableBody2D_82" parent="LevelSixteenGenerated" unique_id=89512920 instance=ExtResource("13_pc0p7")]
 position = Vector2(3500, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.3019608, 0.28235295, 0.4, 1)
+slippery = true
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_82" unique_id=700662594 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeLeft" parent="LevelSixteenGenerated/AnimatableBody2D_82" unique_id=700662594 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_82" unique_id=159499498 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeRight" parent="LevelSixteenGenerated/AnimatableBody2D_82" unique_id=159499498 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="AnimatableBody2D_83" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1594446906 instance=ExtResource("13_pc0p7")]
+[node name="AnimatableBody2D_83" parent="LevelSixteenGenerated" unique_id=1594446906 instance=ExtResource("13_pc0p7")]
 position = Vector2(4800, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.3019608, 0.28235295, 0.4, 1)
+slippery = true
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_83" unique_id=1987887807 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeLeft" parent="LevelSixteenGenerated/AnimatableBody2D_83" unique_id=1987887807 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_83" unique_id=1460865303 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeRight" parent="LevelSixteenGenerated/AnimatableBody2D_83" unique_id=1460865303 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="AnimatableBody2D_84" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1165008783 instance=ExtResource("13_pc0p7")]
+[node name="AnimatableBody2D_84" parent="LevelSixteenGenerated" unique_id=1165008783 instance=ExtResource("13_pc0p7")]
 position = Vector2(6100, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.3019608, 0.28235295, 0.4, 1)
+slippery = true
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_84" unique_id=1022055087 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeLeft" parent="LevelSixteenGenerated/AnimatableBody2D_84" unique_id=1022055087 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_84" unique_id=958367939 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeRight" parent="LevelSixteenGenerated/AnimatableBody2D_84" unique_id=958367939 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="AnimatableBody2D_85" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=145990971 instance=ExtResource("13_pc0p7")]
+[node name="AnimatableBody2D_85" parent="LevelSixteenGenerated" unique_id=145990971 instance=ExtResource("13_pc0p7")]
 position = Vector2(7400, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.3019608, 0.28235295, 0.4, 1)
+slippery = true
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_85" unique_id=1651999390 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeLeft" parent="LevelSixteenGenerated/AnimatableBody2D_85" unique_id=1651999390 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_85" unique_id=485615245 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeRight" parent="LevelSixteenGenerated/AnimatableBody2D_85" unique_id=485615245 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="AnimatableBody2D_86" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1109724032 instance=ExtResource("13_pc0p7")]
+[node name="AnimatableBody2D_86" parent="LevelSixteenGenerated" unique_id=1109724032 instance=ExtResource("13_pc0p7")]
 position = Vector2(8700, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.3019608, 0.28235295, 0.4, 1)
+slippery = true
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_86" unique_id=63600853 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeLeft" parent="LevelSixteenGenerated/AnimatableBody2D_86" unique_id=63600853 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_86" unique_id=2050013028 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeRight" parent="LevelSixteenGenerated/AnimatableBody2D_86" unique_id=2050013028 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="AnimatableBody2D_87" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1583666045 instance=ExtResource("13_pc0p7")]
+[node name="AnimatableBody2D_87" parent="LevelSixteenGenerated" unique_id=1583666045 instance=ExtResource("13_pc0p7")]
 position = Vector2(10000, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.3019608, 0.28235295, 0.4, 1)
+slippery = true
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_87" unique_id=676310598 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeLeft" parent="LevelSixteenGenerated/AnimatableBody2D_87" unique_id=676310598 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_87" unique_id=1959644056 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeRight" parent="LevelSixteenGenerated/AnimatableBody2D_87" unique_id=1959644056 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="AnimatableBody2D_88" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=97492512 instance=ExtResource("13_pc0p7")]
+[node name="AnimatableBody2D_88" parent="LevelSixteenGenerated" unique_id=97492512 instance=ExtResource("13_pc0p7")]
 position = Vector2(11300, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.3019608, 0.28235295, 0.4, 1)
+slippery = true
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_88" unique_id=680384316 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeLeft" parent="LevelSixteenGenerated/AnimatableBody2D_88" unique_id=680384316 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_88" unique_id=665044437 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeRight" parent="LevelSixteenGenerated/AnimatableBody2D_88" unique_id=665044437 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="AnimatableBody2D_89" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1050459846 instance=ExtResource("13_pc0p7")]
+[node name="AnimatableBody2D_89" parent="LevelSixteenGenerated" unique_id=1050459846 instance=ExtResource("13_pc0p7")]
 position = Vector2(12600, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.3019608, 0.28235295, 0.4, 1)
+slippery = true
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_89" unique_id=1739936652 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeLeft" parent="LevelSixteenGenerated/AnimatableBody2D_89" unique_id=1739936652 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(-472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_89" unique_id=742651535 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeRight" parent="LevelSixteenGenerated/AnimatableBody2D_89" unique_id=742651535 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(472, -48)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="AnimatableBody2D_90" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=443114052 instance=ExtResource("13_pc0p7")]
+[node name="AnimatableBody2D_90" parent="LevelSixteenGenerated" unique_id=443114052 instance=ExtResource("13_pc0p7")]
 position = Vector2(14200, 700)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_size = Vector2(1600, 120)
 platform_color = Color(0.3019608, 0.28235295, 0.4, 1)
+slippery = true
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_90" unique_id=1630936212 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeLeft" parent="LevelSixteenGenerated/AnimatableBody2D_90" unique_id=1630936212 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(-772, -68)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/AnimatableBody2D_90" unique_id=1680074498 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeRight" parent="LevelSixteenGenerated/AnimatableBody2D_90" unique_id=1680074498 instance=ExtResource("15_5xxd3")]
 visible = false
 position = Vector2(772, -68)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="FallZoneGrotto" type="Area2D" parent="LevelSixteenGenerated" unique_id=383212981 instance=ExtResource("17_l72la")]
+[node name="FallZoneGrotto" parent="LevelSixteenGenerated" unique_id=383212981 instance=ExtResource("17_l72la")]
 position = Vector2(7500, 780)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("18_xt445")
 zone_size = Vector2(15800, 120)
 
-[node name="GrottoStepLow0" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=621129052 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepLow0" parent="LevelSixteenGenerated" unique_id=621129052 instance=ExtResource("13_pc0p7")]
 position = Vector2(2030, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow0" unique_id=343723437 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow0" unique_id=1552084692 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="GrottoStepHigh0" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=318869693 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepHigh0" parent="LevelSixteenGenerated" unique_id=318869693 instance=ExtResource("13_pc0p7")]
 position = Vector2(2340, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
-
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh0" unique_id=306483118 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh0" unique_id=1459554776 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
 [node name="Crumbling0" type="Node2D" parent="LevelSixteenGenerated" unique_id=1637829733]
 position = Vector2(2850, 548)
@@ -950,56 +808,18 @@ active_time = 2.5
 cooldown_time = 0.4
 auto_cycle = false
 
-[node name="GrottoSpearman0" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=505137667 groups=["enemies"] instance=ExtResource("20_rrnyq")]
+[node name="GrottoSpearman0" parent="LevelSixteenGenerated" unique_id=505137667 instance=ExtResource("20_rrnyq")]
 position = Vector2(1950, 610)
-collision_layer = 4
-script = ExtResource("21_3onfo")
 
-[node name="GrottoStepLow1" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=229757429 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepLow1" parent="LevelSixteenGenerated" unique_id=229757429 instance=ExtResource("13_pc0p7")]
 position = Vector2(3330, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow1" unique_id=364082449 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow1" unique_id=272390953 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="GrottoStepHigh1" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1550567902 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepHigh1" parent="LevelSixteenGenerated" unique_id=1550567902 instance=ExtResource("13_pc0p7")]
 position = Vector2(3640, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
-
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh1" unique_id=745185264 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh1" unique_id=1311761028 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
 [node name="Crumbling1" type="Node2D" parent="LevelSixteenGenerated" unique_id=611675406]
 position = Vector2(4150, 548)
@@ -1010,67 +830,21 @@ active_time = 2.5
 cooldown_time = 0.4
 auto_cycle = false
 
-[node name="GrottoArcher1" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=863746895 groups=["enemies"] instance=ExtResource("22_qnjkp")]
+[node name="GrottoArcher1" parent="LevelSixteenGenerated" unique_id=863746895 instance=ExtResource("22_qnjkp")]
 position = Vector2(3640, 376)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("23_2w3dk")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="GrottoSlug1" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=45058142 groups=["enemies"] instance=ExtResource("24_aflcl")]
+[node name="GrottoSlug1" parent="LevelSixteenGenerated" unique_id=45058142 instance=ExtResource("24_aflcl")]
 position = Vector2(3820, 622)
-collision_layer = 4
-script = ExtResource("25_uk65t")
 
-[node name="GrottoStepLow2" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1127026735 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepLow2" parent="LevelSixteenGenerated" unique_id=1127026735 instance=ExtResource("13_pc0p7")]
 position = Vector2(4630, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow2" unique_id=757316118 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow2" unique_id=1653074257 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="GrottoStepHigh2" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=730116380 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepHigh2" parent="LevelSixteenGenerated" unique_id=730116380 instance=ExtResource("13_pc0p7")]
 position = Vector2(4940, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
-
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh2" unique_id=1082782851 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh2" unique_id=1900204031 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
 [node name="Crumbling2" type="Node2D" parent="LevelSixteenGenerated" unique_id=639183521]
 position = Vector2(5450, 548)
@@ -1081,71 +855,28 @@ active_time = 2.5
 cooldown_time = 0.4
 auto_cycle = false
 
-[node name="GrottoOrb2" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=1389991508 groups=["enemies"] instance=ExtResource("26_fyslb")]
+[node name="GrottoOrb2" parent="LevelSixteenGenerated" unique_id=1389991508 instance=ExtResource("26_fyslb")]
 position = Vector2(5450, 380)
-collision_layer = 4
 motion_mode = 1
-script = ExtResource("27_2njmi")
 
-[node name="GrottoNarrow2" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=281923910 groups=["enemies"] instance=ExtResource("20_rrnyq")]
+[node name="GrottoNarrow2" parent="LevelSixteenGenerated" unique_id=281923910 instance=ExtResource("20_rrnyq")]
 position = Vector2(4630, 506)
-collision_layer = 4
-script = ExtResource("21_3onfo")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
 
-[node name="HealingHerb" type="Area2D" parent="LevelSixteenGenerated" unique_id=1320418583 groups=["healing_pickups"] instance=ExtResource("28_n1j0m")]
+[node name="HealingHerb" parent="LevelSixteenGenerated" unique_id=1320418583 instance=ExtResource("28_n1j0m")]
 position = Vector2(4399, 606)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("29_6qe36")
 
-[node name="GrottoStepLow3" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=2062900308 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepLow3" parent="LevelSixteenGenerated" unique_id=2062900308 instance=ExtResource("13_pc0p7")]
 position = Vector2(5930, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow3" unique_id=1662132966 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow3" unique_id=1354714097 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="GrottoStepHigh3" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1696890136 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepHigh3" parent="LevelSixteenGenerated" unique_id=1696890136 instance=ExtResource("13_pc0p7")]
 position = Vector2(6240, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
-
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh3" unique_id=290408352 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh3" unique_id=1465564746 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
 [node name="Crumbling3" type="Node2D" parent="LevelSixteenGenerated" unique_id=936623347]
 position = Vector2(6750, 548)
@@ -1156,62 +887,21 @@ active_time = 2.5
 cooldown_time = 0.4
 auto_cycle = false
 
-[node name="GrottoSpearman3" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=1412498358 groups=["enemies"] instance=ExtResource("20_rrnyq")]
+[node name="GrottoSpearman3" parent="LevelSixteenGenerated" unique_id=1412498358 instance=ExtResource("20_rrnyq")]
 position = Vector2(5850, 610)
-collision_layer = 4
-script = ExtResource("21_3onfo")
 
-[node name="SpikeTrap" type="Area2D" parent="LevelSixteenGenerated" unique_id=1430098094 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="SpikeTrap" parent="LevelSixteenGenerated" unique_id=1430098094 instance=ExtResource("15_5xxd3")]
 position = Vector2(6500, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="GrottoStepLow4" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=978211957 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepLow4" parent="LevelSixteenGenerated" unique_id=978211957 instance=ExtResource("13_pc0p7")]
 position = Vector2(7230, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow4" unique_id=103101300 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow4" unique_id=1888117207 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="GrottoStepHigh4" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=10065399 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepHigh4" parent="LevelSixteenGenerated" unique_id=10065399 instance=ExtResource("13_pc0p7")]
 position = Vector2(7540, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
-
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh4" unique_id=593449366 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh4" unique_id=1040355427 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
 [node name="Crumbling4" type="Node2D" parent="LevelSixteenGenerated" unique_id=430477075]
 position = Vector2(8050, 548)
@@ -1222,81 +912,28 @@ active_time = 2.5
 cooldown_time = 0.4
 auto_cycle = false
 
-[node name="GrottoArcher4" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=1937387471 groups=["enemies"] instance=ExtResource("22_qnjkp")]
+[node name="GrottoArcher4" parent="LevelSixteenGenerated" unique_id=1937387471 instance=ExtResource("22_qnjkp")]
 position = Vector2(7540, 376)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("23_2w3dk")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="GrottoSlug4" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=1916582802 groups=["enemies"] instance=ExtResource("24_aflcl")]
+[node name="GrottoSlug4" parent="LevelSixteenGenerated" unique_id=1916582802 instance=ExtResource("24_aflcl")]
 position = Vector2(7720, 622)
-collision_layer = 4
-script = ExtResource("25_uk65t")
 
-[node name="GrottoMage4" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=1830998235 groups=["enemies"] instance=ExtResource("30_c2mvm")]
+[node name="GrottoMage4" parent="LevelSixteenGenerated" unique_id=1830998235 instance=ExtResource("30_c2mvm")]
 position = Vector2(7800, 586)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("31_oao84")
 shoot_range = 520.0
 
-[node name="Checkpoint" type="Area2D" parent="LevelSixteenGenerated" unique_id=515990354 instance=ExtResource("32_kogso")]
+[node name="Checkpoint" parent="LevelSixteenGenerated" unique_id=515990354 instance=ExtResource("32_kogso")]
 position = Vector2(6980, 592)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("33_dl3cq")
 
-[node name="GrottoStepLow5" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=711457063 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepLow5" parent="LevelSixteenGenerated" unique_id=711457063 instance=ExtResource("13_pc0p7")]
 position = Vector2(8530, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow5" unique_id=595860483 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow5" unique_id=1453201740 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="GrottoStepHigh5" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=633019188 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepHigh5" parent="LevelSixteenGenerated" unique_id=633019188 instance=ExtResource("13_pc0p7")]
 position = Vector2(8840, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
-
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh5" unique_id=547173609 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh5" unique_id=1734079778 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
 [node name="Crumbling5" type="Node2D" parent="LevelSixteenGenerated" unique_id=1931419449]
 position = Vector2(9350, 548)
@@ -1307,72 +944,29 @@ active_time = 2.5
 cooldown_time = 0.4
 auto_cycle = false
 
-[node name="GrottoOrb5" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=1208735675 groups=["enemies"] instance=ExtResource("26_fyslb")]
+[node name="GrottoOrb5" parent="LevelSixteenGenerated" unique_id=1208735675 instance=ExtResource("26_fyslb")]
 position = Vector2(9350, 380)
-collision_layer = 4
 motion_mode = 1
-script = ExtResource("27_2njmi")
 axis = 1
 
-[node name="GrottoNarrow5" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=156858184 groups=["enemies"] instance=ExtResource("20_rrnyq")]
+[node name="GrottoNarrow5" parent="LevelSixteenGenerated" unique_id=156858184 instance=ExtResource("20_rrnyq")]
 position = Vector2(8530, 506)
-collision_layer = 4
-script = ExtResource("21_3onfo")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
 
-[node name="Area2D_91" type="Area2D" parent="LevelSixteenGenerated" unique_id=1315977548 groups=["healing_pickups"] instance=ExtResource("28_n1j0m")]
+[node name="Area2D_91" parent="LevelSixteenGenerated" unique_id=1315977548 instance=ExtResource("28_n1j0m")]
 position = Vector2(10171, 606)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("29_6qe36")
 
-[node name="GrottoStepLow6" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1581866744 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepLow6" parent="LevelSixteenGenerated" unique_id=1581866744 instance=ExtResource("13_pc0p7")]
 position = Vector2(9830, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow6" unique_id=210456973 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow6" unique_id=1371529085 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="GrottoStepHigh6" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=390278508 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepHigh6" parent="LevelSixteenGenerated" unique_id=390278508 instance=ExtResource("13_pc0p7")]
 position = Vector2(10140, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
-
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh6" unique_id=785140441 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh6" unique_id=1138381267 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
 [node name="Crumbling6" type="Node2D" parent="LevelSixteenGenerated" unique_id=1597314202]
 position = Vector2(10650, 548)
@@ -1383,62 +977,21 @@ active_time = 2.5
 cooldown_time = 0.4
 auto_cycle = false
 
-[node name="GrottoSpearman6" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=1387610653 groups=["enemies"] instance=ExtResource("20_rrnyq")]
+[node name="GrottoSpearman6" parent="LevelSixteenGenerated" unique_id=1387610653 instance=ExtResource("20_rrnyq")]
 position = Vector2(9750, 610)
-collision_layer = 4
-script = ExtResource("21_3onfo")
 
-[node name="Area2D_92" type="Area2D" parent="LevelSixteenGenerated" unique_id=917659136 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
+[node name="Area2D_92" parent="LevelSixteenGenerated" unique_id=917659136 instance=ExtResource("15_5xxd3")]
 position = Vector2(10400, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
-[node name="GrottoStepLow7" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1872642521 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepLow7" parent="LevelSixteenGenerated" unique_id=1872642521 instance=ExtResource("13_pc0p7")]
 position = Vector2(11130, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow7" unique_id=379924195 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow7" unique_id=418211745 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="GrottoStepHigh7" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1029209208 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepHigh7" parent="LevelSixteenGenerated" unique_id=1029209208 instance=ExtResource("13_pc0p7")]
 position = Vector2(11440, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
-
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh7" unique_id=1960309212 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh7" unique_id=7737666 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
 [node name="Crumbling7" type="Node2D" parent="LevelSixteenGenerated" unique_id=594710570]
 position = Vector2(11950, 548)
@@ -1449,74 +1002,25 @@ active_time = 2.5
 cooldown_time = 0.4
 auto_cycle = false
 
-[node name="GrottoArcher7" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=487661901 groups=["enemies"] instance=ExtResource("22_qnjkp")]
+[node name="GrottoArcher7" parent="LevelSixteenGenerated" unique_id=487661901 instance=ExtResource("22_qnjkp")]
 position = Vector2(11440, 376)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("23_2w3dk")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="GrottoSlug7" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=864468440 groups=["enemies"] instance=ExtResource("24_aflcl")]
+[node name="GrottoSlug7" parent="LevelSixteenGenerated" unique_id=864468440 instance=ExtResource("24_aflcl")]
 position = Vector2(11620, 622)
-collision_layer = 4
-script = ExtResource("25_uk65t")
 
-[node name="GrottoMage7" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=1889395177 groups=["enemies"] instance=ExtResource("30_c2mvm")]
+[node name="GrottoMage7" parent="LevelSixteenGenerated" unique_id=1889395177 instance=ExtResource("30_c2mvm")]
 position = Vector2(11700, 586)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("31_oao84")
 shoot_range = 520.0
 
-[node name="GrottoStepLow8" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=1040268273 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepLow8" parent="LevelSixteenGenerated" unique_id=1040268273 instance=ExtResource("13_pc0p7")]
 position = Vector2(12430, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow8" unique_id=1022519525 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepLow8" unique_id=2132437089 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="GrottoStepHigh8" type="AnimatableBody2D" parent="LevelSixteenGenerated" unique_id=105925505 instance=ExtResource("13_pc0p7")]
+[node name="GrottoStepHigh8" parent="LevelSixteenGenerated" unique_id=105925505 instance=ExtResource("13_pc0p7")]
 position = Vector2(12740, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_fxdle")
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
-
-[node name="SpikeLeft" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh8" unique_id=1230939174 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
-
-[node name="SpikeRight" type="Area2D" parent="LevelSixteenGenerated/GrottoStepHigh8" unique_id=1834337435 groups=["spikes", "traps"] instance=ExtResource("15_5xxd3")]
-visible = false
-position = Vector2(72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("16_4yenc")
 
 [node name="Crumbling8" type="Node2D" parent="LevelSixteenGenerated" unique_id=1512944049]
 position = Vector2(13250, 548)
@@ -1527,16 +1031,12 @@ active_time = 2.5
 cooldown_time = 0.4
 auto_cycle = false
 
-[node name="GrottoOrb8" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=907242786 groups=["enemies"] instance=ExtResource("26_fyslb")]
+[node name="GrottoOrb8" parent="LevelSixteenGenerated" unique_id=907242786 instance=ExtResource("26_fyslb")]
 position = Vector2(13250, 380)
-collision_layer = 4
 motion_mode = 1
-script = ExtResource("27_2njmi")
 
-[node name="GrottoNarrow8" type="CharacterBody2D" parent="LevelSixteenGenerated" unique_id=1047283804 groups=["enemies"] instance=ExtResource("20_rrnyq")]
+[node name="GrottoNarrow8" parent="LevelSixteenGenerated" unique_id=1047283804 instance=ExtResource("20_rrnyq")]
 position = Vector2(12430, 506)
-collision_layer = 4
-script = ExtResource("21_3onfo")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
@@ -1549,3 +1049,146 @@ warning_time = 0.6
 active_time = 2.5
 cooldown_time = 0.4
 auto_cycle = false
+
+[node name="Stalactite0" type="Node2D" parent="LevelSixteenGenerated" unique_id=1040944548]
+position = Vector2(1900, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite1" type="Node2D" parent="LevelSixteenGenerated" unique_id=985557589]
+position = Vector2(2720, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 79.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite2" type="Node2D" parent="LevelSixteenGenerated" unique_id=1738578383]
+position = Vector2(3593, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 68.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite3" type="Node2D" parent="LevelSixteenGenerated" unique_id=1299056540]
+position = Vector2(4429, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 85.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite4" type="Node2D" parent="LevelSixteenGenerated" unique_id=170331437]
+position = Vector2(5318, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 74.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite5" type="Node2D" parent="LevelSixteenGenerated" unique_id=50555515]
+position = Vector2(6170, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 63.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite7" type="Node2D" parent="LevelSixteenGenerated" unique_id=1420103725]
+position = Vector2(7943, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 69.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite8" type="Node2D" parent="LevelSixteenGenerated" unique_id=1306116979]
+position = Vector2(8774, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 86.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite9" type="Node2D" parent="LevelSixteenGenerated" unique_id=554633267]
+position = Vector2(9658, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 75.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite10" type="Node2D" parent="LevelSixteenGenerated" unique_id=109344078]
+position = Vector2(10505, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 64.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite11" type="Node2D" parent="LevelSixteenGenerated" unique_id=87856847]
+position = Vector2(11405, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 81.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite12" type="Node2D" parent="LevelSixteenGenerated" unique_id=1377295814]
+position = Vector2(12268, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 70.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite13" type="Node2D" parent="LevelSixteenGenerated" unique_id=461906372]
+position = Vector2(13094, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 87.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="Stalactite14" type="Node2D" parent="LevelSixteenGenerated" unique_id=87622484]
+position = Vector2(13973, 40)
+script = ExtResource("19_ntskq")
+color = Color(0.29411766, 0.26666668, 0.47058824, 1)
+length = 76.0
+warning_time = 0.4
+active_time = 1.6
+cooldown_time = 4.0
+auto_cycle = false
+
+[node name="ThemeDecor" type="Node2D" parent="LevelSixteenGenerated" unique_id=1617410715]
+script = ExtResource("20_bnbxw")
+theme = "grotto"

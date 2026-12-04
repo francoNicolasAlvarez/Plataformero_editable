@@ -226,7 +226,23 @@ func _handle_horizontal_movement(delta: float) -> void:
 	elif not is_zero_approx(velocity.x) and signf(velocity.x) != signf(direction):
 		current_acceleration = stats.turn_acceleration
 
+	# Suelo resbaladizo (2026-12-04): cuesta arrancar, frenar y girar.
+	if is_on_floor() and on_slippery_floor():
+		current_acceleration *= SLIPPERY_FACTOR
+
 	velocity.x = move_toward(velocity.x, target_speed, current_acceleration * delta)
+
+
+## Fracción del agarre normal sobre suelo resbaladizo.
+const SLIPPERY_FACTOR := 0.12
+
+
+func on_slippery_floor() -> bool:
+	for index in get_slide_collision_count():
+		var floor_body := get_slide_collision(index).get_collider() as Platform
+		if floor_body != null and floor_body.slippery:
+			return true
+	return false
 
 
 func _handle_item_input() -> void:

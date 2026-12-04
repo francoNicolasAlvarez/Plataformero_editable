@@ -73,7 +73,7 @@ Motor (no está en el PATH):
 | Vidas por nivel | 3. Al morir se reaparece en el último control con vida completa |
 | Reaparecer | Enemigos, proyectiles, trampas y objetos sujetables vuelven a su estado inicial al morir y otra vez al reaparecer (`_reset_hazards`). Los enemigos derrotados (zona 6) siguen derrotados |
 | Curas | Dos por nivel, hacia el 30 % y el 70 % del recorrido (el 7-5 no tiene). Tras hornear un nivel: `tools/place_herbs.gd -- N` |
-| Puntos de control | Un control por nivel, salvo 6-3 (nivel 28) y 6-4 (nivel 29), que no tienen (`LevelDesignRules.NO_CHECKPOINT_LEVELS`): ahí se reaparece en el inicio |
+| Puntos de control | Un control por nivel (el 5-5 tiene tres: al reaparecer 30/40/50 s según las banderas activadas, `respawn_times_by_flags`), salvo 6-3 (nivel 28) y 6-4 (nivel 29), que no tienen (`LevelDesignRules.NO_CHECKPOINT_LEVELS`): ahí se reaparece en el inicio |
 | Cronómetro | 70 s por nivel. Al activar un control, si quedan menos de 30 s la cuenta sube a 30 s. Al reaparecer vuelve al tiempo que quedaba al activar el control (sin control: límite completo). El tiempo real (`elapsed`) sigue contando y decide la medalla |
 | Sin vidas | Pantalla de muerte: reintentar nivel / empezar la zona / volver a la zona 1 / menú / salir |
 | Tiempo agotado | Vuelve al nivel 1 |
@@ -83,7 +83,8 @@ Motor (no está en el PATH):
 | Impulso (Tab) | 0,135 s (~154 px), enfriamiento 0,4 s; no gasta el doble salto; atraviesa enemigos y proyectiles (intangible + 0,15 s), no trampas ni pozos |
 | Botones y palancas (zona 6) | Funcionan igual (canal `channel`). Convención: un BOTÓN para un cambio inmediato (puerta, resorte que aparece, puente que baja, gravedad, portal) y varias PALANCAS para un cambio mayor (pared, grupo de plataformas). `ChannelReveal` hace aparecer/desaparecer nodos (`targets`) al cumplirse un canal |
 | Objetos sujetables (zona 6) | Caja (peldaño), roca (usar objeto, Ctrl, la lanza; la caja se deja igual), resorte (salto x1,55 tres veces). Los gastados (roca lanzada, resorte agotado) reaparecen a los 8 s (`respawn_time`) |
-| Enemigos (2026-12-03) | Torreta cada 1,5 s y atraviesa su plataforma; bruto lanza cada 2 s siempre hacia el jugador; aspirador: objeto cada 1,5 s; perseguidores lentos, bobina Tesla (31-35) y escupelava (36-40) |
+| Enemigos (2026-12-03) | Torreta cada 1,5 s y atraviesa su plataforma; bruto lanza cada 2 s siempre hacia el jugador; aspirador: objeto cada 1,5 s; perseguidores lentos (117 px/s), el orbe vertical y las rocas del bruto atraviesan plataformas, águilas en 5-4, bobina Tesla (31-35) y escupelava (36-40) |
+| Decorado y terreno | `ThemeDecor` (un nodo por escena, tema elegible) en las zonas 2-6; `Platform.slippery` (4-1); `Stalactite` (4-1 y 4-5); `FrontClouds` (5-4) |
 | Rocas que caen | Invisibles e inofensivas hasta que arrancan (solo se ve la marca) |
 | Puzles (zona 6) | 6-1, 6-3 y 6-5 piden palancas además de los botones; al subir un puente solo se reinician los botones |
 | HUD / info | Tres diseños según el cielo (`HudTheme`); INFO DE NIVEL en la selección abre una ficha leída de la escena (`LevelGuide`: añadir ahí cada mecánica nueva) |

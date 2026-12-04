@@ -10,7 +10,8 @@ enum Look { LAB, ASH }
 
 @export var flying: bool = true
 @export var look: Look = Look.LAB
-@export_range(30.0, 250.0, 5.0) var chase_speed: float = 90.0
+## 117 px/s (2026-12-04: 30 % más rápido que los 90 originales).
+@export_range(30.0, 250.0, 1.0) var chase_speed: float = 117.0
 @export_range(150.0, 900.0, 10.0) var wake_range: float = 520.0
 @export_range(300.0, 2000.0, 50.0) var give_up_range: float = 1100.0
 

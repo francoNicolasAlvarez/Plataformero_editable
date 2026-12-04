@@ -6,6 +6,7 @@ extends RefCounted
 
 ## [nombre del script, categoría, título, explicación, color]
 const FEATURES := [
+	["slippery", "MECÁNICA", "Suelo resbaladizo", "Cuesta frenar y girar en el suelo; las plataformas no resbalan.", "#bfe4ff"],
 	["wind_field", "MECÁNICA", "Viento", "Ráfagas que te empujan; las líneas del aire marcan la dirección.", "#7ec8f2"],
 	["gravity_zone", "MECÁNICA", "Gravedad invertida", "En las zonas violetas caes hacia arriba y caminas por el techo.", "#a583e8"],
 	["updraft_zone", "MECÁNICA", "Corrientes de aire", "Te elevan mientras estés dentro.", "#9fe0d8"],
@@ -20,6 +21,9 @@ const FEATURES := [
 	["floor_button", "PUZLE", "Botones de suelo", "Se activan cayendo sobre ellos.", "#e89a5a"],
 	["grab_item", "PUZLE", "Objetos sujetables", "Caja, roca o resorte. Usa el botón de objeto.", "#b8865a"],
 	["key_pickup", "PUZLE", "Llaves", "La salida se abre cuando las tienes todas.", "#ffd84a"],
+	["stalactite", "PELIGRO", "Estalactitas", "Caen cuando te acercas y se rompen en pedazos.", "#9a90c8"],
+	["front_clouds", "MECÁNICA", "Nubes bajas", "Pasan por delante y tapan la vista.", "#e8f0ff"],
+	["eagle_spawner", "ENEMIGO", "Águilas", "Cruzan muy rápido; un aviso marca el lado y la altura.", "#c08040"],
 	["rockfall_spawner", "PELIGRO", "Lluvia de rocas", "Una marca en el suelo avisa dónde caerá cada una.", "#b0705a"],
 	["laser_beam", "PELIGRO", "Láseres", "Parpadean antes de encenderse.", "#ff6a6a"],
 	["electric_floor", "PELIGRO", "Suelo electrificado", "Salta o refúgiate antes de la descarga.", "#7aa8ff"],
@@ -74,6 +78,8 @@ static func features_for(number: int) -> Array[Dictionary]:
 			continue
 		var id := script.resource_path.get_file().get_basename()
 		found[id] = true
+		if node is Platform and (node as Platform).slippery:
+			found["slippery"] = true
 		if id == "checkpoint":
 			checkpoints += 1
 		if node is Player:

@@ -3,36 +3,23 @@
 [ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1_g5qif"]
 [ext_resource type="Script" path="res://scripts/levels/level_one_extension.gd" id="2_dlcfk"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_dr0f7"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="4_ckjlc"]
-[ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="5_pwhxr"]
 [ext_resource type="PackedScene" path="res://scenes/world/exit_portal.tscn" id="6_v1j21"]
-[ext_resource type="Script" path="res://scripts/world/exit_portal.gd" id="7_o44du"]
 [ext_resource type="PackedScene" path="res://scenes/camera/horizontal_camera.tscn" id="8_epdhg"]
-[ext_resource type="Script" path="res://scripts/camera/horizontal_camera.gd" id="9_2q1uu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="10_wpf0g"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_overlay.tscn" id="11_fphof"]
-[ext_resource type="Script" path="res://scripts/ui/pause_overlay.gd" id="12_ikhd4"]
 [ext_resource type="PackedScene" path="res://scenes/world/platform.tscn" id="13_kbtn4"]
-[ext_resource type="Script" path="res://scripts/world/platform.gd" id="14_btib0"]
 [ext_resource type="PackedScene" path="res://scenes/world/spike_trap.tscn" id="15_x1iqg"]
-[ext_resource type="Script" path="res://scripts/world/spike_trap.gd" id="16_qpywa"]
 [ext_resource type="PackedScene" path="res://scenes/world/fall_zone.tscn" id="17_uah7d"]
-[ext_resource type="Script" path="res://scripts/world/fall_zone.gd" id="18_up8h1"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slug_enemy.tscn" id="19_x4cpg"]
-[ext_resource type="Script" path="res://scripts/enemies/slug_enemy.gd" id="20_ffkmm"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/chaser_enemy.tscn" id="20_0butp"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spearman_enemy.tscn" id="21_q7eca"]
-[ext_resource type="Script" path="res://scripts/enemies/spearman_enemy.gd" id="22_jocx0"]
+[ext_resource type="Script" path="res://scripts/decor/theme_decor.gd" id="22_wu5rd"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/blast_jumper_enemy.tscn" id="23_g2nxh"]
-[ext_resource type="Script" path="res://scripts/enemies/blast_jumper_enemy.gd" id="24_clxoo"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/orb_enemy.tscn" id="25_kq1t6"]
-[ext_resource type="Script" path="res://scripts/enemies/orb_enemy.gd" id="26_01wcp"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spread_enemy.tscn" id="27_862km"]
-[ext_resource type="Script" path="res://scripts/enemies/spread_enemy.gd" id="28_mfkdu"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/healing_herb.tscn" id="29_bjkgg"]
-[ext_resource type="Script" path="res://scripts/pickups/healing_herb.gd" id="30_46t0f"]
 [ext_resource type="Script" path="res://scripts/world/steam_vent.gd" id="31_2fssp"]
 [ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="32_yj48o"]
-[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="33_ldoin"]
 [ext_resource type="Script" path="res://scripts/world/dark_zone.gd" id="34_dutun"]
 [ext_resource type="Script" path="res://scripts/enemies/flying_spawner.gd" id="35_ge1iy"]
 
@@ -53,6 +40,7 @@ next_level_path = "res://scenes/levels/level_nineteen.tscn"
 level_name = "NIVEL 4-3"
 baked = true
 route_points = PackedVector2Array()
+respawn_times_by_flags = PackedFloat32Array()
 gold_medal_time = 36.5
 silver_medal_time = 46.0
 metadata/start_point = Vector2(70, 600)
@@ -138,51 +126,37 @@ script = ExtResource("2_dlcfk")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=1389850969]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=99411630 groups=["player"] instance=ExtResource("3_dr0f7")]
+[node name="Player" parent="." unique_id=99411630 instance=ExtResource("3_dr0f7")]
 position = Vector2(70, 615.99744)
-collision_layer = 2
-collision_mask = 5
-floor_snap_length = 6.0
-script = ExtResource("4_ckjlc")
-stats = ExtResource("5_pwhxr")
 
-[node name="ExitPortal" type="Area2D" parent="." unique_id=2067058770 instance=ExtResource("6_v1j21")]
+[node name="ExitPortal" parent="." unique_id=2067058770 instance=ExtResource("6_v1j21")]
 z_index = -1
-position = Vector2(14500, 580)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_o44du")
+position = Vector2(20500, 580)
 
-[node name="Camera" type="Camera2D" parent="." unique_id=32119558 groups=["camera"] instance=ExtResource("8_epdhg")]
+[node name="Camera" parent="." unique_id=32119558 instance=ExtResource("8_epdhg")]
 position = Vector2(70, 360)
-zoom = Vector2(0.62, 0.62)
 limit_left = 0
 limit_top = 0
-limit_right = 15000
+limit_right = 21000
 limit_bottom = 720
-limit_smoothed = true
-script = ExtResource("9_2q1uu")
 target_path = NodePath("../Player")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1913398666 instance=ExtResource("10_wpf0g")]
-layer = 10
+[node name="HUD" parent="." unique_id=1913398666 instance=ExtResource("10_wpf0g")]
 
-[node name="PauseOverlay" type="CanvasLayer" parent="." unique_id=1227188072 instance=ExtResource("11_fphof")]
-process_mode = 3
-layer = 20
+[node name="PauseOverlay" parent="." unique_id=1227188072 instance=ExtResource("11_fphof")]
 visible = false
-script = ExtResource("12_ikhd4")
 
 [node name="LevelEighteenGenerated" type="Node2D" parent="." unique_id=458945612]
 
 [node name="CaveSky" type="TextureRect" parent="LevelEighteenGenerated" unique_id=733014844]
 z_index = -30
-offset_right = 15000.0
+offset_right = 21000.0
 offset_bottom = 720.0
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_v24v8")
 
 [node name="FarParallax" type="Parallax2D" parent="LevelEighteenGenerated" unique_id=1762273184]
+visible = false
 scroll_scale = Vector2(0.3, 1)
 screen_offset = Vector2(353.0323, 36)
 
@@ -290,7 +264,7 @@ polygon = PackedVector2Array(-110, 0, -30, -175, 0, -205, 40, -165, 130, 0)
 [node name="CaveCeiling" type="Polygon2D" parent="LevelEighteenGenerated" unique_id=191924732]
 z_index = -9
 color = Color(0.0627451, 0.10980392, 0.2, 1)
-polygon = PackedVector2Array(-200, -40, -200, 50, -145, 14, -90, 87, -35, 14, 20, 84, 75, 14, 130, 81, 185, 14, 240, 78, 295, 14, 350, 75, 405, 14, 460, 72, 515, 14, 570, 69, 625, 14, 680, 66, 735, 14, 790, 63, 845, 14, 900, 60, 955, 14, 1010, 57, 1065, 14, 1120, 54, 1175, 14, 1230, 51, 1285, 14, 1340, 88, 1395, 14, 1450, 85, 1505, 14, 1560, 82, 1615, 14, 1670, 79, 1725, 14, 1780, 76, 1835, 14, 1890, 73, 1945, 14, 2000, 70, 2055, 14, 2110, 67, 2165, 14, 2220, 64, 2275, 14, 2330, 61, 2385, 14, 2440, 58, 2495, 14, 2550, 55, 2605, 14, 2660, 52, 2715, 14, 2770, 89, 2825, 14, 2880, 86, 2935, 14, 2990, 83, 3045, 14, 3100, 80, 3155, 14, 3210, 77, 3265, 14, 3320, 74, 3375, 14, 3430, 71, 3485, 14, 3540, 68, 3595, 14, 3650, 65, 3705, 14, 3760, 62, 3815, 14, 3870, 59, 3925, 14, 3980, 56, 4035, 14, 4090, 53, 4145, 14, 4200, 50, 4255, 14, 4310, 87, 4365, 14, 4420, 84, 4475, 14, 4530, 81, 4585, 14, 4640, 78, 4695, 14, 4750, 75, 4805, 14, 4860, 72, 4915, 14, 4970, 69, 5025, 14, 5080, 66, 5135, 14, 5190, 63, 5245, 14, 5300, 60, 5355, 14, 5410, 57, 5465, 14, 5520, 54, 5575, 14, 5630, 51, 5685, 14, 5740, 88, 5795, 14, 5850, 85, 5905, 14, 5960, 82, 6015, 14, 6070, 79, 6125, 14, 6180, 76, 6235, 14, 6290, 73, 6345, 14, 6400, 70, 6455, 14, 6510, 67, 6565, 14, 6620, 64, 6675, 14, 6730, 61, 6785, 14, 6840, 58, 6895, 14, 6950, 55, 7005, 14, 7060, 52, 7115, 14, 7170, 89, 7225, 14, 7280, 86, 7335, 14, 7390, 83, 7445, 14, 7500, 80, 7555, 14, 7610, 77, 7665, 14, 7720, 74, 7775, 14, 7830, 71, 7885, 14, 7940, 68, 7995, 14, 8050, 65, 8105, 14, 8160, 62, 8215, 14, 8270, 59, 8325, 14, 8380, 56, 8435, 14, 8490, 53, 8545, 14, 8600, 50, 8655, 14, 8710, 87, 8765, 14, 8820, 84, 8875, 14, 8930, 81, 8985, 14, 9040, 78, 9095, 14, 9150, 75, 9205, 14, 9260, 72, 9315, 14, 9370, 69, 9425, 14, 9480, 66, 9535, 14, 9590, 63, 9645, 14, 9700, 60, 9755, 14, 9810, 57, 9865, 14, 9920, 54, 9975, 14, 10030, 51, 10085, 14, 10140, 88, 10195, 14, 10250, 85, 10305, 14, 10360, 82, 10415, 14, 10470, 79, 10525, 14, 10580, 76, 10635, 14, 10690, 73, 10745, 14, 10800, 70, 10855, 14, 10910, 67, 10965, 14, 11020, 64, 11075, 14, 11130, 61, 11185, 14, 11240, 58, 11295, 14, 11350, 55, 11405, 14, 11460, 52, 11515, 14, 11570, 89, 11625, 14, 11680, 86, 11735, 14, 11790, 83, 11845, 14, 11900, 80, 11955, 14, 12010, 77, 12065, 14, 12120, 74, 12175, 14, 12230, 71, 12285, 14, 12340, 68, 12395, 14, 12450, 65, 12505, 14, 12560, 62, 12615, 14, 12670, 59, 12725, 14, 12780, 56, 12835, 14, 12890, 53, 12945, 14, 13000, 50, 13055, 14, 13110, 87, 13165, 14, 13220, 84, 13275, 14, 13330, 81, 13385, 14, 13440, 78, 13495, 14, 13550, 75, 13605, 14, 13660, 72, 13715, 14, 13770, 69, 13825, 14, 13880, 66, 13935, 14, 13990, 63, 14045, 14, 14100, 60, 14155, 14, 14210, 57, 14265, 14, 14320, 54, 14375, 14, 14430, 51, 14485, 14, 14540, 88, 14595, 14, 14650, 85, 14705, 14, 14760, 82, 14815, 14, 14870, 79, 14925, 14, 14980, 76, 15035, 14, 15090, 73, 15145, 14, 15200, 70, 15255, 14, 15310, 67, 15365, 14, 15400, -40)
+polygon = PackedVector2Array(-200, -40, -200, 50, -145, 14, -90, 87, -35, 14, 20, 84, 75, 14, 130, 81, 185, 14, 240, 78, 295, 14, 350, 75, 405, 14, 460, 72, 515, 14, 570, 69, 625, 14, 680, 66, 735, 14, 790, 63, 845, 14, 900, 60, 955, 14, 1010, 57, 1065, 14, 1120, 54, 1175, 14, 1230, 51, 1285, 14, 1340, 88, 1395, 14, 1450, 85, 1505, 14, 1560, 82, 1615, 14, 1670, 79, 1725, 14, 1780, 76, 1835, 14, 1890, 73, 1945, 14, 2000, 70, 2055, 14, 2110, 67, 2165, 14, 2220, 64, 2275, 14, 2330, 61, 2385, 14, 2440, 58, 2495, 14, 2550, 55, 2605, 14, 2660, 52, 2715, 14, 2770, 89, 2825, 14, 2880, 86, 2935, 14, 2990, 83, 3045, 14, 3100, 80, 3155, 14, 3210, 77, 3265, 14, 3320, 74, 3375, 14, 3430, 71, 3485, 14, 3540, 68, 3595, 14, 3650, 65, 3705, 14, 3760, 62, 3815, 14, 3870, 59, 3925, 14, 3980, 56, 4035, 14, 4090, 53, 4145, 14, 4200, 50, 4255, 14, 4310, 87, 4365, 14, 4420, 84, 4475, 14, 4530, 81, 4585, 14, 4640, 78, 4695, 14, 4750, 75, 4805, 14, 4860, 72, 4915, 14, 4970, 69, 5025, 14, 5080, 66, 5135, 14, 5190, 63, 5245, 14, 5300, 60, 5355, 14, 5410, 57, 5465, 14, 5520, 54, 5575, 14, 5630, 51, 5685, 14, 5740, 88, 5795, 14, 5850, 85, 5905, 14, 5960, 82, 6015, 14, 6070, 79, 6125, 14, 6180, 76, 6235, 14, 6290, 73, 6345, 14, 6400, 70, 6455, 14, 6510, 67, 6565, 14, 6620, 64, 6675, 14, 6730, 61, 6785, 14, 6840, 58, 6895, 14, 6950, 55, 7005, 14, 7060, 52, 7115, 14, 7170, 89, 7225, 14, 7280, 86, 7335, 14, 7390, 83, 7445, 14, 7500, 80, 7555, 14, 7610, 77, 7665, 14, 7720, 74, 7775, 14, 7830, 71, 7885, 14, 7940, 68, 7995, 14, 8050, 65, 8105, 14, 8160, 62, 8215, 14, 8270, 59, 8325, 14, 8380, 56, 8435, 14, 8490, 53, 8545, 14, 8600, 50, 8655, 14, 8710, 87, 8765, 14, 8820, 84, 8875, 14, 8930, 81, 8985, 14, 9040, 78, 9095, 14, 9150, 75, 9205, 14, 9260, 72, 9315, 14, 9370, 69, 9425, 14, 9480, 66, 9535, 14, 9590, 63, 9645, 14, 9700, 60, 9755, 14, 9810, 57, 9865, 14, 9920, 54, 9975, 14, 10030, 51, 10085, 14, 10140, 88, 10195, 14, 10250, 85, 10305, 14, 10360, 82, 10415, 14, 10470, 79, 10525, 14, 10580, 76, 10635, 14, 10690, 73, 10745, 14, 10800, 70, 10855, 14, 10910, 67, 10965, 14, 11020, 64, 11075, 14, 11130, 61, 11185, 14, 11240, 58, 11295, 14, 11350, 55, 11405, 14, 11460, 52, 11515, 14, 11570, 89, 11625, 14, 11680, 86, 11735, 14, 11790, 83, 11845, 14, 11900, 80, 11955, 14, 12010, 77, 12065, 14, 12120, 74, 12175, 14, 12230, 71, 12285, 14, 12340, 68, 12395, 14, 12450, 65, 12505, 14, 12560, 62, 12615, 14, 12670, 59, 12725, 14, 12780, 56, 12835, 14, 12890, 53, 12945, 14, 13000, 50, 13055, 14, 13110, 87, 13165, 14, 13220, 84, 13275, 14, 13330, 81, 13385, 14, 13440, 78, 13495, 14, 13550, 75, 13605, 14, 13660, 72, 13715, 14, 13770, 69, 13825, 14, 13880, 66, 13935, 14, 13990, 63, 14045, 14, 14100, 60, 14155, 14, 14210, 57, 14265, 14, 14320, 54, 14375, 14, 14430, 51, 14485, 14, 14540, 88, 14595, 14, 14650, 85, 14705, 14, 14760, 82, 14815, 14, 14870, 79, 14925, 14, 14980, 76, 15035, 14, 15090, 73, 15145, 14, 15200, 70, 15255, 14, 15310, 67, 15365, 14, 15420, 64, 15475, 14, 15530, 61, 15585, 14, 15640, 58, 15695, 14, 15750, 55, 15805, 14, 15860, 52, 15915, 14, 15970, 89, 16025, 14, 16080, 86, 16135, 14, 16190, 83, 16245, 14, 16300, 80, 16355, 14, 16410, 77, 16465, 14, 16520, 74, 16575, 14, 16630, 71, 16685, 14, 16740, 68, 16795, 14, 16850, 65, 16905, 14, 16960, 62, 17015, 14, 17070, 59, 17125, 14, 17180, 56, 17235, 14, 17290, 53, 17345, 14, 17400, 50, 17455, 14, 17510, 87, 17565, 14, 17620, 84, 17675, 14, 17730, 81, 17785, 14, 17840, 78, 17895, 14, 17950, 75, 18005, 14, 18060, 72, 18115, 14, 18170, 69, 18225, 14, 18280, 66, 18335, 14, 18390, 63, 18445, 14, 18500, 60, 18555, 14, 18610, 57, 18665, 14, 18720, 54, 18775, 14, 18830, 51, 18885, 14, 18940, 88, 18995, 14, 19050, 85, 19105, 14, 19160, 82, 19215, 14, 19270, 79, 19325, 14, 19380, 76, 19435, 14, 19490, 73, 19545, 14, 19600, 70, 19655, 14, 19710, 67, 19765, 14, 19820, 64, 19875, 14, 19930, 61, 19985, 14, 20040, 58, 20095, 14, 20150, 55, 20205, 14, 20260, 52, 20315, 14, 20370, 89, 20425, 14, 20480, 86, 20535, 14, 20590, 83, 20645, 14, 20700, 80, 20755, 14, 20810, 77, 20865, 14, 20920, 74, 20975, 14, 21030, 71, 21085, 14, 21140, 68, 21195, 14, 21250, 65, 21305, 14, 21360, 62, 21415, 14, 21400, -40)
 
 [node name="Crystal0" type="Node2D" parent="LevelEighteenGenerated" unique_id=1490668087]
 z_index = -12
@@ -598,7 +572,7 @@ polygon = PackedVector2Array(18, 0, 22, -70, 28, -82, 34, -64, 38, 0)
 
 [node name="Crystal19" type="Node2D" parent="LevelEighteenGenerated" unique_id=1659146421]
 z_index = -12
-position = Vector2(14023, 640)
+position = Vector2(19223, 640)
 
 [node name="Polygon2D_75" type="Polygon2D" parent="LevelEighteenGenerated/Crystal19" unique_id=1825555720]
 color = Color(0.62352943, 0.9411765, 1, 1)
@@ -614,7 +588,7 @@ polygon = PackedVector2Array(18, 0, 22, -49, 28, -61, 34, -43, 38, 0)
 
 [node name="Crystal20" type="Node2D" parent="LevelEighteenGenerated" unique_id=1521729807]
 z_index = -12
-position = Vector2(14890, 640)
+position = Vector2(20090, 640)
 
 [node name="Polygon2D_78" type="Polygon2D" parent="LevelEighteenGenerated/Crystal20" unique_id=1531087588]
 color = Color(0.62352943, 0.9411765, 1, 1)
@@ -628,872 +602,328 @@ polygon = PackedVector2Array(4, 0, 8, -49, 14, -61, 20, -43, 24, 0)
 color = Color(0.4364706, 0.65882355, 0.7, 1)
 polygon = PackedVector2Array(18, 0, 22, -78, 28, -90, 34, -72, 38, 0)
 
-[node name="Platform" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1248701912 instance=ExtResource("13_kbtn4")]
+[node name="Platform" parent="LevelEighteenGenerated" unique_id=1248701912 instance=ExtResource("13_kbtn4")]
 position = Vector2(700, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_size = Vector2(1400, 80)
 platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/Platform" unique_id=1191521097 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-672, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="AnimatableBody2D_81" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=261800994 instance=ExtResource("13_kbtn4")]
+[node name="AnimatableBody2D_81" parent="LevelEighteenGenerated" unique_id=261800994 instance=ExtResource("13_kbtn4")]
 position = Vector2(2200, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/AnimatableBody2D_81" unique_id=642598710 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="AnimatableBody2D_82" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1522430553 instance=ExtResource("13_kbtn4")]
+[node name="AnimatableBody2D_82" parent="LevelEighteenGenerated" unique_id=1522430553 instance=ExtResource("13_kbtn4")]
 position = Vector2(3500, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/AnimatableBody2D_82" unique_id=424560459 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="AnimatableBody2D_83" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=321401889 instance=ExtResource("13_kbtn4")]
+[node name="AnimatableBody2D_83" parent="LevelEighteenGenerated" unique_id=321401889 instance=ExtResource("13_kbtn4")]
 position = Vector2(4800, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/AnimatableBody2D_83" unique_id=1962808778 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="AnimatableBody2D_84" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=549442591 instance=ExtResource("13_kbtn4")]
+[node name="AnimatableBody2D_84" parent="LevelEighteenGenerated" unique_id=549442591 instance=ExtResource("13_kbtn4")]
 position = Vector2(6100, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/AnimatableBody2D_84" unique_id=1884519527 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="AnimatableBody2D_85" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1808092123 instance=ExtResource("13_kbtn4")]
+[node name="AnimatableBody2D_85" parent="LevelEighteenGenerated" unique_id=1808092123 instance=ExtResource("13_kbtn4")]
 position = Vector2(7400, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/AnimatableBody2D_85" unique_id=1036057315 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="AnimatableBody2D_86" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1412920391 instance=ExtResource("13_kbtn4")]
+[node name="AnimatableBody2D_86" parent="LevelEighteenGenerated" unique_id=1412920391 instance=ExtResource("13_kbtn4")]
 position = Vector2(8700, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/AnimatableBody2D_86" unique_id=1827828650 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="AnimatableBody2D_87" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1002261988 instance=ExtResource("13_kbtn4")]
+[node name="AnimatableBody2D_87" parent="LevelEighteenGenerated" unique_id=1002261988 instance=ExtResource("13_kbtn4")]
 position = Vector2(10000, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/AnimatableBody2D_87" unique_id=400034658 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="AnimatableBody2D_88" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=480414676 instance=ExtResource("13_kbtn4")]
+[node name="AnimatableBody2D_88" parent="LevelEighteenGenerated" unique_id=480414676 instance=ExtResource("13_kbtn4")]
 position = Vector2(11300, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/AnimatableBody2D_88" unique_id=1987148387 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="AnimatableBody2D_89" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=542008645 instance=ExtResource("13_kbtn4")]
+[node name="AnimatableBody2D_89" parent="LevelEighteenGenerated" unique_id=542008645 instance=ExtResource("13_kbtn4")]
 position = Vector2(12600, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_size = Vector2(1000, 80)
 platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/AnimatableBody2D_89" unique_id=918429684 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-472, -48)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="AnimatableBody2D_90" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=417299798 instance=ExtResource("13_kbtn4")]
-position = Vector2(14200, 700)
-collision_mask = 0
+[node name="AnimatableBody2D_90" parent="LevelEighteenGenerated" unique_id=417299798 instance=ExtResource("13_kbtn4")]
+position = Vector2(19800, 700)
 sync_to_physics = false
-script = ExtResource("14_btib0")
-platform_size = Vector2(1600, 120)
+platform_size = Vector2(2400, 120)
 platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/AnimatableBody2D_90" unique_id=1219283291 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
+[node name="SpikeLeft" parent="LevelEighteenGenerated/AnimatableBody2D_90" unique_id=1219283291 instance=ExtResource("15_x1iqg")]
 visible = false
 z_index = -1
-position = Vector2(-772, -68)
+position = Vector2(-1172, -68)
 scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
 monitoring = false
-script = ExtResource("16_qpywa")
 
-[node name="FallZoneCrystals" type="Area2D" parent="LevelEighteenGenerated" unique_id=36155088 instance=ExtResource("17_uah7d")]
-position = Vector2(7500, 780)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("18_up8h1")
-zone_size = Vector2(15800, 120)
+[node name="FallZoneCrystals" parent="LevelEighteenGenerated" unique_id=36155088 instance=ExtResource("17_uah7d")]
+position = Vector2(10500, 780)
+zone_size = Vector2(21800, 120)
 
-[node name="ShardStepLow0" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=768520979 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepLow0" parent="LevelEighteenGenerated" unique_id=768520979 instance=ExtResource("13_kbtn4")]
 position = Vector2(2030, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepLow0" unique_id=1712073093 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardStepHigh0" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=2112339342 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepHigh0" parent="LevelEighteenGenerated" unique_id=2112339342 instance=ExtResource("13_kbtn4")]
 position = Vector2(2340, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepHigh0" unique_id=1294155662 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardBridge0" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1084120653 instance=ExtResource("13_kbtn4")]
+[node name="ShardBridge0" parent="LevelEighteenGenerated" unique_id=1084120653 instance=ExtResource("13_kbtn4")]
 position = Vector2(2894.3765, 555.46533)
-collision_mask = 0
-script = ExtResource("14_btib0")
 kind = 2
 platform_size = Vector2(110, 24)
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 circle_radius = 45.0
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardBridge0" unique_id=1604552043 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardSlug0" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=1255788671 groups=["enemies"] instance=ExtResource("19_x4cpg")]
+[node name="ShardSlug0" parent="LevelEighteenGenerated" unique_id=1255788671 instance=ExtResource("19_x4cpg")]
 position = Vector2(2300, 622)
-collision_layer = 4
-script = ExtResource("20_ffkmm")
 
-[node name="ShardSpearman0" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=327181817 groups=["enemies"] instance=ExtResource("21_q7eca")]
+[node name="ShardSpearman0" parent="LevelEighteenGenerated" unique_id=327181817 instance=ExtResource("21_q7eca")]
 position = Vector2(1900, 610)
-collision_layer = 4
 velocity = Vector2(-70, 0)
-script = ExtResource("22_jocx0")
 
-[node name="ShardStepLow1" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=777880900 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepLow1" parent="LevelEighteenGenerated" unique_id=777880900 instance=ExtResource("13_kbtn4")]
 position = Vector2(3330, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepLow1" unique_id=602478547 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardStepHigh1" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=288697668 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepHigh1" parent="LevelEighteenGenerated" unique_id=288697668 instance=ExtResource("13_kbtn4")]
 position = Vector2(3640, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepHigh1" unique_id=436589559 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardBridge1" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1185572953 instance=ExtResource("13_kbtn4")]
+[node name="ShardBridge1" parent="LevelEighteenGenerated" unique_id=1185572953 instance=ExtResource("13_kbtn4")]
 position = Vector2(4194.3765, 555.46533)
-collision_mask = 0
-script = ExtResource("14_btib0")
 kind = 2
 platform_size = Vector2(110, 24)
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 circle_radius = 45.0
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardBridge1" unique_id=1249278324 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardJumper1" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=449621366 groups=["enemies"] instance=ExtResource("23_g2nxh")]
+[node name="ShardJumper1" parent="LevelEighteenGenerated" unique_id=449621366 instance=ExtResource("23_g2nxh")]
 position = Vector2(3820, 620)
-collision_layer = 4
-script = ExtResource("24_clxoo")
 
-[node name="ShardOrb1" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=682118164 groups=["enemies"] instance=ExtResource("25_kq1t6")]
+[node name="ShardOrb1" parent="LevelEighteenGenerated" unique_id=682118164 instance=ExtResource("25_kq1t6")]
 position = Vector2(4150, 400)
-collision_layer = 4
 motion_mode = 1
-script = ExtResource("26_01wcp")
 
-[node name="ShardStepLow2" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1479592708 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepLow2" parent="LevelEighteenGenerated" unique_id=1479592708 instance=ExtResource("13_kbtn4")]
 position = Vector2(4630, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepLow2" unique_id=1119832329 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardStepHigh2" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1599694814 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepHigh2" parent="LevelEighteenGenerated" unique_id=1599694814 instance=ExtResource("13_kbtn4")]
 position = Vector2(4940, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepHigh2" unique_id=1157392735 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardBridge2" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1938570524 instance=ExtResource("13_kbtn4")]
+[node name="ShardBridge2" parent="LevelEighteenGenerated" unique_id=1938570524 instance=ExtResource("13_kbtn4")]
 position = Vector2(5494.3765, 555.46533)
-collision_mask = 0
-script = ExtResource("14_btib0")
 kind = 2
 platform_size = Vector2(110, 24)
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 circle_radius = 45.0
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardBridge2" unique_id=1458990071 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardArcher2" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=567502586 groups=["enemies"] instance=ExtResource("27_862km")]
+[node name="ShardArcher2" parent="LevelEighteenGenerated" unique_id=567502586 instance=ExtResource("27_862km")]
 position = Vector2(4940, 376)
-collision_layer = 4
 velocity = Vector2(-32, 266.6667)
-floor_snap_length = 6.0
-script = ExtResource("28_mfkdu")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="ShardSlugB2" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=1876276758 groups=["enemies"] instance=ExtResource("19_x4cpg")]
+[node name="ShardSlugB2" parent="LevelEighteenGenerated" unique_id=1876276758 instance=ExtResource("19_x4cpg")]
 position = Vector2(5180, 622)
-collision_layer = 4
-script = ExtResource("20_ffkmm")
 
-[node name="HealingHerb" type="Area2D" parent="LevelEighteenGenerated" unique_id=1101686435 groups=["healing_pickups"] instance=ExtResource("29_bjkgg")]
+[node name="HealingHerb" parent="LevelEighteenGenerated" unique_id=1101686435 instance=ExtResource("29_bjkgg")]
 z_index = -1
-position = Vector2(4399, 606)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("30_46t0f")
+position = Vector2(6199, 394)
 
-[node name="ShardStepLow3" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=2119971773 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepLow3" parent="LevelEighteenGenerated" unique_id=2119971773 instance=ExtResource("13_kbtn4")]
 position = Vector2(5930, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepLow3" unique_id=1191814450 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardStepHigh3" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=397610470 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepHigh3" parent="LevelEighteenGenerated" unique_id=397610470 instance=ExtResource("13_kbtn4")]
 position = Vector2(6240, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepHigh3" unique_id=951227851 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardBridge3" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1289480179 instance=ExtResource("13_kbtn4")]
+[node name="ShardBridge3" parent="LevelEighteenGenerated" unique_id=1289480179 instance=ExtResource("13_kbtn4")]
 position = Vector2(6794.3765, 555.46533)
-collision_mask = 0
-script = ExtResource("14_btib0")
 kind = 2
 platform_size = Vector2(110, 24)
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 circle_radius = 45.0
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardBridge3" unique_id=1098307587 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardSlug3" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=730104457 groups=["enemies"] instance=ExtResource("19_x4cpg")]
+[node name="ShardSlug3" parent="LevelEighteenGenerated" unique_id=730104457 instance=ExtResource("19_x4cpg")]
 position = Vector2(6240, 622)
-collision_layer = 4
-script = ExtResource("20_ffkmm")
 
-[node name="ShardSpearman3" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=1510546857 groups=["enemies"] instance=ExtResource("21_q7eca")]
+[node name="ShardSpearman3" parent="LevelEighteenGenerated" unique_id=1510546857 instance=ExtResource("21_q7eca")]
 position = Vector2(5800, 610)
-collision_layer = 4
 velocity = Vector2(-70, 0)
-script = ExtResource("22_jocx0")
 
 [node name="ShardVent3" type="Node2D" parent="LevelEighteenGenerated" unique_id=1724241984]
 z_index = -1
 position = Vector2(6120, 640)
 script = ExtResource("31_2fssp")
 
-[node name="ShardStepLow4" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=923652984 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepLow4" parent="LevelEighteenGenerated" unique_id=923652984 instance=ExtResource("13_kbtn4")]
 position = Vector2(7230, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepLow4" unique_id=1445476243 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardStepHigh4" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=939762589 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepHigh4" parent="LevelEighteenGenerated" unique_id=939762589 instance=ExtResource("13_kbtn4")]
 position = Vector2(7540, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepHigh4" unique_id=616748547 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardBridge4" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=302360362 instance=ExtResource("13_kbtn4")]
+[node name="ShardBridge4" parent="LevelEighteenGenerated" unique_id=302360362 instance=ExtResource("13_kbtn4")]
 position = Vector2(8094.3765, 555.46533)
-collision_mask = 0
-script = ExtResource("14_btib0")
 kind = 2
 platform_size = Vector2(110, 24)
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 circle_radius = 45.0
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardBridge4" unique_id=613849770 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardJumper4" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=1310689549 groups=["enemies"] instance=ExtResource("23_g2nxh")]
+[node name="ShardJumper4" parent="LevelEighteenGenerated" unique_id=1310689549 instance=ExtResource("23_g2nxh")]
 position = Vector2(7720, 620)
-collision_layer = 4
-script = ExtResource("24_clxoo")
 
-[node name="ShardOrb4" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=862081104 groups=["enemies"] instance=ExtResource("25_kq1t6")]
+[node name="ShardOrb4" parent="LevelEighteenGenerated" unique_id=862081104 instance=ExtResource("25_kq1t6")]
 position = Vector2(8050, 400)
-collision_layer = 4
 motion_mode = 1
-script = ExtResource("26_01wcp")
 
-[node name="Checkpoint" type="Area2D" parent="LevelEighteenGenerated" unique_id=1921308770 instance=ExtResource("32_yj48o")]
+[node name="Checkpoint" parent="LevelEighteenGenerated" unique_id=1921308770 instance=ExtResource("32_yj48o")]
 z_index = -1
 position = Vector2(6980, 592)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("33_ldoin")
 
-[node name="ShardStepLow5" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1393000056 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepLow5" parent="LevelEighteenGenerated" unique_id=1393000056 instance=ExtResource("13_kbtn4")]
 position = Vector2(8530, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepLow5" unique_id=135756384 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardStepHigh5" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1813574702 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepHigh5" parent="LevelEighteenGenerated" unique_id=1813574702 instance=ExtResource("13_kbtn4")]
 position = Vector2(8840, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepHigh5" unique_id=484023956 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardBridge5" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=212841311 instance=ExtResource("13_kbtn4")]
+[node name="ShardBridge5" parent="LevelEighteenGenerated" unique_id=212841311 instance=ExtResource("13_kbtn4")]
 position = Vector2(9394.376, 555.46533)
-collision_mask = 0
-script = ExtResource("14_btib0")
 kind = 2
 platform_size = Vector2(110, 24)
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 circle_radius = 45.0
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardBridge5" unique_id=346039492 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardArcher5" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=2049807377 groups=["enemies"] instance=ExtResource("27_862km")]
+[node name="ShardArcher5" parent="LevelEighteenGenerated" unique_id=2049807377 instance=ExtResource("27_862km")]
 position = Vector2(8840, 376)
-collision_layer = 4
 velocity = Vector2(-32, 266.6667)
-floor_snap_length = 6.0
-script = ExtResource("28_mfkdu")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="ShardSlugB5" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=2146843671 groups=["enemies"] instance=ExtResource("19_x4cpg")]
+[node name="ShardSlugB5" parent="LevelEighteenGenerated" unique_id=2146843671 instance=ExtResource("19_x4cpg")]
 position = Vector2(9080, 622)
-collision_layer = 4
-script = ExtResource("20_ffkmm")
 double_jump = true
 
-[node name="Area2D_91" type="Area2D" parent="LevelEighteenGenerated" unique_id=926106149 groups=["healing_pickups"] instance=ExtResource("29_bjkgg")]
+[node name="Area2D_91" parent="LevelEighteenGenerated" unique_id=926106149 instance=ExtResource("29_bjkgg")]
 z_index = -1
-position = Vector2(10286, 606)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("30_46t0f")
+position = Vector2(14371, 606)
 
-[node name="ShardStepLow6" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=837095227 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepLow6" parent="LevelEighteenGenerated" unique_id=837095227 instance=ExtResource("13_kbtn4")]
 position = Vector2(9830, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepLow6" unique_id=1106888243 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardStepHigh6" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1910564766 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepHigh6" parent="LevelEighteenGenerated" unique_id=1910564766 instance=ExtResource("13_kbtn4")]
 position = Vector2(10140, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepHigh6" unique_id=843912942 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardBridge6" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1224359588 instance=ExtResource("13_kbtn4")]
+[node name="ShardBridge6" parent="LevelEighteenGenerated" unique_id=1224359588 instance=ExtResource("13_kbtn4")]
 position = Vector2(10694.376, 555.46533)
-collision_mask = 0
-script = ExtResource("14_btib0")
 kind = 2
 platform_size = Vector2(110, 24)
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 circle_radius = 45.0
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardBridge6" unique_id=1949300861 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardSlug6" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=826708942 groups=["enemies"] instance=ExtResource("19_x4cpg")]
+[node name="ShardSlug6" parent="LevelEighteenGenerated" unique_id=826708942 instance=ExtResource("19_x4cpg")]
 position = Vector2(10100, 622)
-collision_layer = 4
-script = ExtResource("20_ffkmm")
 
-[node name="ShardSpearman6" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=1816416592 groups=["enemies"] instance=ExtResource("21_q7eca")]
+[node name="ShardSpearman6" parent="LevelEighteenGenerated" unique_id=1816416592 instance=ExtResource("21_q7eca")]
 position = Vector2(9700, 610)
-collision_layer = 4
 velocity = Vector2(-70, 0)
-script = ExtResource("22_jocx0")
 
-[node name="ShardStepLow7" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1771262166 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepLow7" parent="LevelEighteenGenerated" unique_id=1771262166 instance=ExtResource("13_kbtn4")]
 position = Vector2(11130, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepLow7" unique_id=1452206614 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardStepHigh7" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=194931172 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepHigh7" parent="LevelEighteenGenerated" unique_id=194931172 instance=ExtResource("13_kbtn4")]
 position = Vector2(11440, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepHigh7" unique_id=991312528 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardBridge7" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=2080847187 instance=ExtResource("13_kbtn4")]
+[node name="ShardBridge7" parent="LevelEighteenGenerated" unique_id=2080847187 instance=ExtResource("13_kbtn4")]
 position = Vector2(11994.376, 555.46533)
-collision_mask = 0
-script = ExtResource("14_btib0")
 kind = 2
 platform_size = Vector2(110, 24)
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 circle_radius = 45.0
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardBridge7" unique_id=362499903 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardJumper7" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=1678062726 groups=["enemies"] instance=ExtResource("23_g2nxh")]
+[node name="ShardJumper7" parent="LevelEighteenGenerated" unique_id=1678062726 instance=ExtResource("23_g2nxh")]
 position = Vector2(11620, 620)
-collision_layer = 4
-script = ExtResource("24_clxoo")
 
-[node name="ShardOrb7" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=1062973376 groups=["enemies"] instance=ExtResource("25_kq1t6")]
+[node name="ShardOrb7" parent="LevelEighteenGenerated" unique_id=1062973376 instance=ExtResource("25_kq1t6")]
 position = Vector2(11950, 400)
-collision_layer = 4
 motion_mode = 1
-script = ExtResource("26_01wcp")
 
 [node name="ShardVent7" type="Node2D" parent="LevelEighteenGenerated" unique_id=212427771]
 z_index = -1
 position = Vector2(11320, 640)
 script = ExtResource("31_2fssp")
 
-[node name="ShardStepLow8" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1524641179 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepLow8" parent="LevelEighteenGenerated" unique_id=1524641179 instance=ExtResource("13_kbtn4")]
 position = Vector2(12430, 548)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepLow8" unique_id=255714235 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardStepHigh8" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=797956236 instance=ExtResource("13_kbtn4")]
+[node name="ShardStepHigh8" parent="LevelEighteenGenerated" unique_id=797956236 instance=ExtResource("13_kbtn4")]
 position = Vector2(12740, 440)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("14_btib0")
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardStepHigh8" unique_id=1520221473 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-72, -20)
-scale = Vector2(0.4, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardBridge8" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=1891477315 instance=ExtResource("13_kbtn4")]
+[node name="ShardBridge8" parent="LevelEighteenGenerated" unique_id=1891477315 instance=ExtResource("13_kbtn4")]
 position = Vector2(13294.376, 555.46533)
-collision_mask = 0
-script = ExtResource("14_btib0")
 kind = 2
 platform_size = Vector2(110, 24)
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 circle_radius = 45.0
 
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardBridge8" unique_id=1920137353 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
-
-[node name="ShardArcher8" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=1906578408 groups=["enemies"] instance=ExtResource("27_862km")]
+[node name="ShardArcher8" parent="LevelEighteenGenerated" unique_id=1906578408 instance=ExtResource("27_862km")]
 position = Vector2(12740, 376)
-collision_layer = 4
 velocity = Vector2(-32, 266.6667)
-floor_snap_length = 6.0
-script = ExtResource("28_mfkdu")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
-contact_damage = 25
 
-[node name="ShardSlugB8" type="CharacterBody2D" parent="LevelEighteenGenerated" unique_id=1488866185 groups=["enemies"] instance=ExtResource("19_x4cpg")]
+[node name="ShardSlugB8" parent="LevelEighteenGenerated" unique_id=1488866185 instance=ExtResource("19_x4cpg")]
 position = Vector2(12980, 622)
-collision_layer = 4
-script = ExtResource("20_ffkmm")
 
-[node name="DarkZone1" type="Area2D" parent="LevelEighteenGenerated" unique_id=665331270]
-position = Vector2(4800, 360)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("34_dutun")
-light_radius = 250.0
-zone_size = Vector2(3900, 1000)
-
-[node name="DarkZone5" type="Area2D" parent="LevelEighteenGenerated" unique_id=989131885]
-position = Vector2(10000, 360)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("34_dutun")
-light_radius = 250.0
-zone_size = Vector2(3900, 1000)
-
-[node name="ShardBridgeStart" type="AnimatableBody2D" parent="LevelEighteenGenerated" unique_id=941473205 instance=ExtResource("13_kbtn4")]
+[node name="ShardBridgeStart" parent="LevelEighteenGenerated" unique_id=941473205 instance=ExtResource("13_kbtn4")]
 position = Vector2(1594.3765, 555.46533)
-collision_mask = 0
-script = ExtResource("14_btib0")
 kind = 2
 platform_size = Vector2(110, 24)
 platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
 circle_radius = 45.0
-
-[node name="SpikeLeft" type="Area2D" parent="LevelEighteenGenerated/ShardBridgeStart" unique_id=1804383041 groups=["spikes", "traps"] instance=ExtResource("15_x1iqg")]
-visible = false
-z_index = -1
-position = Vector2(-39.6, -20)
-scale = Vector2(0.22, 1)
-collision_layer = 0
-collision_mask = 2
-monitoring = false
-script = ExtResource("16_qpywa")
 
 [node name="FlyingSpawner" type="Node2D" parent="LevelEighteenGenerated" unique_id=102189769]
 script = ExtResource("35_ge1iy")
@@ -1502,3 +932,163 @@ initial_delay = 5.0
 min_height = 130.0
 max_height = 520.0
 side_margin = 40.0
+
+[node name="ShardGround9" parent="LevelEighteenGenerated" unique_id=1687335406 instance=ExtResource("13_kbtn4")]
+position = Vector2(13900, 680)
+platform_size = Vector2(1000, 80)
+platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
+
+[node name="ShardStepLow9" parent="LevelEighteenGenerated" unique_id=1384364415 instance=ExtResource("13_kbtn4")]
+position = Vector2(13730, 548)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+
+[node name="ShardStepHigh9" parent="LevelEighteenGenerated" unique_id=560613533 instance=ExtResource("13_kbtn4")]
+position = Vector2(14040, 440)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+
+[node name="ShardBridge9" parent="LevelEighteenGenerated" unique_id=1876948051 instance=ExtResource("13_kbtn4")]
+position = Vector2(14550, 548)
+kind = 2
+platform_size = Vector2(110, 24)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+circle_radius = 55.0
+circle_speed = 1.2
+
+[node name="ShardSlug9" parent="LevelEighteenGenerated" unique_id=1743113925 instance=ExtResource("19_x4cpg")]
+position = Vector2(14000, 622)
+
+[node name="ShardSpearman9" parent="LevelEighteenGenerated" unique_id=1715561032 instance=ExtResource("21_q7eca")]
+position = Vector2(13600, 610)
+
+[node name="ShardGround10" parent="LevelEighteenGenerated" unique_id=1319420994 instance=ExtResource("13_kbtn4")]
+position = Vector2(15200, 680)
+platform_size = Vector2(1000, 80)
+platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
+
+[node name="ShardStepLow10" parent="LevelEighteenGenerated" unique_id=1430512276 instance=ExtResource("13_kbtn4")]
+position = Vector2(15030, 548)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+
+[node name="ShardStepHigh10" parent="LevelEighteenGenerated" unique_id=342783714 instance=ExtResource("13_kbtn4")]
+position = Vector2(15340, 440)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+
+[node name="ShardBridge10" parent="LevelEighteenGenerated" unique_id=1922654168 instance=ExtResource("13_kbtn4")]
+position = Vector2(15850, 548)
+kind = 2
+platform_size = Vector2(110, 24)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+circle_radius = 55.0
+circle_speed = 1.2
+
+[node name="ShardJumper10" parent="LevelEighteenGenerated" unique_id=1456851066 instance=ExtResource("23_g2nxh")]
+position = Vector2(15520, 620)
+
+[node name="ShardOrb10" parent="LevelEighteenGenerated" unique_id=780579383 instance=ExtResource("25_kq1t6")]
+position = Vector2(15850, 400)
+
+[node name="ShardGround11" parent="LevelEighteenGenerated" unique_id=679033634 instance=ExtResource("13_kbtn4")]
+position = Vector2(16500, 680)
+platform_size = Vector2(1000, 80)
+platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
+
+[node name="ShardStepLow11" parent="LevelEighteenGenerated" unique_id=567375174 instance=ExtResource("13_kbtn4")]
+position = Vector2(16330, 548)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+
+[node name="ShardStepHigh11" parent="LevelEighteenGenerated" unique_id=155680176 instance=ExtResource("13_kbtn4")]
+position = Vector2(16640, 440)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+
+[node name="ShardBridge11" parent="LevelEighteenGenerated" unique_id=696818591 instance=ExtResource("13_kbtn4")]
+position = Vector2(17150, 548)
+kind = 2
+platform_size = Vector2(110, 24)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+circle_radius = 55.0
+circle_speed = 1.2
+
+[node name="ShardArcher11" parent="LevelEighteenGenerated" unique_id=1260531508 instance=ExtResource("27_862km")]
+position = Vector2(16640, 376)
+
+[node name="ShardSlugB11" parent="LevelEighteenGenerated" unique_id=822527804 instance=ExtResource("19_x4cpg")]
+position = Vector2(16880, 622)
+
+[node name="ShardGround12" parent="LevelEighteenGenerated" unique_id=1733397247 instance=ExtResource("13_kbtn4")]
+position = Vector2(17800, 680)
+platform_size = Vector2(1000, 80)
+platform_color = Color(0.24705882, 0.30588236, 0.41960785, 1)
+
+[node name="ShardStepLow12" parent="LevelEighteenGenerated" unique_id=181830319 instance=ExtResource("13_kbtn4")]
+position = Vector2(17630, 548)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+
+[node name="ShardStepHigh12" parent="LevelEighteenGenerated" unique_id=1829599588 instance=ExtResource("13_kbtn4")]
+position = Vector2(17940, 440)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+
+[node name="ShardBridge12" parent="LevelEighteenGenerated" unique_id=698474278 instance=ExtResource("13_kbtn4")]
+position = Vector2(18450, 548)
+kind = 2
+platform_size = Vector2(110, 24)
+platform_color = Color(0.42352942, 0.54509807, 0.7019608, 1)
+circle_radius = 55.0
+circle_speed = 1.2
+
+[node name="ShardSlug12" parent="LevelEighteenGenerated" unique_id=736280246 instance=ExtResource("19_x4cpg")]
+position = Vector2(17900, 622)
+
+[node name="ShardSpearman12" parent="LevelEighteenGenerated" unique_id=924270365 instance=ExtResource("21_q7eca")]
+position = Vector2(17500, 610)
+
+[node name="ShardGuardA" parent="LevelEighteenGenerated" unique_id=1465215797 instance=ExtResource("21_q7eca")]
+position = Vector2(19300, 610)
+
+[node name="ShardGuardB" parent="LevelEighteenGenerated" unique_id=351060530 instance=ExtResource("19_x4cpg")]
+position = Vector2(19900, 622)
+
+[node name="ShardExtraOrb0" parent="LevelEighteenGenerated" unique_id=41605353 instance=ExtResource("25_kq1t6")]
+position = Vector2(2500, 330)
+
+[node name="ShardExtraSpear1" parent="LevelEighteenGenerated" unique_id=11379074 instance=ExtResource("21_q7eca")]
+position = Vector2(3200, 610)
+
+[node name="ShardExtraChaser2" parent="LevelEighteenGenerated" unique_id=311274729 instance=ExtResource("20_0butp")]
+position = Vector2(4800, 300)
+
+[node name="ShardExtraOrb3" parent="LevelEighteenGenerated" unique_id=933672533 instance=ExtResource("25_kq1t6")]
+position = Vector2(6400, 330)
+
+[node name="ShardExtraChaser5" parent="LevelEighteenGenerated" unique_id=43608925 instance=ExtResource("20_0butp")]
+position = Vector2(8700, 300)
+
+[node name="ShardExtraOrb6" parent="LevelEighteenGenerated" unique_id=314602033 instance=ExtResource("25_kq1t6")]
+position = Vector2(10300, 330)
+
+[node name="ShardExtraSpear7" parent="LevelEighteenGenerated" unique_id=1882474330 instance=ExtResource("21_q7eca")]
+position = Vector2(11000, 610)
+
+[node name="ShardExtraChaser8" parent="LevelEighteenGenerated" unique_id=1463026624 instance=ExtResource("20_0butp")]
+position = Vector2(12600, 300)
+
+[node name="ShardExtraOrb9" parent="LevelEighteenGenerated" unique_id=507798806 instance=ExtResource("25_kq1t6")]
+position = Vector2(14200, 330)
+
+[node name="ShardExtraSpear10" parent="LevelEighteenGenerated" unique_id=1366845576 instance=ExtResource("21_q7eca")]
+position = Vector2(14900, 610)
+
+[node name="ShardExtraChaser11" parent="LevelEighteenGenerated" unique_id=1881445109 instance=ExtResource("20_0butp")]
+position = Vector2(16500, 300)
+
+[node name="ShardExtraOrb12" parent="LevelEighteenGenerated" unique_id=394127169 instance=ExtResource("25_kq1t6")]
+position = Vector2(18100, 330)
+
+[node name="DarkZoneAll" type="Area2D" parent="LevelEighteenGenerated" unique_id=1978845219]
+position = Vector2(10500, 360)
+script = ExtResource("34_dutun")
+zone_size = Vector2(21400, 1000)
+
+[node name="ThemeDecor" type="Node2D" parent="LevelEighteenGenerated" unique_id=1504000814]
+script = ExtResource("22_wu5rd")
+theme = "crystals"
+level_width = 21000.0

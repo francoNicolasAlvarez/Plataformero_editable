@@ -316,9 +316,14 @@ func _test_level_25() -> void:
 	for lever in levers:
 		xs.append((lever as Node2D).global_position.x)
 	xs.sort()
-	_check(xs[0] < 1000.0 and absf(xs[1] - LevelTwentyfiveLayout.HUB_CENTER) < 1000.0 and xs[2] > LevelTwentyfiveLayout.WIDTH - 1000.0, "25: palancas a la izquierda, en el centro (cámara) y a la derecha")
-	_check(get_nodes_in_group("checkpoints").size() == 1, "25: un control en la plaza")
-	var route := LevelTwentyfiveLayout.route()
+	_check(xs[0] < 1000.0 and absf(xs[1] - 3720.0) < 100.0 and xs[2] > LevelTwentyfiveLayout.WIDTH - 1000.0, "25: palancas a la izquierda, en el piso superior y a la derecha")
+	_check(get_nodes_in_group("checkpoints").size() == 3, "25: tres banderas (izquierda, derecha y piso superior)")
+	_check(level.respawn_times_by_flags == PackedFloat32Array([30.0, 40.0, 50.0]), "25: al reaparecer 30/40/50 s según las banderas")
+	var flags := get_nodes_in_group("checkpoints")
+	for index in flags.size():
+		(flags[index] as Checkpoint).activate(player)
+		_check(level._respawn_time_left == 30.0 + 10.0 * index and level._respawn_point == (flags[index] as Node2D).global_position, "25: bandera %d fija reaparición y %d s" % [index + 1, 30 + 10 * index])
+	var route: PackedVector2Array = level._route
 	_check(level.route_progress(route[route.size() - 1]) > 0.99, "25: la ruta termina en el portal")
 	_check(level._route_length > 9000.0, "25: la ruta recorre los dos radios (%.0f px)" % level._route_length)
 	# Radios: huecos saltables (cintas y temporizadas).
@@ -350,11 +355,11 @@ func _test_level_25() -> void:
 			reached = true
 			break
 	_check(reached, "25: la corriente sube a la cámara elevada (y=%.0f)" % player.global_position.y)
-	Input.action_press("move_left")
-	await _wait_physics(90)
-	Input.action_release("move_left")
 	var lever_c := level.find_child("CitadelLeverC", true, false) as LeverSwitch
-	_check(lever_c.is_on, "25: en la cámara se activa la palanca C")
+	player.global_position = lever_c.global_position + Vector2(0.0, -30.0)
+	player.velocity = Vector2.ZERO
+	await _wait_physics(20)
+	_check(lever_c.is_on, "25: en el piso superior se activa la palanca C")
 	_check(not gate.is_open, "25: con 1 de 3 palancas la compuerta sigue cerrada")
 	(level.find_child("CitadelLeverA", true, false) as LeverSwitch).activate()
 	(level.find_child("CitadelLeverB", true, false) as LeverSwitch).activate()

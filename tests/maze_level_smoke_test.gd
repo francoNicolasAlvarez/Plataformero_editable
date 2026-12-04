@@ -70,8 +70,12 @@ func _run() -> void:
 	_check(LevelTwentyoneLayout.HURDLE_SIZE.y <= player.stats.jump_height - 20.0, "Los muros bajos se pueden saltar")
 
 	# Trampas nuevas (2026-11-23).
-	_check(get_nodes_in_group("mines").size() == LevelTwentyoneLayout.MINES.size(), "Hay %d minas de proximidad" % LevelTwentyoneLayout.MINES.size())
-	_check(level.find_children("MazeTeleport*", "Area2D", true, false).size() == LevelTwentyoneLayout.TELEPORTS.size(), "Hay %d trampas de teletransporte" % LevelTwentyoneLayout.TELEPORTS.size())
+	_check(get_nodes_in_group("mines").size() == LevelTwentyoneLayout.MINES.size() + 6, "Hay %d minas de proximidad (6 añadidas el 2026-12-04)" % (LevelTwentyoneLayout.MINES.size() + 6))
+	_check(level.find_children("MazeTeleport*", "Area2D", true, false).size() == 5, "Hay 5 trampas de teletransporte")
+	for number in range(1, 5):
+		var trap := level.find_child("MazeTeleport%d" % number, true, false) as TeleportTrap
+		_check(trap != null and trap.use_custom_target, "MazeTeleport%d devuelve a la trampa anterior" % number)
+	_check(not (level.find_child("MazeTeleport0", true, false) as TeleportTrap).use_custom_target, "La primera trampa devuelve al inicio")
 	var belts := LevelTwentyoneLayout.hurdle_belts()
 	var hurdles := level.find_children("MazeHurdle*", "Platform", true, false)
 	_check(level.find_children("MazeHurdlePad*", "Area2D", true, false).is_empty() and level.find_children("MazeLedgePad*", "Area2D", true, false).is_empty(), "Ya no quedan lanzadores: son cintas")
