@@ -8,6 +8,9 @@ extends Node2D
 ## {"from": x, "to": x, "speed": px/s con signo}; fuera de ellos no hay viento.
 ## 2026-12-03: líneas de viento onduladas con cola que se desvanece, remolinos y
 ## hojas/arena arrastradas; más largas y rápidas cuanto más fuerte sopla.
+## 2026-12-04: menos líneas y aparición gradual: la intensidad dibujada sube y
+## baja poco a poco (también al cambiar de sentido) y cada línea se desvanece
+## cerca de los bordes de la pantalla.
 
 @export var segments: Array[Dictionary] = []
 @export var gust_period: float = 7.0
@@ -22,9 +25,14 @@ var _label: Label
 var _streaks: Array[Line2D] = []
 var _streak_offsets: Array[float] = []
 var _motes: Array[Polygon2D] = []
+## Intensidad y sentido con los que se dibuja ahora (siguen al viento despacio).
+var shown_strength: float = 0.0
+var _shown_direction: float = 1.0
 
-const STREAKS := 34
-const MOTES := 18
+const STREAKS := 14
+const MOTES := 7
+## Cambio máximo por segundo de la intensidad dibujada (0..1): ~2,5 s en llegar.
+const FADE_SPEED := 0.4
 const STREAK_POINTS := 14
 
 
@@ -61,12 +69,19 @@ func _process(delta: float) -> void:
 		return
 	var size := get_viewport().get_visible_rect().size
 	var strength := clampf(absf(current_speed) / 140.0, 0.0, 1.0)
-	_layer.visible = strength > 0.02
+	var wanted := signf(current_speed)
+	if shown_strength <= 0.0 and wanted != 0.0:
+		_shown_direction = wanted
+	# Al cambiar de sentido primero se apaga y luego vuelve a aparecer.
+	var target := strength if wanted == _shown_direction else 0.0
+	shown_strength = move_toward(shown_strength, target, FADE_SPEED * delta)
+	_layer.visible = shown_strength > 0.0
 	if not _layer.visible:
 		return
-	var direction := signf(current_speed)
+	strength = shown_strength
+	var direction := _shown_direction
 	_label.text = "VIENTO " + ("»»»" if direction > 0.0 else "«««")
-	_label.modulate.a = 0.5 + 0.5 * strength
+	_label.modulate.a = clampf(strength * 2.0, 0.0, 1.0)
 	var span := size.x + 400.0
 	var area := size.y - 140.0
 	for index in _streaks.size():
@@ -75,7 +90,7 @@ func _process(delta: float) -> void:
 		var length := (70.0 + 190.0 * strength) * depth
 		_streak_offsets[index] += direction * (260.0 + 700.0 * strength) * depth * delta
 		var head := fposmod(_streak_offsets[index], span) - 200.0
-		var y := fposmod(float(index) * 97.0, area) + 90.0
+		var y := fposmod(float(index) * 227.0, area) + 90.0
 		var points := PackedVector2Array()
 		for step in STREAK_POINTS:
 			# De la cola (0) a la cabeza (1).
@@ -90,18 +105,20 @@ func _process(delta: float) -> void:
 			points.append(point)
 		streak.points = points
 		streak.width = 1.5 + 2.5 * depth * strength
-		streak.modulate.a = 0.35 + 0.55 * strength
+		var edge := clampf(sin(PI * clampf(head / size.x, 0.0, 1.0)) * 1.6, 0.0, 1.0)
+		streak.modulate.a = 0.75 * strength * edge
 	for index in _motes.size():
 		var mote := _motes[index]
 		var x := fposmod(_time * (direction * (320.0 + 520.0 * strength)) + float(index) * 211.0, span) - 200.0
 		var y := fposmod(float(index) * 61.0, area) + 90.0 + sin(_time * 3.0 + float(index)) * 18.0
 		mote.position = Vector2(x, y)
 		mote.rotation = _time * (4.0 + float(index % 3)) * direction
-		mote.modulate.a = strength
+		mote.modulate.a = 0.8 * strength * clampf(sin(PI * clampf(x / size.x, 0.0, 1.0)) * 1.6, 0.0, 1.0)
 
 
 func _build_effects() -> void:
 	_layer = CanvasLayer.new()
+	_layer.visible = false
 	_layer.layer = 3
 	add_child(_layer)
 	_label = Label.new()

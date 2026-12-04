@@ -26,7 +26,7 @@ static func build(level: Node2D) -> void:
 	LabKit.fillers(world, KINDS, FIRST_X, "Sink", CHECKPOINT_SLOT)
 	VolcanoKit.limit_vent_mages(world)
 	# Centinela del ojo en el rincón superior derecho de la pantalla.
-	LevelKit.sentry(world).top_margin = 160.0  # por debajo de la barra superior
+	LevelKit.sentry(world)
 	LevelKit.checkpoint(world, FIRST_X + LabKit.SLOT * float(CHECKPOINT_SLOT) + 525.0, G)
 	LevelKit.herb(world, FIRST_X + LabKit.SLOT * 10.0 + 400.0, G)
 	VolcanoKit.ambient_rocks(world, KINDS, FIRST_X)

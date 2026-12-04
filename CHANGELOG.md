@@ -2049,3 +2049,10 @@ se añaden al final con el número siguiente.
      sigue sin ninguna). En el 1-4 flotan sobre el pozo porque ahí no hay suelo
      fijo. Herramienta `tools/place_herbs.gd`; prueba
      `herb_placement_smoke_test`.
+
+115. **Viento más suave y centinela del ojo más visible (2026-12-04)**.
+     Rollback previo: `git reset --hard rollback/2026-12-04-02-antes-viento-ojo`.
+     - Viento (zona 3): menos líneas (14 y 7 hojas), aparecen y desaparecen
+       gradualmente y se desvanecen en los bordes.
+     - Centinela del cielo: colores vivos con halo, dibujado por encima del
+       viñeteado, y más abajo (`top_margin` 170) para verse entero.

@@ -11,8 +11,8 @@ const PROJECTILE_LIFETIME := 30.0
 ## 2.0 s / 0.75 = 25 % menos frecuencia de disparo.
 @export_range(0.5, 6.0, 0.01) var shoot_interval: float = 4.0 / 0.75
 @export_range(80.0, 600.0, 10.0) var projectile_speed: float = 260.0
-@export_range(0.0, 160.0, 1.0) var top_margin: float = 80.0
-@export_range(0.0, 260.0, 1.0) var right_margin: float = 120.0
+@export_range(0.0, 260.0, 1.0) var top_margin: float = 170.0
+@export_range(0.0, 260.0, 1.0) var right_margin: float = 142.0
 @export_range(0.0, 20.0, 0.5) var bob_amplitude: float = 4.0
 ## Si `zone_to > zone_from`, solo está activo (visible y disparando) mientras
 ## el jugador está en ese tramo horizontal (2026-11-24, nivel 5-3).
@@ -25,11 +25,16 @@ const PROJECTILE_LIFETIME := 30.0
 var _cooldown: float = 0.0
 var _rings: SentryRings
 var _time: float = 0.0
+## Copia del dibujo en una capa por encima del viñeteado (colores vivos).
+var _front_layer: CanvasLayer
+var _front: Node2D
 
 
 func _ready() -> void:
 	add_to_group("sky_sentries")
 	_cooldown = shoot_interval
+	_brighten()
+	_lift_above_shading()
 	_rings = SentryRings.new()
 	_rings.name = "ChargeRings"
 	add_child(_rings)
@@ -46,8 +51,10 @@ func reset() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_follow_screen_top()
+	_sync_front()
 	var in_zone := _player_in_zone()
 	visible = in_zone
+	_sync_front()
 	if not in_zone:
 		_cooldown = shoot_interval
 		_rings.stop()
@@ -66,6 +73,60 @@ func _process(delta: float) -> void:
 	if eye != null:
 		var pulse := 1.0 + 0.08 * sin(_time * 4.0)
 		eye.scale = Vector2(pulse, pulse)
+
+
+## Halo y bordes claros (2026-12-04): la esquina está oscurecida por el viñeteado
+## y sin ellos los colores se apagan.
+func _brighten() -> void:
+	var body := get_node_or_null("Visual") as Node2D
+	if body == null:
+		return
+	for ring in [[52.0, 0.14], [38.0, 0.2]]:
+		var halo := Polygon2D.new()
+		halo.name = "Halo%d" % int(ring[0])
+		halo.polygon = EnemyArt.circle(Vector2.ZERO, ring[0], 24)
+		halo.color = Color(1.0, 0.5, 0.95, ring[1])
+		body.add_child(halo)
+		body.move_child(halo, 0)
+	for part_name in ["WingLeft", "WingRight", "HornLeft", "HornRight", "Body"]:
+		var part := body.get_node_or_null(part_name) as Polygon2D
+		if part == null:
+			continue
+		var edge := Line2D.new()
+		edge.points = part.polygon
+		edge.closed = true
+		edge.width = 1.6
+		edge.default_color = Color(1.0, 0.86, 1.0)
+		part.add_child(edge)
+
+
+## El viñeteado y el tinte del nivel apagaban los colores: se dibuja una copia
+## por encima de ellos y por debajo del HUD. El `Visual` original queda
+## transparente (sigue siendo el que usan el disparo y las pruebas).
+func _lift_above_shading() -> void:
+	var original := get_node_or_null("Visual") as Node2D
+	if original == null:
+		return
+	_front_layer = CanvasLayer.new()
+	_front_layer.name = "FrontLayer"
+	_front_layer.layer = ScreenFx.VIGNETTE_LAYER + 1
+	_front_layer.follow_viewport_enabled = true
+	add_child(_front_layer)
+	_front = original.duplicate() as Node2D
+	_front_layer.add_child(_front)
+	original.modulate.a = 0.0
+	_sync_front()
+
+
+func _sync_front() -> void:
+	if _front == null:
+		return
+	_front_layer.visible = is_visible_in_tree()
+	var original := get_node("Visual") as Node2D
+	_front.global_transform = original.global_transform
+	var front_eye := _front.get_node_or_null("Eye") as Node2D
+	if front_eye != null and eye != null:
+		front_eye.scale = eye.scale
 
 
 func _player_in_zone() -> bool:

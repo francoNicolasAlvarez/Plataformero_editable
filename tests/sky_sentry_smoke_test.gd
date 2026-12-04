@@ -46,7 +46,7 @@ func _run() -> void:
 		absf(sentry.global_position.x - expected_x) < 2.0,
 		"El centinela se mantiene en la esquina superior derecha"
 	)
-	_check(sentry.global_position.y < 150.0, "El centinela está pegado al borde superior")
+	_check(sentry.global_position.y - 70.0 > HudLayout.TOP_BAR_HEIGHT and sentry.global_position.y < 230.0, "El centinela está arriba y se ve entero bajo la barra")
 
 	camera.position.x = 1000.0
 	await _wait_physics(12)
@@ -58,6 +58,7 @@ func _run() -> void:
 	)
 
 	sentry.bob_amplitude = 0.0
+	target.global_position = Vector2(1300.0, 600.0)
 	await _wait_physics(2)
 	sentry.call("_shoot_at_player")
 	await _wait_physics(2)
