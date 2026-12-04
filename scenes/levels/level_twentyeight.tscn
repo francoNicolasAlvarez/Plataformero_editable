@@ -45,6 +45,7 @@ level_name = "NIVEL 6-3"
 baked = true
 route_points = PackedVector2Array(5440, 616, 4740, 616, 1200, 616, 4740, 616, 7750, 616, 7750, 464, 8200, 309.53845, 7750, 155.07692, 8200, 0.61538464, 7750, -153.84616, 8200, -308.30768, 7750, -462.76923, 8200, -617.2308, 7750, -771.6923, 8200, -926.1539, 7750, -1080.6154, 8200, -1235.0769, 7750, -1389.5385, 8200, -1544, 8200, 616, 9680, 616, 5840, 616)
 respawn_times_by_flags = PackedFloat32Array()
+time_limit = 90.0
 gold_medal_time = 62.5
 silver_medal_time = 67.0
 metadata/start_point = Vector2(5440, 610)
@@ -725,7 +726,7 @@ z_index = -1
 position = Vector2(8199, -1554)
 
 [node name="DungeonMage0" parent="LevelTwentyeightGenerated" unique_id=2077090416 instance=ExtResource("23_gehkd")]
-position = Vector2(5890, 586)
+position = Vector2(7200, 586)
 velocity = Vector2(-32, 233.33331)
 shoot_range = 520.0
 
@@ -820,15 +821,15 @@ position = Vector2(5840, 580)
 script = ExtResource("39_2x7sg")
 
 [node name="KeySignLeft" parent="LevelTwentyeightGenerated" instance=ExtResource("90_keysign")]
-position = Vector2(5340, 640)
+position = Vector2(5260, 640)
 key_path = NodePath("../DungeonKeyL")
 
 [node name="KeySignHigh" parent="LevelTwentyeightGenerated" instance=ExtResource("90_keysign")]
-position = Vector2(5530, 640)
+position = Vector2(5350, 640)
 key_path = NodePath("../DungeonKeyHigh")
 
 [node name="KeySignRight" parent="LevelTwentyeightGenerated" instance=ExtResource("90_keysign")]
-position = Vector2(5625, 640)
+position = Vector2(5555, 640)
 key_path = NodePath("../DungeonKeyR")
 
 [node name="FallZone" parent="LevelTwentyeightGenerated" unique_id=1630703519 instance=ExtResource("40_gfvnu")]

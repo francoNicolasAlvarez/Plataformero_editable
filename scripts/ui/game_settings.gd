@@ -9,6 +9,9 @@ const BUS_SFX := "SFX"
 const MIN_BRIGHTNESS := 0.55
 const MAX_BRIGHTNESS := 1.35
 const CONTROLS := ["move_left", "move_right", "move_down", "jump", "dash", "use_item", "pause"]
+## Las que se muestran. "use_item" ya no hace nada en ningún nivel (solo queda
+## el resorte, que es automático), así que no se enseña (2026-12-04).
+const VISIBLE_CONTROLS := ["move_left", "move_right", "move_down", "jump", "dash", "pause"]
 const DEFAULT_KEYS := {
 	"move_left": KEY_A,
 	"move_right": KEY_D,

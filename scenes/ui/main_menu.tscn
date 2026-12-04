@@ -240,7 +240,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(700, 0)
 theme_override_colors/font_color = Color(0.87, 0.93, 1, 1)
 theme_override_font_sizes/font_size = 12
-text = "Completa todos los niveles en el menor tiempo posible: llega al portal de cada uno esquivando enemigos y obstáculos. Al morir reapareces en el último control (bandera) con una vida menos."
+text = "Llega al portal de cada nivel en el menor tiempo posible, esquivando enemigos y trampas (no se puede atacar)."
 autowrap_mode = 3
 
 [node name="ObjectsTitle" type="Label" parent="InstructionsPanel/PanelMargin/VBox/Scroll/Content"]
@@ -254,11 +254,8 @@ layout_mode = 2
 custom_minimum_size = Vector2(700, 0)
 theme_override_colors/font_color = Color(0.87, 0.93, 1, 1)
 theme_override_font_sizes/font_size = 12
-text = "Hierba curativa: recupera un punto de vida.
-Control (bandera): guarda el punto de reaparición y recupera toda la vida.
-Portal de salida: completa el nivel y pasa al siguiente.
-Plataformas móviles, sierras y pinchos: obstáculos; los pinchos y los pozos cuestan un golpe.
-Enemigos: no puedes atacarlos, esquívalos saltando. El mago lanza 3 bolas de fuego, el arquero una flecha rápida y los voladores cruzan la pantalla ondulando. En el nivel 2-2 el mundo está invertido y en el 2-3 los controles horizontales están cambiados. En la SELECCIÓN DE NIVEL, el botón INFO DE NIVEL explica lo que hay en cada uno."
+text = "Bandera: punto de reaparición con vida completa. Hierba curativa: recupera un golpe. Portal: siguiente nivel.
+Pinchos, sierras y pozos hacen daño. Enemigos voladores: dañan con todo el cuerpo; a los demás se les puede pisar la cabeza."
 autowrap_mode = 3
 
 [node name="TimeTitle" type="Label" parent="InstructionsPanel/PanelMargin/VBox/Scroll/Content"]
@@ -272,7 +269,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(700, 0)
 theme_override_colors/font_color = Color(0.87, 0.93, 1, 1)
 theme_override_font_sizes/font_size = 12
-text = "Cada nivel tiene 70 segundos. Al activar un control, si quedan menos de 30 la cuenta sube a 30; al reaparecer vuelves al tiempo que tenías en ese momento. Si el tiempo se agota, vuelves al nivel 1. La medalla de oro o plata depende de lo largo que sea el nivel; terminarlo dentro del límite da bronce."
+text = "70 segundos por nivel (90 en la mazmorra 6-3). Un control sube la cuenta a 30 si quedaba menos. Sin tiempo, vuelves al 1-1. Cuanto antes llegues, mejor medalla."
 autowrap_mode = 3
 
 [node name="ItemsTitle" type="Label" parent="InstructionsPanel/PanelMargin/VBox/Scroll/Content"]
@@ -286,11 +283,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(700, 0)
 theme_override_colors/font_color = Color(0.87, 0.93, 1, 1)
 theme_override_font_sizes/font_size = 12
-text = "Vidas: tienes 3 por nivel; al morir reapareces en el último control con la vida completa. Si se agotan, eliges repetir el nivel o volver a empezar la zona.
-Correr: el personaje corre siempre por defecto.
-Doble salto: disponible siempre en el aire; pulsa saltar otra vez para impulsarte.
-Impulso: pulsa Tab para lanzarte rápido hacia delante; no cuenta como salto y mientras dura atraviesas enemigos y proyectiles sin recibir daño (las trampas sí hacen daño).
-Caer rápido: mantén Abajo o S en el aire para caer al instante."
+text = "3 golpes de vida y 3 vidas por nivel. Corres siempre. Doble salto siempre disponible. Caer rápido: abajo o S. Tab: impulso que atraviesa enemigos y proyectiles, no trampas."
 autowrap_mode = 3
 
 [node name="FortressTitle" type="Label" parent="InstructionsPanel/PanelMargin/VBox/Scroll/Content"]
@@ -304,12 +297,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(700, 0)
 theme_override_colors/font_color = Color(0.87, 0.93, 1, 1)
 theme_override_font_sizes/font_size = 12
-text = "Botones y palancas: el botón de suelo se activa cayendo sobre él (hay que saltar). Abren puentes levadizos y rastrillos, y quitan el escudo cian a los enemigos de su canal.
-Resorte: al tocarlo lo llevas encima y tus 3 siguientes saltos son más altos.
-Gravedad: en las zonas violetas caes hacia arriba y caminas por el techo.
-Cañones y catapultas: el cañón avisa antes de disparar; la catapulta marca en el suelo dónde caerá la roca.
-Salida bloqueada: algunos niveles cierran el portal hasta reunir las llaves, activar los interruptores o derrotar a todos los enemigos; el progreso aparece sobre el portal.
-Si sales de la pantalla visible mueres."
+text = "El botón de suelo (cae encima) y las palancas abren caminos y quitan escudos. Resorte: mejora tus 3 siguientes saltos. Portal cerrado: busca las llaves o lo que indique. Zonas violetas: gravedad invertida."
 autowrap_mode = 3
 
 [node name="LabTitle" type="Label" parent="InstructionsPanel/PanelMargin/VBox/Scroll/Content"]
@@ -323,11 +311,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(700, 0)
 theme_override_colors/font_color = Color(0.87, 0.93, 1, 1)
 theme_override_font_sizes/font_size = 12
-text = "Láser: la línea roja parpadea cada vez más rápido y después dispara el haz; cruza cuando está apagado. Las vallas bajas se saltan; las de techo no (no saltes).
-Suelo eléctrico: salta de piedra en piedra o cruza cuando se apaga; las chispas amarillas avisan.
-Portales enlazados: entra en uno y sales por el otro (se bloquean 0,6 s).
-Torreta: una línea roja marca su puntería; cuando deja de moverse y parpadea, dispara: muévete. Dron: su luz roja parpadea antes de soltar una bomba vertical.
-Un solo golpe (nivel 7-5): cualquier golpe te derrota y las hierbas no sirven."
+text = "Láseres, suelo eléctrico y Torreta avisan antes de atacar: espera y cruza. Los portales enlazados te llevan de uno a otro. Un solo golpe (7-5): cualquier daño te derrota."
 autowrap_mode = 3
 
 [node name="VolcanoTitle" type="Label" parent="InstructionsPanel/PanelMargin/VBox/Scroll/Content"]
@@ -341,11 +325,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(700, 0)
 theme_override_colors/font_color = Color(0.87, 0.93, 1, 1)
 theme_override_font_sizes/font_size = 12
-text = "Lava: el suelo naranja que brilla se enciende tras unos segundos; en los tramos largos descansa en la plataforma alta del centro.
-Géiser: burbujas y un chorro corto avisan; la columna es más alta que tu doble salto, cruza cuando esté apagado.
-Plataforma que se hunde: tiembla un instante y cae; no te quedes encima.
-Elemental de fuego: se agacha y brilla antes de saltar en arco.
-Muro de lava (nivel 8-5): avanza sin parar desde atrás; si te alcanza mueres."
+text = "Lava y géiseres avisan antes de encenderse. Las plataformas que se hunden no aguantan. Muro de lava (8-5): te persigue, no te pares."
 autowrap_mode = 3
 
 [node name="BackButton" type="Button" parent="InstructionsPanel/PanelMargin/VBox"]

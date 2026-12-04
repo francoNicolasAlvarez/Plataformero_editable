@@ -148,7 +148,7 @@ func _quit_game() -> void:
 
 
 func _build_control_rows() -> void:
-	for action in GameSettings.CONTROLS:
+	for action in GameSettings.VISIBLE_CONTROLS:
 		var label := Label.new()
 		label.text = GameSettings.CONTROL_LABELS[action]
 		label.custom_minimum_size = Vector2(150.0, 0.0)
@@ -165,7 +165,7 @@ func _build_control_rows() -> void:
 
 
 func _refresh_control_buttons() -> void:
-	for action in GameSettings.CONTROLS:
+	for action in GameSettings.VISIBLE_CONTROLS:
 		var button: Button = _control_buttons[action]
 		if action == _awaiting_action:
 			button.text = "Presiona una tecla..."

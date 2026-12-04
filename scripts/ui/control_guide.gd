@@ -17,7 +17,6 @@ const GUIDE_ROWS := [
 	{"keys": ["jump"], "label": "Saltar / doble salto"},
 	{"keys": ["move_down"], "extras": ["↓"], "label": "Caer rápido"},
 	{"keys": ["dash"], "label": "Impulso (atraviesa enemigos)"},
-	{"keys": ["use_item"], "label": "Usar objeto (zona 6)"},
 	{"keys": ["pause"], "label": "Pausa"},
 ]
 

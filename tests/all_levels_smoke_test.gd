@@ -34,7 +34,8 @@ func _run() -> void:
 		_check(level.get_node_or_null("ExitPortal") != null, "%s: tiene portal de salida" % tag)
 		_check(level.get_node_or_null("BoundaryWalls/LeftWall") != null, "%s: tiene muros laterales" % tag)
 		_check(get_nodes_in_group("checkpoints").size() == LevelDesignRules.expected_checkpoints(config.number), "%s: controles según R7 (los niveles 28 y 29 no tienen)" % tag)
-		_check(is_equal_approx(level.time_limit, 70.0), "%s: límite de 70 s" % tag)
+		var limit := 90.0 if config.number == 28 else 70.0
+		_check(is_equal_approx(level.time_limit, limit), "%s: límite de %d s" % [tag, int(limit)])
 		_check(level.gold_medal_time > 0.0 and level.gold_medal_time < level.silver_medal_time
 				and level.silver_medal_time < level.bronze_medal_time, "%s: umbrales de medalla ordenados (%.1f/%.1f/%.1f)" % [tag, level.gold_medal_time, level.silver_medal_time, level.bronze_medal_time])
 		var unrecorded := 0

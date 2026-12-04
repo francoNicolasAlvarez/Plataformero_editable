@@ -2116,3 +2116,9 @@ se añaden al final con el número siguiente.
      - Icono propio, nombre de ventana y datos del ejecutable.
      - Exportación web; en el navegador se ocultan los botones de cerrar.
      - Guía `PUBLICAR.md`.
+
+120. **Retoques antes de publicar** (2026-12-04):
+     - 6-3: el mago que disparaba al inicio pasa a x 7200; límite de 90 s.
+     - «Usar objeto» (Ctrl) ya no aparece en la guía ni en Opciones.
+     - «Cómo jugar» resumido.
+     - `docs/LEEME.txt` (aviso de Windows) para el zip de descarga.

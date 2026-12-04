@@ -51,7 +51,7 @@ const IMPLEMENTED_LEVELS := {
 	25: {"name": "CIUDADELA", "mood": "CIUDADELA", "path": "res://scenes/levels/level_twentyfive.tscn"},
 	26: {"name": "FOSO", "mood": "FOSO", "path": "res://scenes/levels/level_twentysix.tscn"},
 	27: {"name": "MURALLAS", "mood": "MURALLAS", "path": "res://scenes/levels/level_twentyseven.tscn"},
-	28: {"name": "MAZMORRA", "mood": "MAZMORRA", "path": "res://scenes/levels/level_twentyeight.tscn"},
+	28: {"name": "MAZMORRA", "time_limit": 90.0, "mood": "MAZMORRA", "path": "res://scenes/levels/level_twentyeight.tscn"},
 	29: {"name": "CATAPULTAS", "mood": "CATAPULTAS", "path": "res://scenes/levels/level_twentynine.tscn"},
 	30: {"name": "SALA DEL TRONO", "mood": "SALA DEL TRONO", "path": "res://scenes/levels/level_thirty.tscn"},
 	31: {"name": "LÁSERES", "mood": "LÁSERES", "path": "res://scenes/levels/level_thirtyone.tscn"},
@@ -93,6 +93,9 @@ static func _ensure_initialized() -> void:
 			if IMPLEMENTED_LEVELS.has(number):
 				var data: Dictionary = IMPLEMENTED_LEVELS[number]
 				config.display_name = data["name"]
+				# La mazmorra es mucho más larga (2026-12-04).
+				config.time_limit = float(data.get("time_limit", DEFAULT_TIME_LIMIT))
+				config.bronze_time = float(data.get("time_limit", DEFAULT_BRONZE_TIME))
 				config.mood = data["mood"]
 				config.scene_path = data["path"]
 			else:

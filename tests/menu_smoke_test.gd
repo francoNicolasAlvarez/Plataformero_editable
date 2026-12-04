@@ -52,7 +52,7 @@ func _run() -> void:
 	GameSettings.reset_controls()
 	_check(GameSettings.get_keycode("jump") == KEY_SPACE, "Los controles se pueden restaurar")
 	_check(GameSettings.get_keycode("pause") == KEY_ENTER, "La pausa también se puede reasignar")
-	_check(controls_grid.get_child_count() == GameSettings.CONTROLS.size() * 2, "Todas las acciones tienen su fila en Opciones")
+	_check(controls_grid.get_child_count() == GameSettings.VISIBLE_CONTROLS.size() * 2, "Todas las acciones tienen su fila en Opciones")
 
 	# Las flechas son teclas secundarias fijas y sobreviven a los remapeos.
 	var arrow_kept := false

@@ -47,6 +47,15 @@ rápido · Tab: impulso · Enter: pausa. También funciona con mando.
   en la página.
 - Para actualizar, vuelve a subir los dos zip y borra los antiguos.
 
+## Texto para la página sobre el aviso de Windows
+
+> Al abrir el .exe, Windows puede mostrar "Windows protegió su PC" porque el
+> juego no tiene firma digital (es de pago). Pulsa **Más información** y luego
+> **Ejecutar de todas formas**. Si prefieres no hacerlo, juega la versión web.
+
+El zip de Windows lleva esta explicación en `LEEME.txt`. El aviso solo
+desaparece firmando el ejecutable con un certificado de firma de código.
+
 ## Cómo regenerar los archivos
 
 ```

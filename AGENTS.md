@@ -78,7 +78,7 @@ Motor (no está en el PATH):
 | Reaparecer | Enemigos, proyectiles, trampas y objetos sujetables vuelven a su estado inicial al morir y otra vez al reaparecer (`_reset_hazards`). Los enemigos derrotados (zona 6) siguen derrotados |
 | Curas | Dos por nivel, hacia el 30 % y el 70 % del recorrido (el 7-5 no tiene). Tras hornear un nivel: `tools/place_herbs.gd -- N` |
 | Puntos de control | Un control por nivel (el 5-5 tiene tres: al reaparecer 30/40/50 s según las banderas activadas, `respawn_times_by_flags`), salvo 6-3 (nivel 28) y 6-4 (nivel 29), que no tienen (`LevelDesignRules.NO_CHECKPOINT_LEVELS`): ahí se reaparece en el inicio |
-| Cronómetro | 70 s por nivel. Al activar un control, si quedan menos de 30 s la cuenta sube a 30 s. Al reaparecer vuelve al tiempo que quedaba al activar el control (sin control: límite completo). El tiempo real (`elapsed`) sigue contando y decide la medalla |
+| Cronómetro | 70 s por nivel (el 6-3, 90 s). Al activar un control, si quedan menos de 30 s la cuenta sube a 30 s. Al reaparecer vuelve al tiempo que quedaba al activar el control (sin control: límite completo). El tiempo real (`elapsed`) sigue contando y decide la medalla |
 | Sin vidas | Pantalla de muerte: reintentar nivel / empezar la zona / volver a la zona 1 / menú / salir |
 | Tiempo agotado | Vuelve al nivel 1 |
 | Medallas | Oro / plata calculadas por longitud de ruta (`MedalRules.thresholds_for_route`); bronce = 70 s |
@@ -95,7 +95,7 @@ Motor (no está en el PATH):
 | Unidad | 1 J = 48 px (altura del jugador; ancho 30 px), `GameUnits` |
 
 Controles (reconfigurables en Opciones): A/D o flechas mover · Espacio saltar
-· S/abajo caer rápido · Tab impulso · Ctrl usar objeto · Enter pausa. Mando (fijo,
+· S/abajo caer rápido · Tab impulso · Enter pausa (`use_item`/Ctrl sigue definido pero oculto y sin efecto). Mando (fijo,
 `GamepadBindings`): stick/DPAD, A saltar, X impulso, Y usar objeto, Start pausa. No existen
 las acciones `attack`, `run`, `item_1`, `item_2` ni `inventory` (lo verifican
 `no_combat_smoke_test` y `player_smoke_test`).

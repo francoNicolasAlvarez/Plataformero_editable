@@ -56,10 +56,10 @@ func _run() -> void:
 	for level_number in range(1, 41):
 		var config: LevelConfig = LevelRegistry.get_level(level_number)
 		_check(
-			is_equal_approx(config.time_limit, 70.0)
+			is_equal_approx(config.time_limit, 90.0 if level_number == 28 else 70.0)
 			and is_equal_approx(config.gold_time, 35.0)
 			and is_equal_approx(config.silver_time, 50.0)
-			and is_equal_approx(config.bronze_time, 70.0),
+			and is_equal_approx(config.bronze_time, config.time_limit),
 			"Nivel %d con umbrales por defecto" % level_number
 		)
 

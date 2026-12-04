@@ -66,7 +66,7 @@ func _run() -> void:
 	_check(guide_panel.size.y <= viewport_height, "La guía cabe en la pantalla")
 	_check(guide != null, "La guía muestra los controles")
 	_check(guide.columns == 1, "La guía de la pausa usa una columna")
-	_check(_count_keycaps(guide) == 10, "La guía dibuja las teclas de todos los comandos")
+	_check(_count_keycaps(guide) == 9, "La guía dibuja las teclas de todos los comandos")
 	pause_overlay._show_main_menu()
 	_check(menu_panel.visible and not guide_panel.visible, "Volver regresa al menú de pausa")
 
@@ -80,7 +80,7 @@ func _run() -> void:
 	var controls_grid: GridContainer = settings_panel.get_node("Margin/VBox/ControlsGrid")
 	_check(brightness.max_value == GameSettings.MAX_BRIGHTNESS * 100.0, "Configuración incluye el brillo")
 	_check(volume.max_value == 100.0, "Configuración incluye el volumen")
-	_check(controls_grid.get_child_count() == GameSettings.CONTROLS.size() * 2, "Configuración incluye todos los controles")
+	_check(controls_grid.get_child_count() == GameSettings.VISIBLE_CONTROLS.size() * 2, "Configuración incluye todos los controles")
 	brightness.value = 120.0
 	volume.value = 55.0
 	_check(is_equal_approx(GameSettings.brightness, 1.2), "El brillo se puede cambiar en pausa")
