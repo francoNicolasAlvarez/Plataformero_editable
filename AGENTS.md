@@ -12,6 +12,7 @@ Documentos relacionados:
 - `GUIA_DISENO_VISUAL.md`: silueta, color, avisos de ataque, accesibilidad.
 - `EDITAR_NIVELES.md`: cómo editar niveles a mano en el editor de Godot.
 - `README.md`: descripción para jugadores y cómo ejecutar.
+- `PUBLICAR.md`: cómo subir el juego a itch.io.
 - `.opencode/agent/*.md`: subagentes por área (ver sección 8).
 
 ---
@@ -59,6 +60,9 @@ Motor (no está en el PATH):
   `--headless --path . --export-release "Windows Desktop"` → `dist/PlataformasRoguelite.exe`
   (PCK embebido, ~110 MB; `dist/` no se versiona). El desbloqueo de pruebas
   se apaga solo en el exportado.
+- **Exportar web**: `--export-release "Web"` → `dist/web/` (sin hilos; en el
+  navegador se ocultan los botones de cerrar). No cambiar `config/name`: de él
+  depende la carpeta de las partidas guardadas.
 - **Integración continua**: `.github/workflows/tests.yml` descarga Godot
   4.7.2 para Linux y corre la suite con `tools/run_tests.sh` en cada push y
   pull request (en Linux/macOS: `GODOT=/ruta/godot tools/run_tests.sh [filtro]`).
@@ -87,7 +91,7 @@ Motor (no está en el PATH):
 | Decorado y terreno | `ThemeDecor` (un nodo por escena, tema elegible) en las zonas 2-8 (menos 2-1 a 2-4, 3-1 y 3-2); los temas de 27-40 viven en `LateThemes`; `Platform.slippery` (4-1); `Stalactite` (4-1 y 4-5; sus esquirlas son solo animación); `FrontClouds` (5-4) |
 | Rocas que caen | Invisibles e inofensivas hasta que arrancan (solo se ve la marca) |
 | Puzles (zona 6) | 6-1, 6-3 y 6-5 piden palancas además de los botones; al subir un puente solo se reinician los botones |
-| HUD / info | Tres diseños según el cielo (`HudTheme`); INFO DE NIVEL en la selección abre una ficha leída de la escena (`LevelGuide`: añadir ahí cada mecánica nueva) |
+| HUD / info | Tres diseños según el cielo (`HudTheme`); INFO DE NIVEL en la selección abre una ficha leída de la escena (`LevelGuide`: añadir ahí cada mecánica nueva). `KeySign` (6-3): cartel que apunta a una llave y se tacha |
 | Unidad | 1 J = 48 px (altura del jugador; ancho 30 px), `GameUnits` |
 
 Controles (reconfigurables en Opciones): A/D o flechas mover · Espacio saltar

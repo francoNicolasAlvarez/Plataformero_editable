@@ -108,6 +108,8 @@ func build(level_code: String, level_name: String, world_number: int, index_in_w
 		_add_button(column, "FirstLevelButton", "VOLVER A ZONA 1", MenuStyle.Variant.SECONDARY, first_level_requested)
 	_add_button(column, "MainMenuButton", "VOLVER AL MENÚ PRINCIPAL", MenuStyle.Variant.SECONDARY, main_menu_requested)
 	_add_button(column, "QuitButton", "CERRAR JUEGO", MenuStyle.Variant.DANGER, quit_requested)
+	# En el navegador no se puede cerrar el juego (2026-12-04).
+	(column.find_child("QuitButton", true, false) as Button).visible = not OS.has_feature("web")
 
 
 ## Desvanecimiento leve a negro y luego el panel (devuelve el tween por si se

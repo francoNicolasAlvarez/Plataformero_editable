@@ -48,6 +48,7 @@ func _ready() -> void:
 	SaveGame.ensure_loaded()
 	GameSettings.apply_brightness($Brightness)
 	GameSettings.apply_audio()
+	DisplayServer.window_set_title("Granja de Altura")
 	Sfx.stop_music(0.4)
 	options_panel.visible = false
 	instructions_panel.visible = false
@@ -79,6 +80,8 @@ func _ready() -> void:
 	$OptionsPanel/PanelMargin/VBox/Buttons/ResetControlsButton.pressed.connect(_on_reset_controls_pressed)
 	$OptionsPanel/PanelMargin/VBox/Buttons/BackButton.pressed.connect(_close_options)
 	$InstructionsPanel/PanelMargin/VBox/BackButton.pressed.connect(_close_instructions)
+	# En el navegador no se puede cerrar el juego (2026-12-04).
+	$MainPanel/PanelMargin/VBox/QuitButton.visible = not OS.has_feature("web")
 	_apply_style()
 	play_button.grab_focus()
 	# Tras el primer foco, para que abrir el menú no suene.

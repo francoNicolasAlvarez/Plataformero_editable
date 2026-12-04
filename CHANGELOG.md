@@ -2107,3 +2107,12 @@ se añaden al final con el número siguiente.
      - Al cruzar su portal: pantalla negra con el agradecimiento y la firma.
      - Nombre del autor en el menú principal.
      - El protagonista es ahora un pulpo (mismos nombres y tamaño de sprites).
+
+119. **Carteles del 6-3, publicación y puesta al día** (2026-12-04):
+     - 6-3: tres carteles con flechas junto al inicio (`KeySign`), tachados al
+       recoger su llave.
+     - «Cómo jugar» y la pantalla final ya no describen reglas antiguas (cajas,
+       rocas, reloj, solo cuatro niveles).
+     - Icono propio, nombre de ventana y datos del ejecutable.
+     - Exportación web; en el navegador se ocultan los botones de cerrar.
+     - Guía `PUBLICAR.md`.

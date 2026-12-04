@@ -42,6 +42,8 @@ func _ready() -> void:
 	$Center/MenuPanel/Margin/VBox/SettingsButton.pressed.connect(_show_settings)
 	$Center/MenuPanel/Margin/VBox/MainMenuButton.pressed.connect(_go_to_main_menu)
 	$Center/MenuPanel/Margin/VBox/QuitButton.pressed.connect(_quit_game)
+	# En el navegador no se puede cerrar el juego (2026-12-04).
+	$Center/MenuPanel/Margin/VBox/QuitButton.visible = not OS.has_feature("web")
 	$Center/GuidePanel/Margin/VBox/BackButton.pressed.connect(_show_main_menu)
 	$Center/SettingsPanel/Margin/VBox/Buttons/BackButton.pressed.connect(_show_main_menu)
 	$Center/SettingsPanel/Margin/VBox/Buttons/ResetControlsButton.pressed.connect(_on_reset_controls_pressed)

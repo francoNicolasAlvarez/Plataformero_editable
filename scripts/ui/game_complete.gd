@@ -21,6 +21,8 @@ func _ready() -> void:
 	replay_button.pressed.connect(_on_replay_pressed)
 	menu_button.pressed.connect(_on_menu_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+	# En el navegador no se puede cerrar el juego (2026-12-04).
+	quit_button.visible = not OS.has_feature("web")
 	replay_button.grab_focus()
 
 

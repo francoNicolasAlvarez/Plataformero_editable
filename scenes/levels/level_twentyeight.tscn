@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/spearman_enemy.tscn" id="18_5ccfd"]
 [ext_resource type="Script" path="res://scripts/world/channel_lock.gd" id="20_s0re6"]
 [ext_resource type="Script" path="res://scripts/world/key_pickup.gd" id="21_h53ix"]
+[ext_resource type="PackedScene" path="res://scenes/world/key_sign.tscn" id="90_keysign"]
 [ext_resource type="Script" path="res://scripts/world/floor_button.gd" id="22_l105a"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/ranged_enemy.tscn" id="23_gehkd"]
 [ext_resource type="Script" path="res://scripts/decor/theme_decor.gd" id="25_c5o3t"]
@@ -817,6 +818,18 @@ move_speed = 1.0
 [node name="Victory" type="Node2D" parent="LevelTwentyeightGenerated" unique_id=1639876264]
 position = Vector2(5840, 580)
 script = ExtResource("39_2x7sg")
+
+[node name="KeySignLeft" parent="LevelTwentyeightGenerated" instance=ExtResource("90_keysign")]
+position = Vector2(5340, 640)
+key_path = NodePath("../DungeonKeyL")
+
+[node name="KeySignHigh" parent="LevelTwentyeightGenerated" instance=ExtResource("90_keysign")]
+position = Vector2(5530, 640)
+key_path = NodePath("../DungeonKeyHigh")
+
+[node name="KeySignRight" parent="LevelTwentyeightGenerated" instance=ExtResource("90_keysign")]
+position = Vector2(5625, 640)
+key_path = NodePath("../DungeonKeyR")
 
 [node name="FallZone" parent="LevelTwentyeightGenerated" unique_id=1630703519 instance=ExtResource("40_gfvnu")]
 position = Vector2(5440, 780)
