@@ -47,10 +47,10 @@ func _test_level_22() -> void:
 	_check(level.next_level_path == "res://scenes/levels/level_twentythree.tscn", "22: lleva al nivel 23")
 	_check(LevelRegistry.get_level(22).display_name == "CAMPANARIO", "22: está registrado como CAMPANARIO")
 	# Alargado a siete pisos (2026-12-01): seis corrientes y quince prensas.
-	_check(level.find_children("BellDraft*", "Area2D", true, false).size() == LevelTwentytwoLayout.FLOOR_COUNT - 1, "22: seis corrientes ascendentes")
-	_check(get_nodes_in_group("crushers").size() == 15, "22: quince prensas")
-	_check(LevelTwentytwoLayout.FLOOR_COUNT == 7, "22: siete pisos")
-	_check(get_nodes_in_group("saws").size() == LevelTwentytwoLayout.SAWS.size(), "22: sierras de suelo (%d)" % LevelTwentytwoLayout.SAWS.size())
+	_check(level.find_children("BellDraft*", "Area2D", true, false).size() == LevelTwentytwoLayout.FLOOR_COUNT + 2, "22: nueve corrientes ascendentes")
+	_check(get_nodes_in_group("crushers").size() == 21, "22: veintiuna prensas")
+	_check(level.find_children("BellFloor*_0", "Platform", true, false).size() == 10, "22: diez pisos")
+	_check(get_nodes_in_group("saws").size() == LevelTwentytwoLayout.SAWS.size() + 6, "22: sierras de suelo (%d)" % LevelTwentytwoLayout.SAWS.size())
 	var ceilings := level.find_children("BellCeiling*Spikes", "Area2D", true, false)
 	var ceilings_down := true
 	for spikes in ceilings:
@@ -92,8 +92,8 @@ func _test_level_22() -> void:
 	var route := LevelTwentytwoLayout.route()
 	_check(route[0].distance_to(player.global_position) < 80.0, "22: el jugador empieza al inicio de la ruta")
 	var portal := level.get_node("ExitPortal") as Node2D
-	_check(portal.global_position.y < 700.0 and portal.global_position.x > 1800.0, "22: el portal está arriba a la derecha")
-	_check(level.route_progress(route[route.size() - 1]) > 0.99, "22: la ruta llega al portal (progreso 100 %)")
+	_check(portal.global_position.y < -1400.0 and portal.global_position.x < 400.0, "22: el portal está arriba del todo")
+	_check(level.route_progress(level.route_points[level.route_points.size() - 1]) > 0.99, "22: la ruta llega al portal (progreso 100 %)")
 
 	# Simulación: del piso 0 al piso 1 por la corriente (sin enemigos ni trampas).
 	for enemy in get_nodes_in_group("enemies"):

@@ -2,7 +2,8 @@ class_name FrontClouds
 extends CanvasLayer
 ## Nubes que pasan por DELANTE de la cámara (2026-12-04, nivel de las nubes):
 ## cruzan la pantalla de derecha a izquierda y tapan la vista un momento.
-## Van por debajo del HUD.
+## Van por debajo del HUD. Pertenecen al mundo: al avanzar o subir la cámara se
+## quedan atrás (además de su propio viento) y reaparecen por el otro lado.
 
 @export_range(1, 6) var count: int = 3
 @export var speed: float = 150.0
@@ -12,6 +13,7 @@ const SPACING := 640.0
 const SPAN_MARGIN := 320.0
 
 var _clouds: Array[Node2D] = []
+var _last_camera: Vector2 = Vector2.INF
 
 
 func _ready() -> void:
@@ -41,8 +43,15 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var width := get_viewport().get_visible_rect().size.x
+	var camera := get_viewport().get_camera_2d()
+	var moved := Vector2.ZERO
+	if camera != null:
+		var center := camera.get_screen_center_position()
+		if _last_camera != Vector2.INF:
+			moved = center - _last_camera
+		_last_camera = center
+	var size := get_viewport().get_visible_rect().size
+	var span := maxf(size.x + SPAN_MARGIN * 2.0, SPACING * float(count))
 	for cloud in _clouds:
-		cloud.position.x -= speed * delta
-		if cloud.position.x < -SPAN_MARGIN:
-			cloud.position.x += maxf(width + SPAN_MARGIN * 2.0, SPACING * float(count))
+		cloud.position.x = wrapf(cloud.position.x - speed * delta - moved.x, -SPAN_MARGIN, -SPAN_MARGIN + span)
+		cloud.position.y = wrapf(cloud.position.y - moved.y, -150.0, size.y + 150.0)

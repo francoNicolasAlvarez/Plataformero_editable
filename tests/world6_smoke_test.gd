@@ -22,6 +22,7 @@ func _run() -> void:
 	await _test_level_28()
 	await _test_level_29()
 	await _test_level_30()
+	await _test_only_springs()
 	await _test_density()
 	print("")
 	print("Comprobaciones: %d | Fallos: %d" % [_checks, _failures])
@@ -153,22 +154,6 @@ func _max_rise(level: Node, start: Vector2) -> float:
 func _test_items_and_gravity() -> void:
 	var level := await _load(26)
 	var player := _player(level)
-	var crate := level.find_child("MoatCrate", true, false) as GrabItem
-	var before := crate.global_position
-	await _place_player(level, crate.global_position + Vector2(0.0, -10.0))
-	await _wait_physics(5)
-	_check(player.held_item == crate, "objetos: la caja se agarra al tocarla")
-	await _wait_physics(2)
-	_check(crate.global_position.y < player.global_position.y - 30.0, "objetos: la caja se lleva sobre la cabeza")
-	crate.place()
-	await _wait_physics(40)
-	_check(player.held_item == null and crate.placed and crate.collision_layer == 1, "objetos: ABAJO deja la caja como peldaño sólido")
-	_check(absf(crate.global_position.y - (LevelTwentysixLayout.G - 19.0)) < 3.0, "objetos: la caja apoya sobre el suelo")
-	await _wait_physics(40)
-	_check(player.held_item == null, "objetos: una caja colocada no se vuelve a agarrar sola")
-	crate.reset_to_start()
-	await _wait_physics(3)
-	_check(not crate.placed and crate.global_position.is_equal_approx(before), "objetos: reaparecer devuelve la caja a su sitio")
 	# El botón es sólido, su parte pulsable va detrás del suelo y se hunde sin asomar.
 	var button_c := level.find_child("MoatButtonC", true, false) as FloorButton
 	var solid := button_c.get_node_or_null("Solid") as StaticBody2D
@@ -179,23 +164,12 @@ func _test_items_and_gravity() -> void:
 	await _wait_physics(50)
 	_check(player.is_on_floor() and player.global_position.y < button_c.global_position.y - 10.0, "botón: se puede estar de pie encima (y=%.0f)" % player.global_position.y)
 	_check(button_c.is_on and cap.position.y > FloorButton.PRESS_DEPTH - 1.0, "botón: al pulsarlo la tapa se hunde %.0f px" % cap.position.y)
-	# Los objetos no se agarran ni se sueltan a través de muros.
-	var wall_crate := level.find_child("MoatCrate", true, false) as GrabItem
-	wall_crate.global_position = Vector2(2960.0, 621.0)
+	# Los objetos no se agarran a través de muros.
+	var moat_spring := level.find_child("MoatSpring", true, false) as GrabItem
+	moat_spring.global_position = Vector2(2960.0, 626.0)
 	await _place_player(level, Vector2(2860.0, 616.0))
-	_check(wall_crate._blocked_to(player), "objetos: un muro entre el jugador y el objeto impide agarrarlo")
-	wall_crate.reset_to_start()
-	wall_crate.global_position = Vector2(2300.0, 621.0)
-	await _place_player(level, Vector2(2300.0, 616.0))
-	_check(not wall_crate._blocked_to(player), "objetos: sin muro sí se puede agarrar")
-	await _wait_physics(25)
-	await _place_player(level, Vector2(2860.0, 616.0))
-	player.held_item = wall_crate
-	wall_crate.held_by = player
-	wall_crate.place()
-	_check(not wall_crate.placed and wall_crate.held_by == player, "objetos: no se deja la caja dentro de un muro")
-	wall_crate.held_by = null
-	player.held_item = null
+	_check(moat_spring._blocked_to(player), "objetos: un muro entre el jugador y el objeto impide agarrarlo")
+	moat_spring.reset_to_start()
 	await _unload(level)
 
 	# Resorte y roca sobre un nivel vacío de enemigos cercanos (nivel 28).
@@ -219,31 +193,8 @@ func _test_items_and_gravity() -> void:
 	await _wait_physics(5)
 	var rise := await _max_rise(level, Vector2(2900.0, 616.0))
 	_check(rise >= 616.0 - (LevelTwentyeightLayout.HIGH_LEDGE_TOP - 24.0) + 5.0, "resorte: con él se llega a la repisa alta (%.0f px)" % rise)
-	# Roca: lanzada contra un enemigo libre lo derriba; contra uno con escudo, no.
-	player.held_item = null
-	spring.reset_to_start()
-	var rock := level.find_child("DungeonRockC0", true, false) as GrabItem
-	var target := level.find_child("DungeonArcher0", true, false) as TrainingDummy
-	var locked := level.find_child("DungeonGuardL", true, false) as TrainingDummy
-	await _place_player(level, rock.global_position)
-	await _wait_physics(5)
-	_check(player.held_item == rock, "roca: se agarra")
-	_check(locked != null and bool(locked.get_meta("channel_locked", false)), "roca: el guardián de la celda tiene escudo")
-	_check(rock.throw_rock() and rock.thrown, "roca: usar objeto la lanza")
-	rock.global_position = target.global_position + Vector2(-70.0, -4.0)
-	rock.velocity = Vector2(500.0, 0.0)
-	await _wait_physics(60)
-	_check(not is_instance_valid(target) or target.health.is_dead, "roca: derriba al arquero sin escudo")
-	_check(not player.has_method("attack"), "roca: no se añadió ninguna acción de ataque propia")
-	var rock2 := level.find_child("DungeonRockC1", true, false) as GrabItem
-	rock2.reset_to_start()
-	rock2.held_by = null
-	rock2.thrown = true
-	rock2.collision_mask = 1 | 4
-	rock2.global_position = locked.global_position + Vector2(-120.0, -10.0)
-	rock2.velocity = Vector2(500.0, 0.0)
-	await _wait_physics(40)
-	_check(is_instance_valid(locked) and not locked.health.is_dead, "roca: no daña a un enemigo con escudo")
+	_check(level.find_child("DungeonGuardL", true, false).get_meta("channel_locked", false), "28: el guardián de la celda tiene escudo")
+	_check(not player.has_method("attack"), "no se añadió ninguna acción de ataque")
 	await _unload(level)
 
 	# Zona de gravedad y cañón (nivel 27).
@@ -361,7 +312,7 @@ func _test_level_29() -> void:
 	var kinds := {}
 	for item in get_nodes_in_group("grab_items"):
 		kinds[(item as GrabItem).kind] = true
-	_check(kinds.has(GrabItem.Kind.CRATE) and kinds.has(GrabItem.Kind.SPRING) and kinds.has(GrabItem.Kind.ROCK), "29: hay cajas, resortes y rocas")
+	_check(kinds.size() == 1 and kinds.has(GrabItem.Kind.SPRING), "29: el único objeto utilizable es el resorte")
 	var length := (level.get_node("ExitPortal") as Node2D).global_position.x
 	_check(length >= 10500.0, "29: el nivel es un 20 %% más largo (portal en x=%d)" % int(length))
 	# Muros altos (2026-12-01): sin resorte no se pasan (la caja no basta) y con él sí.
@@ -514,6 +465,23 @@ func _test_level_30() -> void:
 	await _wait_physics(240)
 	_check(player.global_position.y > 500.0, "30: el pozo baja hasta el portal del suelo (y=%d)" % int(player.global_position.y))
 	await _unload(level)
+
+
+## Desde 2026-12-05 no quedan cajas ni rocas en ningún nivel.
+func _test_only_springs() -> void:
+	var others: Array[String] = []
+	for number in range(26, 41):
+		var level := (load(LevelRegistry.scene_path_for(number)) as PackedScene).instantiate()
+		for item in level.find_children("*", "CharacterBody2D", true, false):
+			if item is GrabItem and (item as GrabItem).kind != GrabItem.Kind.SPRING:
+				others.append("%d %s" % [number, item.name])
+		level.free()
+	_check(others.is_empty(), "26-40: solo quedan resortes como objetos (%s)" % str(others))
+	# El abanico de la catapulta: cuatro rocas con hueco para el jugador.
+	var catapult := Catapult.new()
+	var targets := catapult.fan_targets()
+	_check(targets.size() == 4 and targets[1] - targets[0] - ThrownBoulder.DIAMETER > 60.0, "catapulta: cuatro rocas con hueco entre ellas")
+	catapult.free()
 
 
 ## Niveles 26-29 (2026-11-24): muchos enemigos espaciados, plataformas altas,

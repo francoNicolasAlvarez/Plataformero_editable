@@ -2075,3 +2075,23 @@ se añaden al final con el número siguiente.
        hombre fuerte atraviesan plataformas.
      - 3-5: curas bajadas a la altura del camino.
      - Prueba `december_changes_smoke_test`.
+
+117. **Ajustes de las zonas 4 a 8 (2026-12-05)**. Rollback previo:
+     `git reset --hard rollback/2026-12-04-04-antes-ajustes-zonas-4-8`.
+     - 4-4: plataformas un 12 % más separadas (22 960 px); ninguna móvil barre
+       el espacio de otra.
+     - 4-5: techo macizo del que cuelgan las estalactitas. Sus esquirlas ya no
+       dañan (solo el golpe directo); se desprenden desde 430 px.
+     - 5-1: recolocado un mago encajado sobre un obstáculo.
+     - 5-2: muro de piedra en lugar del cielo y tres pisos más (diez).
+     - 5-4: las nubes delanteras se quedan atrás al moverse la cámara; las del
+       fondo derivan con el viento.
+     - 5-5: muro a la izquierda de la palanca superior.
+     - Flotantes que persiguen (rastreadores y orbes) un 30 % más rápidos.
+     - Sin cajas ni rocas en ningún nivel; las cajas que servían de peldaño son
+       ahora resortes.
+     - 6-3: el doble de larga y la llave central cinco veces más alta (13
+       repisas con enemigos); la cámara sigue en vertical.
+     - Catapultas: cuatro rocas en abanico (huecos de 98 px) que atraviesan
+       plataformas; cada abanico cae dentro de la franja de su catapulta.
+     - 6-2 a 8-5: fondos nuevos y detallados (`LateThemes`).

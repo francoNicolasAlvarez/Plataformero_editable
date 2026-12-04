@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="10_i8bro"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_overlay.tscn" id="11_p1uw0"]
 [ext_resource type="PackedScene" path="res://scenes/world/platform.tscn" id="13_eym22"]
-[ext_resource type="PackedScene" path="res://scenes/world/spike_trap.tscn" id="15_s66i3"]
 [ext_resource type="PackedScene" path="res://scenes/world/fall_zone.tscn" id="17_srr02"]
 [ext_resource type="Script" path="res://scripts/world/crumbling_platform.gd" id="19_56224"]
 [ext_resource type="PackedScene" path="res://scenes/world/saw_trap.tscn" id="20_irxny"]
@@ -41,8 +40,8 @@ level_name = "NIVEL 4-4"
 baked = true
 route_points = PackedVector2Array()
 respawn_times_by_flags = PackedFloat32Array()
-gold_medal_time = 39.0
-silver_medal_time = 49.0
+gold_medal_time = 43.0
+silver_medal_time = 54.0
 metadata/start_point = Vector2(70, 615.99744)
 
 [node name="Brightness" type="CanvasModulate" parent="." unique_id=2033298401]
@@ -131,13 +130,13 @@ position = Vector2(70, 615.99744)
 
 [node name="ExitPortal" parent="." unique_id=762859362 instance=ExtResource("6_um7ve")]
 z_index = -1
-position = Vector2(20200, 580)
+position = Vector2(22360, 580)
 
 [node name="Camera" parent="." unique_id=304653834 instance=ExtResource("8_s8c05")]
 position = Vector2(70, 360)
 limit_left = 0
 limit_top = 0
-limit_right = 20800
+limit_right = 22960
 limit_bottom = 720
 target_path = NodePath("../Player")
 
@@ -625,24 +624,17 @@ platform_size = Vector2(1300, 80)
 platform_color = Color(0.30980393, 0.2901961, 0.3882353, 1)
 
 [node name="AnimatableBody2D_84" parent="LevelNineteenGenerated" unique_id=1146687560 instance=ExtResource("13_eym22")]
-position = Vector2(20050, 700)
+position = Vector2(22210, 700)
 sync_to_physics = false
 platform_size = Vector2(1500, 120)
 platform_color = Color(0.30980393, 0.2901961, 0.3882353, 1)
 
-[node name="SpikeLeft" parent="LevelNineteenGenerated/AnimatableBody2D_84" unique_id=1818801401 instance=ExtResource("15_s66i3")]
-visible = false
-z_index = -1
-position = Vector2(-722, -68)
-scale = Vector2(0.4, 1)
-monitoring = false
-
 [node name="FallZoneGallery" parent="LevelNineteenGenerated" unique_id=1920624930 instance=ExtResource("17_srr02")]
-position = Vector2(10400, 780)
-zone_size = Vector2(21600, 120)
+position = Vector2(11480, 780)
+zone_size = Vector2(23800, 120)
 
 [node name="GalleryStep1" parent="LevelNineteenGenerated" unique_id=524610912 instance=ExtResource("13_eym22")]
-position = Vector2(1981.2258, 450)
+position = Vector2(2063, 450)
 kind = 1
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -650,7 +642,7 @@ travel = Vector2(60, 0)
 speed = 1.1
 
 [node name="GalleryCrumbling2" type="Node2D" parent="LevelNineteenGenerated" unique_id=1918199818]
-position = Vector2(2460, 352)
+position = Vector2(2599, 352)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
@@ -660,40 +652,40 @@ cooldown_time = 0.4
 auto_cycle = false
 
 [node name="GalleryStep3" parent="LevelNineteenGenerated" unique_id=555864232 instance=ExtResource("13_eym22")]
-position = Vector2(2940, 450)
+position = Vector2(3137, 450)
 sync_to_physics = false
 kind = 3
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="SawTrap" parent="LevelNineteenGenerated" unique_id=1738323411 instance=ExtResource("20_irxny")]
-position = Vector2(3660, 398)
+position = Vector2(3943, 398)
 move_range = 190.0
 move_speed = 1.4
 
 [node name="GalleryStep5" parent="LevelNineteenGenerated" unique_id=1629344201 instance=ExtResource("13_eym22")]
-position = Vector2(3988.4795, 466.40546)
+position = Vector2(4311, 466.40546)
 kind = 2
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 circle_radius = 45.0
 
 [node name="GalleryLedge6" parent="LevelNineteenGenerated" unique_id=1466995580 instance=ExtResource("13_eym22")]
-position = Vector2(4380, 352)
+position = Vector2(4750, 352)
 sync_to_physics = false
 platform_size = Vector2(420, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryArcher6" parent="LevelNineteenGenerated" unique_id=1877690071 instance=ExtResource("22_stmhu")]
-position = Vector2(4483.601, 315.92523)
+position = Vector2(4866, 315.92523)
 velocity = Vector2(-32, 0)
 
 [node name="HealingHerb" parent="LevelNineteenGenerated" unique_id=485819074 instance=ExtResource("24_5kdo6")]
 z_index = -1
-position = Vector2(4853, 404)
+position = Vector2(5279, 404)
 
 [node name="GalleryStep9" parent="LevelNineteenGenerated" unique_id=940837321 instance=ExtResource("13_eym22")]
-position = Vector2(5821.226, 450)
+position = Vector2(6364, 450)
 kind = 1
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -701,7 +693,7 @@ travel = Vector2(60, 0)
 speed = 1.1
 
 [node name="GalleryCrumbling10" type="Node2D" parent="LevelNineteenGenerated" unique_id=1584658955]
-position = Vector2(6300, 352)
+position = Vector2(6900, 352)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
@@ -711,35 +703,35 @@ cooldown_time = 0.4
 auto_cycle = false
 
 [node name="GalleryStep11" parent="LevelNineteenGenerated" unique_id=981770718 instance=ExtResource("13_eym22")]
-position = Vector2(6780, 450)
+position = Vector2(7438, 450)
 sync_to_physics = false
 kind = 3
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="Area2D_85" parent="LevelNineteenGenerated" unique_id=928379622 instance=ExtResource("20_irxny")]
-position = Vector2(7020, 300)
+position = Vector2(7706, 300)
 move_range = 190.0
 move_speed = 1.4
 
 [node name="GalleryLedge13" parent="LevelNineteenGenerated" unique_id=296594762 instance=ExtResource("13_eym22")]
-position = Vector2(7740, 450)
+position = Vector2(8513, 450)
 sync_to_physics = false
 platform_size = Vector2(420, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="Checkpoint" parent="LevelNineteenGenerated" unique_id=564798541 instance=ExtResource("26_5blga")]
 z_index = -1
-position = Vector2(7600, 390)
+position = Vector2(8356, 390)
 
 [node name="GalleryVent13" type="Node2D" parent="LevelNineteenGenerated" unique_id=1835544772]
 z_index = -1
-position = Vector2(7870, 438)
+position = Vector2(8658, 438)
 script = ExtResource("28_7luml")
 initial_delay = 0.5
 
 [node name="GalleryCrumbling14" type="Node2D" parent="LevelNineteenGenerated" unique_id=1550970132]
-position = Vector2(8220, 352)
+position = Vector2(9050, 352)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
@@ -749,7 +741,7 @@ cooldown_time = 0.4
 auto_cycle = false
 
 [node name="GalleryStep17" parent="LevelNineteenGenerated" unique_id=1874142668 instance=ExtResource("13_eym22")]
-position = Vector2(9661.226, 450)
+position = Vector2(10665, 450)
 kind = 1
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -757,7 +749,7 @@ travel = Vector2(60, 0)
 speed = 1.1
 
 [node name="GalleryCrumbling18" type="Node2D" parent="LevelNineteenGenerated" unique_id=1999529270]
-position = Vector2(10140, 352)
+position = Vector2(11201, 352)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
@@ -767,46 +759,46 @@ cooldown_time = 0.4
 auto_cycle = false
 
 [node name="Area2D_86" parent="LevelNineteenGenerated" unique_id=660183240 instance=ExtResource("20_irxny")]
-position = Vector2(10380, 202)
+position = Vector2(11470, 202)
 move_range = 190.0
 move_speed = 1.4
 
 [node name="GalleryStep19" parent="LevelNineteenGenerated" unique_id=1688212318 instance=ExtResource("13_eym22")]
-position = Vector2(10620, 450)
+position = Vector2(11738, 450)
 sync_to_physics = false
 kind = 3
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryLedge20" parent="LevelNineteenGenerated" unique_id=1260799389 instance=ExtResource("13_eym22")]
-position = Vector2(11100, 548)
+position = Vector2(12276, 548)
 sync_to_physics = false
 platform_size = Vector2(420, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryMage20" parent="LevelNineteenGenerated" unique_id=1293315831 instance=ExtResource("29_35vaj")]
-position = Vector2(11203.601, 511.92523)
+position = Vector2(12392, 511.92523)
 velocity = Vector2(-32, 0)
 shoot_range = 520.0
 
 [node name="GalleryVent20" type="Node2D" parent="LevelNineteenGenerated" unique_id=18824089]
 z_index = -1
-position = Vector2(10980, 536)
+position = Vector2(12142, 536)
 script = ExtResource("28_7luml")
 
 [node name="Area2D_87" parent="LevelNineteenGenerated" unique_id=315140449 instance=ExtResource("24_5kdo6")]
 z_index = -1
-position = Vector2(13980, 306)
+position = Vector2(15502, 306)
 
 [node name="GalleryStep21" parent="LevelNineteenGenerated" unique_id=931300982 instance=ExtResource("13_eym22")]
-position = Vector2(11668.479, 466.40546)
+position = Vector2(12913, 466.40546)
 kind = 2
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 circle_radius = 45.0
 
 [node name="GalleryCrumbling22" type="Node2D" parent="LevelNineteenGenerated" unique_id=2002482881]
-position = Vector2(12060, 352)
+position = Vector2(13351, 352)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.3647059, 0.34509805, 0.47058824, 1)
@@ -816,7 +808,7 @@ cooldown_time = 0.4
 auto_cycle = false
 
 [node name="GalleryStep25" parent="LevelNineteenGenerated" unique_id=352850927 instance=ExtResource("13_eym22")]
-position = Vector2(13501.226, 450)
+position = Vector2(14965, 450)
 kind = 1
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -824,39 +816,39 @@ travel = Vector2(60, 0)
 speed = 1.1
 
 [node name="Area2D_88" parent="LevelNineteenGenerated" unique_id=1622592103 instance=ExtResource("20_irxny")]
-position = Vector2(13520, 300)
+position = Vector2(14986, 300)
 move_range = 190.0
 move_speed = 1.4
 
 [node name="GalleryLedge26" parent="LevelNineteenGenerated" unique_id=509545844 instance=ExtResource("13_eym22")]
-position = Vector2(13980, 352)
+position = Vector2(15502, 352)
 sync_to_physics = false
 platform_size = Vector2(420, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryArcher26" parent="LevelNineteenGenerated" unique_id=195007299 instance=ExtResource("22_stmhu")]
-position = Vector2(14093.602, 315.92523)
+position = Vector2(15629, 315.92523)
 velocity = Vector2(-32, 0)
 
 [node name="GalleryMage26" parent="LevelNineteenGenerated" unique_id=834652396 instance=ExtResource("29_35vaj")]
-position = Vector2(13853.601, 315.92526)
+position = Vector2(15360, 315.92526)
 velocity = Vector2(-32, 0)
 shoot_range = 520.0
 
 [node name="GalleryStep27" parent="LevelNineteenGenerated" unique_id=1305108904 instance=ExtResource("13_eym22")]
-position = Vector2(19260, 450)
+position = Vector2(21415, 450)
 sync_to_physics = false
 kind = 3
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="DarkZoneGallery" type="Area2D" parent="LevelNineteenGenerated" unique_id=1241978654]
-position = Vector2(7500, 360)
+position = Vector2(8244, 360)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("31_cfxn5")
 light_radius = 280.0
-zone_size = Vector2(3800, 1000)
+zone_size = Vector2(4260, 1000)
 
 [node name="FlyingSpawner" type="Node2D" parent="LevelNineteenGenerated" unique_id=1602677411]
 script = ExtResource("32_wo0ih")
@@ -870,76 +862,76 @@ side_margin = 40.0
 position = Vector2(1738.0646, -81.39856)
 
 [node name="GalleryGuardA" parent="LevelNineteenGenerated" unique_id=1851703949 instance=ExtResource("35_y88xe")]
-position = Vector2(19785.996, 615.9252)
+position = Vector2(21946, 615.9252)
 velocity = Vector2(-70, 0)
 
 [node name="GalleryGuardB" parent="LevelNineteenGenerated" unique_id=1111274712 instance=ExtResource("35_y88xe")]
-position = Vector2(20091.996, 615.9252)
+position = Vector2(22252, 615.9252)
 velocity = Vector2(-40, 0)
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
 
 [node name="ReinforceGuard1" parent="LevelNineteenGenerated" unique_id=2014756652 instance=ExtResource("35_y88xe")]
-position = Vector2(20504.164, 615.8334)
+position = Vector2(22664, 615.8334)
 velocity = Vector2(-70, 0)
 
 [node name="GalleryStep0" type="Node2D" parent="LevelNineteenGenerated" unique_id=1054833689]
-position = Vector2(1500, 548)
+position = Vector2(1524, 548)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep4" type="Node2D" parent="LevelNineteenGenerated" unique_id=340621308]
-position = Vector2(3420, 548)
+position = Vector2(3674, 548)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep7" type="Node2D" parent="LevelNineteenGenerated" unique_id=1967441210]
-position = Vector2(4860, 450)
+position = Vector2(5287, 450)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep8" type="Node2D" parent="LevelNineteenGenerated" unique_id=2023507155]
-position = Vector2(5340, 548)
+position = Vector2(5825, 548)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep12" type="Node2D" parent="LevelNineteenGenerated" unique_id=1038569527]
-position = Vector2(7260, 548)
+position = Vector2(7975, 548)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep15" type="Node2D" parent="LevelNineteenGenerated" unique_id=1459804511]
-position = Vector2(8700, 450)
+position = Vector2(9588, 450)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep16" type="Node2D" parent="LevelNineteenGenerated" unique_id=964659825]
-position = Vector2(9180, 548)
+position = Vector2(10126, 548)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep23" type="Node2D" parent="LevelNineteenGenerated" unique_id=46711742]
-position = Vector2(12540, 450)
+position = Vector2(13889, 450)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep24" type="Node2D" parent="LevelNineteenGenerated" unique_id=1102695119]
-position = Vector2(13020, 548)
+position = Vector2(14426, 548)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep28" parent="LevelNineteenGenerated" unique_id=572204369 instance=ExtResource("13_eym22")]
-position = Vector2(14940, 548)
+position = Vector2(16577, 548)
 kind = 1
 platform_size = Vector2(170, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -947,7 +939,7 @@ travel = Vector2(90, 0)
 speed = 1.1
 
 [node name="GalleryStep29" parent="LevelNineteenGenerated" unique_id=1638983505 instance=ExtResource("13_eym22")]
-position = Vector2(15420, 400)
+position = Vector2(17114, 400)
 kind = 1
 platform_size = Vector2(170, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -955,13 +947,13 @@ travel = Vector2(0, 110)
 speed = 1.1
 
 [node name="GalleryStep30" type="Node2D" parent="LevelNineteenGenerated" unique_id=1890892391]
-position = Vector2(15900, 352)
+position = Vector2(17652, 352)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep31" parent="LevelNineteenGenerated" unique_id=1372562643 instance=ExtResource("13_eym22")]
-position = Vector2(16380, 450)
+position = Vector2(18190, 450)
 kind = 2
 platform_size = Vector2(170, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -969,20 +961,20 @@ circle_radius = 55.0
 circle_speed = 1.2
 
 [node name="GalleryStep32" type="Node2D" parent="LevelNineteenGenerated" unique_id=294855351]
-position = Vector2(16860, 548)
+position = Vector2(18727, 548)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep33" parent="LevelNineteenGenerated" unique_id=436524976 instance=ExtResource("13_eym22")]
-position = Vector2(17340, 450)
+position = Vector2(19265, 450)
 kind = 4
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 rotation_speed = 1.1
 
 [node name="GalleryStep34" parent="LevelNineteenGenerated" unique_id=1693536045 instance=ExtResource("13_eym22")]
-position = Vector2(17820, 352)
+position = Vector2(19802, 352)
 kind = 1
 platform_size = Vector2(170, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -990,7 +982,7 @@ travel = Vector2(90, 0)
 speed = 1.1
 
 [node name="GalleryStep35" parent="LevelNineteenGenerated" unique_id=1310201675 instance=ExtResource("13_eym22")]
-position = Vector2(18300, 400)
+position = Vector2(20340, 400)
 kind = 1
 platform_size = Vector2(170, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -998,13 +990,13 @@ travel = Vector2(0, 110)
 speed = 1.1
 
 [node name="GalleryStep36" type="Node2D" parent="LevelNineteenGenerated" unique_id=534548676]
-position = Vector2(18780, 548)
+position = Vector2(20878, 548)
 script = ExtResource("19_56224")
 platform_size = Vector2(190, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryStep37" parent="LevelNineteenGenerated" unique_id=1943608622 instance=ExtResource("13_eym22")]
-position = Vector2(19260, 450)
+position = Vector2(21415, 450)
 kind = 2
 platform_size = Vector2(170, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -1012,12 +1004,12 @@ circle_radius = 55.0
 circle_speed = 1.2
 
 [node name="GalleryHigh0" type="Node2D" parent="LevelNineteenGenerated" unique_id=2107595590]
-position = Vector2(2700, 262)
+position = Vector2(2868, 262)
 script = ExtResource("19_56224")
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryHigh1" parent="LevelNineteenGenerated" unique_id=478869529 instance=ExtResource("13_eym22")]
-position = Vector2(4140, 290)
+position = Vector2(4481, 290)
 kind = 1
 platform_size = Vector2(130, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -1025,12 +1017,12 @@ travel = Vector2(0, 90)
 speed = 1.1
 
 [node name="GalleryHigh2" type="Node2D" parent="LevelNineteenGenerated" unique_id=366416850]
-position = Vector2(5580, 388)
+position = Vector2(6094, 388)
 script = ExtResource("19_56224")
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryHigh3" parent="LevelNineteenGenerated" unique_id=2047933966 instance=ExtResource("13_eym22")]
-position = Vector2(7020, 290)
+position = Vector2(7706, 290)
 kind = 2
 platform_size = Vector2(120, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -1038,12 +1030,12 @@ circle_radius = 55.0
 circle_speed = 1.2
 
 [node name="GalleryHigh4" type="Node2D" parent="LevelNineteenGenerated" unique_id=77482107]
-position = Vector2(8460, 262)
+position = Vector2(9319, 262)
 script = ExtResource("19_56224")
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryHigh5" parent="LevelNineteenGenerated" unique_id=810578536 instance=ExtResource("13_eym22")]
-position = Vector2(9900, 290)
+position = Vector2(10932, 290)
 kind = 1
 platform_size = Vector2(130, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -1051,12 +1043,12 @@ travel = Vector2(0, 90)
 speed = 1.1
 
 [node name="GalleryHigh6" type="Node2D" parent="LevelNineteenGenerated" unique_id=1140815934]
-position = Vector2(11340, 388)
+position = Vector2(12545, 388)
 script = ExtResource("19_56224")
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryHigh7" parent="LevelNineteenGenerated" unique_id=136997762 instance=ExtResource("13_eym22")]
-position = Vector2(12780, 290)
+position = Vector2(14158, 290)
 kind = 2
 platform_size = Vector2(120, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -1064,12 +1056,12 @@ circle_radius = 55.0
 circle_speed = 1.2
 
 [node name="GalleryHigh8" type="Node2D" parent="LevelNineteenGenerated" unique_id=563126981]
-position = Vector2(14220, 262)
+position = Vector2(15770, 262)
 script = ExtResource("19_56224")
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryHigh9" parent="LevelNineteenGenerated" unique_id=2091966376 instance=ExtResource("13_eym22")]
-position = Vector2(15660, 290)
+position = Vector2(17383, 290)
 kind = 1
 platform_size = Vector2(130, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -1077,12 +1069,12 @@ travel = Vector2(0, 90)
 speed = 1.1
 
 [node name="GalleryHigh10" type="Node2D" parent="LevelNineteenGenerated" unique_id=1713630240]
-position = Vector2(17100, 388)
+position = Vector2(18996, 388)
 script = ExtResource("19_56224")
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
 
 [node name="GalleryHigh11" parent="LevelNineteenGenerated" unique_id=347920976 instance=ExtResource("13_eym22")]
-position = Vector2(18540, 290)
+position = Vector2(20609, 290)
 kind = 2
 platform_size = Vector2(120, 24)
 platform_color = Color(0.41568628, 0.39215687, 0.5254902, 1)
@@ -1092,4 +1084,4 @@ circle_speed = 1.2
 [node name="ThemeDecor" type="Node2D" parent="LevelNineteenGenerated" unique_id=855467562]
 script = ExtResource("22_d3xhx")
 theme = "gallery"
-level_width = 20800.0
+level_width = 22960.0

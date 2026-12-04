@@ -48,7 +48,7 @@ SELECCIÓN DE NIVEL.
 | 3 · Desierto | 11-15 | Viento, lanceros, orbes perseguidores, saltadores explosivos, oasis de plataformas móviles |
 | 4 · Cavernas y minas | 16-20 | Plataformas que se derrumban, respiraderos de vapor, zonas a oscuras, derrumbe final |
 | 5 · Torres y alturas | 21-25 | Laberinto vertical, corrientes ascendentes, plataformas temporizadas, cintas, prensas de púas, baja gravedad, ciudadela con palancas |
-| 6 · Fortaleza medieval | 26-30 | Puentes levadizos, botones, cañones, catapultas, gravedad invertida por zonas, llaves, objetos que se agarran (caja, roca, resorte), enemigos con escudo |
+| 6 · Fortaleza medieval | 26-30 | Puentes levadizos, botones, cañones, catapultas, gravedad invertida por zonas, llaves, resortes que se llevan encima, enemigos con escudo |
 | 7 · Laboratorio | 31-35 | Por construir |
 | 8 · Volcán y final | 36-40 | Por construir |
 
@@ -59,7 +59,7 @@ SELECCIÓN DE NIVEL.
 | Mover | A/D o flechas | Stick / DPAD |
 | Saltar / doble salto | Espacio | A |
 | Caer rápido | S o flecha abajo | Stick abajo / DPAD abajo |
-| Impulso (atraviesa enemigos) / lanzar roca | Ctrl | X |
+| Impulso (atraviesa enemigos) | Tab | X |
 | Pausa | Enter | Start |
 
 Se corre siempre. El doble salto está siempre disponible y el impulso no lo

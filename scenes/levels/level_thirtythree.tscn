@@ -3,46 +3,29 @@
 [ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1_kmvbj"]
 [ext_resource type="Script" path="res://scripts/levels/level_one_extension.gd" id="2_axasf"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_ng13a"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="4_0t1l7"]
-[ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="5_m181l"]
 [ext_resource type="PackedScene" path="res://scenes/world/exit_portal.tscn" id="6_k8dtw"]
-[ext_resource type="Script" path="res://scripts/world/exit_portal.gd" id="7_ciexb"]
 [ext_resource type="PackedScene" path="res://scenes/camera/horizontal_camera.tscn" id="8_44yo3"]
-[ext_resource type="Script" path="res://scripts/camera/horizontal_camera.gd" id="9_wrjcj"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="10_vgmsf"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_overlay.tscn" id="11_s8kjn"]
-[ext_resource type="Script" path="res://scripts/ui/pause_overlay.gd" id="12_astyh"]
 [ext_resource type="Script" path="res://scripts/decor/city_layer.gd" id="13_1cvx6"]
 [ext_resource type="PackedScene" path="res://scenes/world/platform.tscn" id="14_yvpt6"]
-[ext_resource type="Script" path="res://scripts/world/platform.gd" id="15_8d71q"]
 [ext_resource type="Script" path="res://scripts/world/electric_floor.gd" id="16_fh4pn"]
 [ext_resource type="Script" path="res://scripts/world/laser_beam.gd" id="17_w1fot"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/turret_enemy.tscn" id="18_3wb8b"]
-[ext_resource type="Script" path="res://scripts/enemies/turret_enemy.gd" id="19_8r60n"]
 [ext_resource type="Script" path="res://scripts/enemies/flying_spawner.gd" id="20_7kcsi"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/healing_herb.tscn" id="21_ei56f"]
-[ext_resource type="Script" path="res://scripts/pickups/healing_herb.gd" id="22_ebcmo"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spearman_enemy.tscn" id="23_t6l6g"]
-[ext_resource type="Script" path="res://scripts/enemies/spearman_enemy.gd" id="24_vpddt"]
 [ext_resource type="Script" path="res://scripts/world/gravity_zone.gd" id="25_6fdwo"]
+[ext_resource type="Script" path="res://scripts/decor/theme_decor.gd" id="26_c1r0t"]
 [ext_resource type="PackedScene" path="res://scenes/world/spike_trap.tscn" id="26_jsw6i"]
-[ext_resource type="Script" path="res://scripts/world/spike_trap.gd" id="27_3u4fs"]
 [ext_resource type="PackedScene" path="res://scenes/world/saw_trap.tscn" id="28_tvfaf"]
-[ext_resource type="Script" path="res://scripts/world/saw_trap.gd" id="29_h6ui3"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/patrol_drone.tscn" id="30_0vsyc"]
-[ext_resource type="Script" path="res://scripts/enemies/patrol_drone.gd" id="31_enlan"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/chaser_enemy.tscn" id="32_sqmk1"]
-[ext_resource type="Script" path="res://scripts/enemies/chaser_enemy.gd" id="33_2405a"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/tesla_enemy.tscn" id="34_w8ahg"]
-[ext_resource type="Script" path="res://scripts/enemies/tesla_enemy.gd" id="35_1m5a3"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slug_enemy.tscn" id="36_4gq5c"]
-[ext_resource type="Script" path="res://scripts/enemies/slug_enemy.gd" id="37_vhklg"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spread_enemy.tscn" id="38_4dhwr"]
-[ext_resource type="Script" path="res://scripts/enemies/spread_enemy.gd" id="39_km1ce"]
 [ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="40_4gd5u"]
-[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="41_jdql4"]
 [ext_resource type="PackedScene" path="res://scenes/world/fall_zone.tscn" id="42_c4uau"]
-[ext_resource type="Script" path="res://scripts/world/fall_zone.gd" id="43_0q7ev"]
 
 [sub_resource type="Gradient" id="Gradient_gwt0s"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -61,6 +44,7 @@ next_level_path = "res://scenes/levels/level_thirtyfour.tscn"
 level_name = "NIVEL 7-3"
 baked = true
 route_points = PackedVector2Array(150, 616, 16350, 616)
+respawn_times_by_flags = PackedFloat32Array()
 gold_medal_time = 41.0
 silver_medal_time = 52.0
 metadata/start_point = Vector2(150, 610)
@@ -146,44 +130,30 @@ script = ExtResource("2_axasf")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=1425577862]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=279001696 groups=["player"] instance=ExtResource("3_ng13a")]
+[node name="Player" parent="." unique_id=279001696 instance=ExtResource("3_ng13a")]
 position = Vector2(150, 610)
-collision_layer = 2
-collision_mask = 5
-floor_snap_length = 6.0
-script = ExtResource("4_0t1l7")
-stats = ExtResource("5_m181l")
 
-[node name="ExitPortal" type="Area2D" parent="." unique_id=1044384639 instance=ExtResource("6_k8dtw")]
+[node name="ExitPortal" parent="." unique_id=1044384639 instance=ExtResource("6_k8dtw")]
 z_index = -1
 position = Vector2(16350, 580)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_ciexb")
 
-[node name="Camera" type="Camera2D" parent="." unique_id=754837020 groups=["camera"] instance=ExtResource("8_44yo3")]
+[node name="Camera" parent="." unique_id=754837020 instance=ExtResource("8_44yo3")]
 position = Vector2(150, 360)
-zoom = Vector2(0.62, 0.62)
 limit_left = 0
 limit_top = 0
 limit_right = 16600
 limit_bottom = 720
-limit_smoothed = true
-script = ExtResource("9_wrjcj")
 target_path = NodePath("../Player")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1913398666 instance=ExtResource("10_vgmsf")]
-layer = 10
+[node name="HUD" parent="." unique_id=1913398666 instance=ExtResource("10_vgmsf")]
 
-[node name="PauseOverlay" type="CanvasLayer" parent="." unique_id=1054934887 instance=ExtResource("11_s8kjn")]
-process_mode = 3
-layer = 20
+[node name="PauseOverlay" parent="." unique_id=1054934887 instance=ExtResource("11_s8kjn")]
 visible = false
-script = ExtResource("12_astyh")
 
 [node name="LevelThirtythreeGenerated" type="Node2D" parent="." unique_id=2083903848]
 
 [node name="SkyBackdrop" type="TextureRect" parent="LevelThirtythreeGenerated" unique_id=159683401]
+visible = false
 z_index = -30
 offset_left = -300.0
 offset_top = -300.0
@@ -193,6 +163,7 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_wiv0r")
 
 [node name="DecorCloud" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1264311037]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(-160, -210)
@@ -219,6 +190,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_6" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1873978483]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(573, 331)
@@ -245,6 +217,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_12" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1407663537]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(1306, 872)
@@ -271,6 +244,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_18" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1727819907]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(2039, 13)
@@ -297,6 +271,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_24" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=934162370]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(2772, 554)
@@ -323,6 +298,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_30" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1432113775]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(3505, 1095)
@@ -349,6 +325,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_36" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=451451632]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(4238, 236)
@@ -375,6 +352,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_42" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=184480293]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(4971, 777)
@@ -401,6 +379,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_48" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=90452212]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(5704, -82)
@@ -427,6 +406,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_54" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=309095925]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(6437, 459)
@@ -453,6 +433,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_60" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1513586496]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(7170, 1000)
@@ -479,6 +460,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_66" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=973464524]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(7903, 141)
@@ -505,6 +487,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_72" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1029738506]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(8636, 682)
@@ -531,6 +514,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_78" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=111319869]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(9369, -177)
@@ -557,6 +541,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_84" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1911426787]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(10102, 364)
@@ -583,6 +568,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_90" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=56610709]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(10835, 905)
@@ -609,6 +595,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_96" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1233375033]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(11568, 46)
@@ -635,6 +622,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_102" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=598064937]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(12301, 587)
@@ -661,6 +649,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_108" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=2142216522]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(13034, -272)
@@ -687,6 +676,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_114" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1803987847]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(13767, 269)
@@ -713,6 +703,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_120" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1921779485]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(14500, 810)
@@ -739,6 +730,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_126" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=68217545]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(15233, -49)
@@ -765,6 +757,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_132" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=899925916]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(15966, 492)
@@ -791,6 +784,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_138" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=828531378]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(16699, 1033)
@@ -817,6 +811,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_144" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=748557205]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(232, 174)
@@ -843,6 +838,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_150" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=31576995]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(965, 715)
@@ -869,6 +865,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_156" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1541520548]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(1698, -144)
@@ -895,6 +892,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_162" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1163983870]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(2431, 397)
@@ -921,6 +919,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_168" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=453727412]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(3164, 938)
@@ -947,6 +946,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_174" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1379752208]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(3897, 79)
@@ -973,6 +973,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_180" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1092323720]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(4630, 620)
@@ -999,6 +1000,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="Node2D_186" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1300314201]
+visible = false
 modulate = Color(0.30980393, 0.43529412, 0.61960787, 0.85)
 z_index = -20
 position = Vector2(5363, -239)
@@ -1025,6 +1027,7 @@ position = Vector2(0, 14)
 polygon = PackedVector2Array(40, 0, 36.038754, 17.35535, 24.939592, 31.27326, 8.900839, 38.997116, -8.900838, 38.997116, -24.939592, 31.27326, -36.038754, 17.355352, -40, -3.4969112e-06, -36.038754, -17.35535, -24.939585, -31.273266, -8.900841, -38.997116, 8.900842, -38.997116, 24.939587, -31.273266, 36.038754, -17.35535)
 
 [node name="CityFarParallax" type="Parallax2D" parent="LevelThirtythreeGenerated" unique_id=60364287]
+visible = false
 z_index = -16
 scroll_scale = Vector2(0.12, 1)
 repeat_size = Vector2(2400, 0)
@@ -1045,6 +1048,7 @@ with_windows = false
 seed_value = 71
 
 [node name="CityMidParallax" type="Parallax2D" parent="LevelThirtythreeGenerated" unique_id=140564432]
+visible = false
 z_index = -14
 scroll_scale = Vector2(0.28, 1)
 repeat_size = Vector2(2400, 0)
@@ -1069,19 +1073,15 @@ points = PackedVector2Array(-200, 90, 16800, 90)
 width = 16.0
 default_color = Color(0.2, 0.38, 0.45, 0.8)
 
-[node name="Platform" type="AnimatableBody2D" parent="LevelThirtythreeGenerated" unique_id=2018049025 instance=ExtResource("14_yvpt6")]
+[node name="Platform" parent="LevelThirtythreeGenerated" unique_id=2018049025 instance=ExtResource("14_yvpt6")]
 position = Vector2(8300, 680)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_8d71q")
 platform_size = Vector2(16600, 80)
 platform_color = Color(0.23137255, 0.2901961, 0.34509805, 1)
 
-[node name="LabCeiling" type="AnimatableBody2D" parent="LevelThirtythreeGenerated" unique_id=2004284900 instance=ExtResource("14_yvpt6")]
+[node name="LabCeiling" parent="LevelThirtythreeGenerated" unique_id=2004284900 instance=ExtResource("14_yvpt6")]
 position = Vector2(8650, 105)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_8d71q")
 platform_size = Vector2(15300, 30)
 platform_color = Color(0.3372549, 0.41960785, 0.47843137, 1)
 
@@ -1094,11 +1094,9 @@ warning_time = 0.9
 active_time = 1.3
 cooldown_time = 4.4
 
-[node name="Grav0Safe" type="AnimatableBody2D" parent="LevelThirtythreeGenerated" unique_id=1346564780 instance=ExtResource("14_yvpt6")]
+[node name="Grav0Safe" parent="LevelThirtythreeGenerated" unique_id=1346564780 instance=ExtResource("14_yvpt6")]
 position = Vector2(3350, 462)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_8d71q")
 platform_color = Color(0.5411765, 0.6431373, 0.7058824, 1)
 
 [node name="Grav0ThreatOverheadA" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1171874251]
@@ -1123,33 +1121,23 @@ active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 2.4
 
-[node name="Grav0ThreatPerch0" type="AnimatableBody2D" parent="LevelThirtythreeGenerated" unique_id=896066920 instance=ExtResource("14_yvpt6")]
+[node name="Grav0ThreatPerch0" parent="LevelThirtythreeGenerated" unique_id=896066920 instance=ExtResource("14_yvpt6")]
 position = Vector2(2134, 222)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_8d71q")
 platform_size = Vector2(120, 24)
 platform_color = Color(0.5411765, 0.6431373, 0.7058824, 1)
 
-[node name="Grav0ThreatTurret0" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=1062716410 groups=["enemies"] instance=ExtResource("18_3wb8b")]
+[node name="Grav0ThreatTurret0" parent="LevelThirtythreeGenerated" unique_id=1062716410 instance=ExtResource("18_3wb8b")]
 position = Vector2(2134, 186)
-collision_layer = 4
-script = ExtResource("19_8r60n")
-contact_damage = 25
 
-[node name="Grav0ThreatPerch1" type="AnimatableBody2D" parent="LevelThirtythreeGenerated" unique_id=328157348 instance=ExtResource("14_yvpt6")]
+[node name="Grav0ThreatPerch1" parent="LevelThirtythreeGenerated" unique_id=328157348 instance=ExtResource("14_yvpt6")]
 position = Vector2(4566, 222)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_8d71q")
 platform_size = Vector2(120, 24)
 platform_color = Color(0.5411765, 0.6431373, 0.7058824, 1)
 
-[node name="Grav0ThreatTurret1" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=1961876063 groups=["enemies"] instance=ExtResource("18_3wb8b")]
+[node name="Grav0ThreatTurret1" parent="LevelThirtythreeGenerated" unique_id=1961876063 instance=ExtResource("18_3wb8b")]
 position = Vector2(4566, 186)
-collision_layer = 4
-script = ExtResource("19_8r60n")
-contact_damage = 25
 
 [node name="Grav0ThreatBats" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=56842581]
 script = ExtResource("20_7kcsi")
@@ -1161,17 +1149,12 @@ side_margin = 40.0
 zone_from = 1750.0
 zone_to = 4950.0
 
-[node name="HealingHerb" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1558894700 groups=["healing_pickups"] instance=ExtResource("21_ei56f")]
+[node name="HealingHerb" parent="LevelThirtythreeGenerated" unique_id=1558894700 instance=ExtResource("21_ei56f")]
 z_index = -1
 position = Vector2(5075, 606)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("22_ebcmo")
 
-[node name="Grav5Guard" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=446859364 groups=["enemies"] instance=ExtResource("23_t6l6g")]
+[node name="Grav5Guard" parent="LevelThirtythreeGenerated" unique_id=446859364 instance=ExtResource("23_t6l6g")]
 position = Vector2(6570, 610)
-collision_layer = 4
-script = ExtResource("24_vpddt")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
@@ -1183,40 +1166,25 @@ collision_mask = 2
 script = ExtResource("25_6fdwo")
 zone_size = Vector2(650, 520)
 
-[node name="SpikeTrap" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=2086303085 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="SpikeTrap" parent="LevelThirtythreeGenerated" unique_id=2086303085 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(6770, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_192" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1169793256 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_192" parent="LevelThirtythreeGenerated" unique_id=1169793256 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(6900, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_193" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1403221495 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_193" parent="LevelThirtythreeGenerated" unique_id=1403221495 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(7030, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_194" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=2097142781 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_194" parent="LevelThirtythreeGenerated" unique_id=2097142781 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(7160, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_195" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1264432796 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_195" parent="LevelThirtythreeGenerated" unique_id=1264432796 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(7290, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
 [node name="Grav5CeilingFenceA" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1868379834]
 z_index = 2
@@ -1240,34 +1208,22 @@ active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 1.7
 
-[node name="Area2D_196" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1829102312 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_196" parent="LevelThirtythreeGenerated" unique_id=1829102312 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(7660, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Grav6Saw" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1060171700 groups=["saws", "traps"] instance=ExtResource("28_tvfaf")]
+[node name="Grav6Saw" parent="LevelThirtythreeGenerated" unique_id=1060171700 instance=ExtResource("28_tvfaf")]
 position = Vector2(7850, 610)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("29_h6ui3")
 move_range = 50.0
 move_speed = 1.4
 
-[node name="Area2D_197" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1928448206 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_197" parent="LevelThirtythreeGenerated" unique_id=1928448206 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(8170, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Grav6Drone" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=1031200130 groups=["enemies"] instance=ExtResource("30_0vsyc")]
+[node name="Grav6Drone" parent="LevelThirtythreeGenerated" unique_id=1031200130 instance=ExtResource("30_0vsyc")]
 position = Vector2(8050, 430)
-collision_layer = 4
-script = ExtResource("31_enlan")
 patrol_distance = 200.0
-contact_damage = 25
 
 [node name="Grav6DroneFence" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=558043916]
 z_index = 2
@@ -1280,10 +1236,8 @@ active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 0.5
 
-[node name="Grav7Guard" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=932960315 groups=["enemies"] instance=ExtResource("23_t6l6g")]
+[node name="Grav7Guard" parent="LevelThirtythreeGenerated" unique_id=932960315 instance=ExtResource("23_t6l6g")]
 position = Vector2(8670, 610)
-collision_layer = 4
-script = ExtResource("24_vpddt")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
@@ -1295,40 +1249,25 @@ collision_mask = 2
 script = ExtResource("25_6fdwo")
 zone_size = Vector2(650, 520)
 
-[node name="Area2D_198" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=820097140 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_198" parent="LevelThirtythreeGenerated" unique_id=820097140 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(8870, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_199" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=273387599 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_199" parent="LevelThirtythreeGenerated" unique_id=273387599 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(9000, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_200" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=170235089 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_200" parent="LevelThirtythreeGenerated" unique_id=170235089 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(9130, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_201" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=891938688 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_201" parent="LevelThirtythreeGenerated" unique_id=891938688 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(9260, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_202" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=756103482 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_202" parent="LevelThirtythreeGenerated" unique_id=756103482 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(9390, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
 [node name="Grav7CeilingFenceA" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=1953644185]
 z_index = 2
@@ -1352,54 +1291,36 @@ active_time = 1.0
 cooldown_time = 2.2
 initial_delay = 1.7
 
-[node name="Area2D_203" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=2015100331 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_203" parent="LevelThirtythreeGenerated" unique_id=2015100331 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(9760, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Grav8TurretLedge" type="AnimatableBody2D" parent="LevelThirtythreeGenerated" unique_id=1893330600 instance=ExtResource("14_yvpt6")]
+[node name="Grav8TurretLedge" parent="LevelThirtythreeGenerated" unique_id=1893330600 instance=ExtResource("14_yvpt6")]
 position = Vector2(10290, 482)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_8d71q")
 platform_size = Vector2(240, 24)
 platform_color = Color(0.5411765, 0.6431373, 0.7058824, 1)
 
-[node name="Grav8Turret" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=1482592858 groups=["enemies"] instance=ExtResource("18_3wb8b")]
+[node name="Grav8Turret" parent="LevelThirtythreeGenerated" unique_id=1482592858 instance=ExtResource("18_3wb8b")]
 position = Vector2(10350, 446)
-collision_layer = 4
-script = ExtResource("19_8r60n")
-contact_damage = 25
 
-[node name="Area2D_204" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=2031008011 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_204" parent="LevelThirtythreeGenerated" unique_id=2031008011 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(10430, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Grav8Saw" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=977444486 groups=["saws", "traps"] instance=ExtResource("28_tvfaf")]
+[node name="Grav8Saw" parent="LevelThirtythreeGenerated" unique_id=977444486 instance=ExtResource("28_tvfaf")]
 position = Vector2(10130, 610)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("29_h6ui3")
 move_range = 40.0
 move_speed = 1.4
 
-[node name="Grav8Cover" type="AnimatableBody2D" parent="LevelThirtythreeGenerated" unique_id=1416637442 instance=ExtResource("14_yvpt6")]
+[node name="Grav8Cover" parent="LevelThirtythreeGenerated" unique_id=1416637442 instance=ExtResource("14_yvpt6")]
 position = Vector2(9980, 522)
-collision_mask = 0
 sync_to_physics = false
-script = ExtResource("15_8d71q")
 platform_size = Vector2(150, 24)
 platform_color = Color(0.5411765, 0.6431373, 0.7058824, 1)
 
-[node name="Grav9Guard" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=954383174 groups=["enemies"] instance=ExtResource("23_t6l6g")]
+[node name="Grav9Guard" parent="LevelThirtythreeGenerated" unique_id=954383174 instance=ExtResource("23_t6l6g")]
 position = Vector2(10770, 610)
-collision_layer = 4
-script = ExtResource("24_vpddt")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
@@ -1411,40 +1332,25 @@ collision_mask = 2
 script = ExtResource("25_6fdwo")
 zone_size = Vector2(650, 520)
 
-[node name="Area2D_205" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1503394843 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_205" parent="LevelThirtythreeGenerated" unique_id=1503394843 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(10970, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_206" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=308769859 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_206" parent="LevelThirtythreeGenerated" unique_id=308769859 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(11100, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_207" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=312987741 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_207" parent="LevelThirtythreeGenerated" unique_id=312987741 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(11230, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_208" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1674977306 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_208" parent="LevelThirtythreeGenerated" unique_id=1674977306 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(11360, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Area2D_209" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1436129808 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_209" parent="LevelThirtythreeGenerated" unique_id=1436129808 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(11490, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
 [node name="Grav9CeilingFenceA" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=791942932]
 z_index = 2
@@ -1511,34 +1417,22 @@ active_time = 1.0
 cooldown_time = 1.9
 initial_delay = 0.6
 
-[node name="Area2D_210" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1627296112 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_210" parent="LevelThirtythreeGenerated" unique_id=1627296112 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(12910, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Grav11Saw" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1852374274 groups=["saws", "traps"] instance=ExtResource("28_tvfaf")]
+[node name="Grav11Saw" parent="LevelThirtythreeGenerated" unique_id=1852374274 instance=ExtResource("28_tvfaf")]
 position = Vector2(13100, 610)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("29_h6ui3")
 move_range = 50.0
 move_speed = 1.4
 
-[node name="Area2D_211" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=48280458 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_211" parent="LevelThirtythreeGenerated" unique_id=48280458 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(13420, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Grav11Drone" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=206738159 groups=["enemies"] instance=ExtResource("30_0vsyc")]
+[node name="Grav11Drone" parent="LevelThirtythreeGenerated" unique_id=206738159 instance=ExtResource("30_0vsyc")]
 position = Vector2(13300, 430)
-collision_layer = 4
-script = ExtResource("31_enlan")
 patrol_distance = 200.0
-contact_damage = 25
 
 [node name="Grav11DroneFence" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=14604816]
 z_index = 2
@@ -1551,107 +1445,64 @@ active_time = 1.0
 cooldown_time = 1.9
 initial_delay = 0.5
 
-[node name="Area2D_212" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1579187317 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_212" parent="LevelThirtythreeGenerated" unique_id=1579187317 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(13960, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Grav12ChaserAir" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=518013480 groups=["enemies"] instance=ExtResource("32_sqmk1")]
+[node name="Grav12ChaserAir" parent="LevelThirtythreeGenerated" unique_id=518013480 instance=ExtResource("32_sqmk1")]
 position = Vector2(14370, 410)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("33_2405a")
 
-[node name="Area2D_213" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1599008547 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_213" parent="LevelThirtythreeGenerated" unique_id=1599008547 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(14470, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Grav12ChaserFoot" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=1917575845 groups=["enemies"] instance=ExtResource("32_sqmk1")]
+[node name="Grav12ChaserFoot" parent="LevelThirtythreeGenerated" unique_id=1917575845 instance=ExtResource("32_sqmk1")]
 position = Vector2(14710, 620)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("33_2405a")
 flying = false
 
-[node name="Area2D_214" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1017372479 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_214" parent="LevelThirtythreeGenerated" unique_id=1017372479 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(15010, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Grav13TeslaA" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=380829788 groups=["enemies"] instance=ExtResource("34_w8ahg")]
+[node name="Grav13TeslaA" parent="LevelThirtythreeGenerated" unique_id=380829788 instance=ExtResource("34_w8ahg")]
 position = Vector2(15290, 620)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("35_1m5a3")
 
-[node name="Area2D_215" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1342519661 groups=["spikes", "traps"] instance=ExtResource("26_jsw6i")]
+[node name="Area2D_215" parent="LevelThirtythreeGenerated" unique_id=1342519661 instance=ExtResource("26_jsw6i")]
 z_index = -1
 position = Vector2(15520, 632)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("27_3u4fs")
 
-[node name="Grav13TeslaB" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=1281725514 groups=["enemies"] instance=ExtResource("34_w8ahg")]
+[node name="Grav13TeslaB" parent="LevelThirtythreeGenerated" unique_id=1281725514 instance=ExtResource("34_w8ahg")]
 position = Vector2(15750, 620)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("35_1m5a3")
 
-[node name="GravFiller6" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=750905310 groups=["enemies"] instance=ExtResource("36_4gq5c")]
+[node name="GravFiller6" parent="LevelThirtythreeGenerated" unique_id=750905310 instance=ExtResource("36_4gq5c")]
 position = Vector2(8573, 622)
-collision_layer = 4
-script = ExtResource("37_vhklg")
 
-[node name="GravFiller8" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=983322175 groups=["enemies"] instance=ExtResource("23_t6l6g")]
+[node name="GravFiller8" parent="LevelThirtythreeGenerated" unique_id=983322175 instance=ExtResource("23_t6l6g")]
 position = Vector2(10673, 610)
-collision_layer = 4
-script = ExtResource("24_vpddt")
 narrow = true
 patrol_speed = 40.0
 patrol_distance = 30.0
 
-[node name="GravFiller10" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=1020451074 groups=["enemies"] instance=ExtResource("36_4gq5c")]
+[node name="GravFiller10" parent="LevelThirtythreeGenerated" unique_id=1020451074 instance=ExtResource("36_4gq5c")]
 position = Vector2(12773, 622)
-collision_layer = 4
-script = ExtResource("37_vhklg")
 
-[node name="GravFiller11" type="CharacterBody2D" parent="LevelThirtythreeGenerated" unique_id=846375764 groups=["enemies"] instance=ExtResource("38_4dhwr")]
+[node name="GravFiller11" parent="LevelThirtythreeGenerated" unique_id=846375764 instance=ExtResource("38_4dhwr")]
 position = Vector2(13823, 588)
-collision_layer = 4
-floor_snap_length = 6.0
-script = ExtResource("39_km1ce")
-shoot_range = 620.0
-shoot_interval = 2.1
-projectile_speed = 300.0
-gravity = 1600.0
 patrol_distance = 30.0
-contact_damage = 25
 
-[node name="Checkpoint" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=482801862 instance=ExtResource("40_4gd5u")]
+[node name="Checkpoint" parent="LevelThirtythreeGenerated" unique_id=482801862 instance=ExtResource("40_4gd5u")]
 z_index = -1
 position = Vector2(5975, 592)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("41_jdql4")
 
-[node name="Area2D_216" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=338368348 groups=["healing_pickups"] instance=ExtResource("21_ei56f")]
+[node name="Area2D_216" parent="LevelThirtythreeGenerated" unique_id=338368348 instance=ExtResource("21_ei56f")]
 z_index = -1
 position = Vector2(11684, 606)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("22_ebcmo")
 
-[node name="FallZone" type="Area2D" parent="LevelThirtythreeGenerated" unique_id=1761887541 instance=ExtResource("42_c4uau")]
+[node name="FallZone" parent="LevelThirtythreeGenerated" unique_id=1761887541 instance=ExtResource("42_c4uau")]
 position = Vector2(8300, 780)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("43_0q7ev")
 zone_size = Vector2(17400, 120)
+
+[node name="ThemeDecor" type="Node2D" parent="LevelThirtythreeGenerated" unique_id=858318327]
+script = ExtResource("26_c1r0t")
+theme = "gravity"
+level_width = 16600.0

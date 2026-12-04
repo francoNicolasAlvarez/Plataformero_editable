@@ -10,8 +10,14 @@ extends Hazard
 ## línea de puntos dibuja la trayectoria del peñasco y la catapulta (ruedas,
 ## armazón, contrapeso y brazo con cuchara) se vuelve hacia su objetivo, se
 ## tensa durante el aviso y dispara con un latigazo del brazo.
+## 2026-12-04: dispara 4 peñascos en abanico, separados `FAN_SPACING` px (el
+## jugador cabe entre dos), que atraviesan plataformas y se rompen en `ground_y`.
 
 const LAUNCH_ANGLE := deg_to_rad(55.0)
+## Separación entre impactos: 170 - 72 de diámetro = hueco de 98 px.
+const FAN_SPACING := 170.0
+const FAN_COUNT := 4
+const MARK_RADIUS := 42.0
 
 @export var ground_y: float = 640.0
 @export var min_x: float = 0.0
@@ -63,7 +69,10 @@ func _pick_target() -> float:
 	if player != null:
 		var ahead := signf(player.velocity.x) if absf(player.velocity.x) > 20.0 else 1.0
 		base = player.global_position.x + ahead * randf_range(min_ahead, max_ahead)
-	return clampf(base, min_x, max_x)
+	# El abanico entero cae dentro de la franja: así no se mezcla con el de la
+	# catapulta vecina (que cerraría los huecos).
+	var half := float(FAN_COUNT - 1) * 0.5 * FAN_SPACING
+	return clampf(base, min_x + half, maxf(min_x + half, max_x - half))
 
 
 ## Velocidad inicial para pasar por el objetivo con el ángulo fijo:
@@ -77,16 +86,27 @@ func launch_speed(origin: Vector2, target: Vector2) -> float:
 	return clampf(sqrt(gravity * distance * distance / denom), 200.0, 1400.0)
 
 
+## Puntos de impacto del abanico, centrados en `target_x`.
+func fan_targets() -> PackedFloat32Array:
+	var result := PackedFloat32Array()
+	for index in FAN_COUNT:
+		result.append(target_x + (float(index) - float(FAN_COUNT - 1) * 0.5) * FAN_SPACING)
+	return result
+
+
 func _launch() -> void:
 	var origin := global_position + Vector2(0.0, -70.0)
-	var target := Vector2(target_x, ground_y - ThrownBoulder.DIAMETER * 0.5)
-	var direction := 1.0 if target.x >= origin.x else -1.0
-	var boulder := ThrownBoulder.new()
-	boulder.name = "CatapultBoulder"
-	boulder.fall_gravity = gravity
-	boulder.velocity = Vector2(direction * cos(LAUNCH_ANGLE), -sin(LAUNCH_ANGLE)) * launch_speed(origin, target)
-	get_parent().add_child(boulder)
-	boulder.global_position = origin
+	for x in fan_targets():
+		var target := Vector2(x, ground_y - ThrownBoulder.DIAMETER * 0.5)
+		var direction := 1.0 if target.x >= origin.x else -1.0
+		var boulder := ThrownBoulder.new()
+		boulder.name = "CatapultBoulder"
+		boulder.fall_gravity = gravity
+		boulder.pierces_platforms = true
+		boulder.break_y = target.y
+		boulder.velocity = Vector2(direction * cos(LAUNCH_ANGLE), -sin(LAUNCH_ANGLE)) * launch_speed(origin, target)
+		get_parent().add_child(boulder, true)
+		boulder.global_position = origin
 	Sfx.play("cannon", -10.0)
 
 
@@ -136,19 +156,26 @@ func _draw() -> void:
 	draw_circle(pivot, 5.0, Color("#c9a063"))
 	if not _marker_visible:
 		return
-	# Marca de impacto: el aro es fijo y el disco se llena hasta el disparo.
-	var local := Vector2(target_x - global_position.x, ground_y - global_position.y)
-	var blink := 0.35 + 0.35 * (0.5 + 0.5 * sin(_time * 14.0))
+	# Marcas de impacto y trayectorias de los cuatro peñascos.
 	var fill := warning_progress() if state == State.WARNING else 1.0
-	draw_circle(local + Vector2(0.0, -3.0), 46.0 * maxf(fill, 0.05), Color(1.0, 0.15, 0.1, 0.25 + 0.3 * fill))
-	draw_arc(local + Vector2(0.0, -3.0), 46.0, 0.0, TAU, 32, Color(1.0, 0.2, 0.15, 0.4 + blink), 3.0)
+	var blink := 0.35 + 0.35 * (0.5 + 0.5 * sin(_time * 14.0))
+	for x in fan_targets():
+		_draw_shot(x, fill, blink)
+
+
+func _draw_shot(x: float, fill: float, blink: float) -> void:
+	# El aro es fijo y el disco se llena hasta el disparo.
+	var local := Vector2(x - global_position.x, ground_y - global_position.y)
+	draw_circle(local + Vector2(0.0, -3.0), MARK_RADIUS * maxf(fill, 0.05), Color(1.0, 0.15, 0.1, 0.25 + 0.3 * fill))
+	draw_arc(local + Vector2(0.0, -3.0), MARK_RADIUS, 0.0, TAU, 32, Color(1.0, 0.2, 0.15, 0.4 + blink), 3.0)
 	draw_line(local + Vector2(-14.0, -3.0), local + Vector2(14.0, -3.0), Color(1.0, 0.85, 0.7, 0.7), 2.0)
 	draw_line(local + Vector2(0.0, -17.0), local + Vector2(0.0, 11.0), Color(1.0, 0.85, 0.7, 0.7), 2.0)
 	# Trayectoria en puntos (la misma parábola que seguirá el peñasco).
 	var origin_local := Vector2(0.0, -70.0)
-	var target_world := Vector2(target_x, ground_y - ThrownBoulder.DIAMETER * 0.5)
+	var target_world := Vector2(x, ground_y - ThrownBoulder.DIAMETER * 0.5)
 	var speed := launch_speed(global_position + origin_local, target_world)
-	var velocity := Vector2(sx * cos(LAUNCH_ANGLE), -sin(LAUNCH_ANGLE)) * speed
+	var direction := 1.0 if x >= global_position.x else -1.0
+	var velocity := Vector2(direction * cos(LAUNCH_ANGLE), -sin(LAUNCH_ANGLE)) * speed
 	var step := 0.09
 	var t := step
 	var count := 0
@@ -156,6 +183,6 @@ func _draw() -> void:
 		var point := origin_local + velocity * t + Vector2(0.0, 0.5 * gravity * t * t)
 		if point.y > local.y - ThrownBoulder.DIAMETER * 0.5:
 			break
-		draw_circle(point, 3.0, Color(1.0, 0.75, 0.55, 0.35 + 0.35 * fill))
+		draw_circle(point, 2.5, Color(1.0, 0.75, 0.55, 0.3 + 0.35 * fill))
 		t += step
 		count += 1

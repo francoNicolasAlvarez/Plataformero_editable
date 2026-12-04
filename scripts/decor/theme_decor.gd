@@ -7,7 +7,9 @@ extends Node2D
 ## de techo (z -8). `hidden_nodes` apaga el fondo antiguo al que sustituye.
 
 @export_enum("temple", "oasis", "canyon", "storm", "grotto", "mine", "crystals",
-	"gallery", "collapse", "maze", "belfry", "bridges", "clouds", "citadel", "moat") var theme: String = "temple":
+	"gallery", "collapse", "maze", "belfry", "bridges", "clouds", "citadel", "moat",
+	"ramparts", "dungeon", "catapults", "throne", "lasers", "portals", "gravity", "circuit", "core",
+	"geysers", "sinking", "elementals", "rockfall", "heart") var theme: String = "temple":
 	set(value):
 		theme = value
 		_rebuild_if_ready()
@@ -25,6 +27,9 @@ const TORNADO_FRAME_TIME := 0.16
 
 var _rng := RandomNumberGenerator.new()
 var _tornado_frames: Array = []
+## Trozos de nubes que derivan con el viento: [nodo, ancho del recorrido].
+var _drifting: Array = []
+const DRIFT_SPEED := 45.0
 var _time: float = 0.0
 var _frame: int = 0
 
@@ -42,12 +47,19 @@ func build() -> void:
 	for child in get_children():
 		child.free()
 	_tornado_frames.clear()
+	_drifting.clear()
 	_rng.seed = hash(theme)
-	call("_build_" + theme)
-	set_process(theme == "storm" and not Engine.is_editor_hint())
+	if has_method("_build_" + theme):
+		call("_build_" + theme)
+	else:
+		LateThemes.build(self)
+	set_process((theme == "storm" or theme == "clouds") and not Engine.is_editor_hint())
 
 
 func _process(delta: float) -> void:
+	for entry in _drifting:
+		var node := entry[0] as Node2D
+		node.position.x = wrapf(node.position.x - DRIFT_SPEED * delta, -400.0, float(entry[1]))
 	if _tornado_frames.is_empty():
 		return
 	_time += delta
@@ -485,7 +497,33 @@ func _build_collapse() -> void:
 		c.line(PackedVector2Array([Vector2(-60, 0), Vector2(40 + 30 * (i % 2), -190)]), wood, 16.0)
 		c.line(PackedVector2Array([Vector2(120, -10), Vector2(30, -80)]), wood.darkened(0.2), 13.0)
 	)
-	_rock_ceiling(Color("#240f17"), 70.0)
+	_solid_ceiling()
+
+
+## Techo macizo del que cuelgan las estalactitas (base en y = 40).
+func _solid_ceiling() -> void:
+	var rock := Color("#5a3440")
+	var x := -300.0
+	var index := 0
+	while x < level_width + 300.0:
+		var c := _chunk(self, x, level_top, -3)
+		c.rect(0.0, -420.0, CHUNK + 1.0, 462.0, rock)
+		var along := 0.0
+		while along < CHUNK:
+			var width := minf(_rng.randf_range(80.0, 150.0), CHUNK - along)
+			var drop := _rng.randf_range(42.0, 58.0)
+			c.poly(PackedVector2Array([Vector2(along, 8), Vector2(along + width, 8), Vector2(along + width - 10, drop), Vector2(along + 10, drop - 6)]), rock.darkened(0.08 + 0.1 * float(index % 3)))
+			c.line(PackedVector2Array([Vector2(along + 10, drop - 6), Vector2(along + width - 10, drop)]), rock.lightened(0.35), 4.0)
+			c.line(PackedVector2Array([Vector2(along, -70), Vector2(along + 18, -34), Vector2(along + 4, 8)]), rock.darkened(0.4), 3.0)
+			along += width
+			index += 1
+		# Puntales de madera que lo sostienen.
+		for beam in 2:
+			var at := 200.0 + 450.0 * float(beam)
+			c.rect(at, 36.0, 200.0, 16.0, Color("#6b4a2c"))
+			c.line(PackedVector2Array([Vector2(at + 4, 44), Vector2(at + 196, 44)]), Color("#3a2716"), 3.0)
+		c.line(PackedVector2Array([Vector2(0, -90), Vector2(CHUNK, -96)]), rock.darkened(0.3), 5.0)
+		x += CHUNK
 
 
 ## Filas de ladrillos en todo el rectángulo del nivel (niveles altos).
@@ -567,8 +605,37 @@ func _stained_window(c: DecorChunk, at: Vector2) -> void:
 	c.rect(at.x - 3.0, at.y - 124.0, 6.0, 154.0, frame)
 
 
+## Muro de piedra clara-cálida apagada que sustituye al cielo: más oscuro que
+## plataformas y enemigos para que destaquen.
+func _belfry_wall() -> void:
+	var stone := Color("#3a2b33")
+	var x := -300.0
+	while x < level_width + 300.0:
+		var y := level_top - 400.0
+		while y < 2500.0:
+			var c := _chunk(self, x, y, -19)
+			c.rect(0.0, 0.0, CHUNK + 1.0, 421.0, stone)
+			for row in 10:
+				var row_y := 42.0 * float(row)
+				c.line(PackedVector2Array([Vector2(0, row_y), Vector2(CHUNK, row_y)]), stone.darkened(0.3), 2.0)
+				var joint := 45.0 * float(row % 2)
+				while joint < CHUNK:
+					c.line(PackedVector2Array([Vector2(joint, row_y), Vector2(joint, row_y + 42.0)]), stone.darkened(0.3), 2.0)
+					joint += 90.0
+			# Arco ciego con columnillas.
+			for arch in 2:
+				var at := 220.0 + 450.0 * float(arch)
+				c.ellipse(Vector2(at, 150), Vector2(70, 90), stone.darkened(0.22), 24)
+				c.rect(at - 70.0, 150.0, 140.0, 200.0, stone.darkened(0.22))
+				c.rect(at - 84.0, 150.0, 14.0, 200.0, stone.lightened(0.1))
+				c.rect(at + 70.0, 150.0, 14.0, 200.0, stone.lightened(0.1))
+			y += 420.0
+		x += CHUNK
+
+
 ## Campanas colgando de los techos y adorno de iglesia sobre pisos y muros.
 func _build_belfry() -> void:
+	_belfry_wall()
 	var parent := get_parent()
 	if parent == null:
 		return
@@ -683,6 +750,12 @@ func _build_clouds() -> void:
 	_spread(700.0, func(c: DecorChunk, i: int) -> void:
 		_puffs(c, Vector2(0, -150.0 - float((i * 197) % 330)), 0.7, Color(1, 1, 1, 0.8))
 	, -19)
+	var far := get_node("Far")
+	for chunk in far.get_children():
+		_drifting.append([chunk, level_width * FAR_SCROLL + 1400.0])
+	for chunk in get_children():
+		if chunk is DecorChunk:
+			_drifting.append([chunk, level_width + 400.0])
 
 
 func _build_citadel() -> void:

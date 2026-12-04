@@ -14,8 +14,11 @@ const DIAMETER := PLAYER_HEIGHT * SIZE_FACTOR
 @export var fall_gravity: float = 1200.0
 @export var lifetime: float = 6.0
 
-## Las del bruto atraviesan plataformas (2026-12-04); las de catapulta no.
+## Las del bruto y las de catapulta atraviesan plataformas (2026-12-04).
 var pierces_platforms: bool = false
+## Altura (y) a la que una roca que atraviesa se rompe igualmente (el suelo de
+## la catapulta). INF = nunca.
+var break_y: float = INF
 var velocity: Vector2 = Vector2.ZERO
 
 var _life_left: float = 0.0
@@ -42,8 +45,18 @@ func _physics_process(delta: float) -> void:
 	global_position += velocity * delta
 	rotation += signf(velocity.x) * 7.0 * delta
 	_life_left -= delta
-	if _life_left <= 0.0 or global_position.y > 1500.0:
+	if velocity.y > 0.0 and global_position.y >= break_y:
+		_burst()
+	elif _life_left <= 0.0 or global_position.y > 1500.0:
 		queue_free()
+
+
+func _burst() -> void:
+	var parent := get_parent()
+	if parent is Node2D:
+		Fx.make_burst(parent, global_position, Color(0.75, 0.62, 0.45, 0.9))
+	Sfx.play("bomb", -12.0)
+	queue_free()
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -59,11 +72,7 @@ func _on_body_entered(body: Node2D) -> void:
 	_hit = true
 	if body is Player:
 		(body as Player).take_damage(damage, self)
-	var parent := get_parent()
-	if parent is Node2D:
-		Fx.make_burst(parent, global_position, Color(0.75, 0.62, 0.45, 0.9))
-	Sfx.play("bomb", -12.0)
-	queue_free()
+	_burst()
 
 
 func _build_visual() -> Node2D:

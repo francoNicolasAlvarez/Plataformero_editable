@@ -4,14 +4,14 @@ extends Hazard
 ## Estalactita (2026-12-04, gruta y derrumbe): cuelga del techo siempre a la
 ## vista. Cuando el jugador se acerca al espacio que tiene debajo tiembla
 ## `warning_time`, cae y se rompe en pedazos que golpean alrededor del punto de
-## impacto. Vuelve a formarse tras `cooldown_time`. El nodo está en la base
+## impacto (los pedazos son solo animación: desde 2026-12-04 no dañan; solo
+## hiere el golpe directo). Vuelve a formarse tras `cooldown_time`. El nodo está en la base
 ## (donde se pega al techo); `reset()` la repone.
 
 @export var color: Color = Color("#4a4470")
 @export_range(20.0, 120.0, 1.0) var length: float = 62.0
 ## Distancia horizontal a la que se desprende.
-@export_range(40.0, 600.0, 10.0) var trigger_half_width: float = 360.0
-@export_range(30.0, 250.0, 5.0) var shard_radius: float = 90.0
+@export_range(40.0, 600.0, 10.0) var trigger_half_width: float = 430.0
 @export var damage: int = 15
 
 const FALL_ACCELERATION := 2600.0
@@ -25,7 +25,6 @@ var _velocity: float = 0.0
 var _floor_y: float = 900.0
 var _fallen: bool = false
 var _shard_time: float = 0.0
-var _impact_point: Vector2 = Vector2.ZERO
 var _time: float = 0.0
 
 
@@ -104,11 +103,7 @@ func _on_active_tick(delta: float) -> void:
 
 func _shatter(at: Vector2) -> void:
 	_fallen = true
-	_impact_point = at
 	_spike.visible = false
-	var player := EnemySenses.player(self) as Player
-	if player != null and not player.health.is_dead and player.global_position.distance_to(at) <= shard_radius:
-		player.take_damage(damage, self)
 	Sfx.play("bomb", -18.0)
 	for index in SHARD_COUNT:
 		var shard := Node2D.new()
@@ -134,14 +129,10 @@ func _shatter(at: Vector2) -> void:
 
 func _move_shards(delta: float) -> void:
 	_shard_time += delta
-	var player := EnemySenses.player(self) as Player
 	for index in _shards.size():
 		_shard_velocities[index].y += 1200.0 * delta
 		_shards[index].global_position += _shard_velocities[index] * delta
 		_shards[index].rotation += delta * 9.0
-		if _shard_time < 0.3 and player != null and not player.health.is_dead \
-				and _shards[index].global_position.distance_to(player.global_position) < 22.0:
-			player.take_damage(damage, self)
 	if _shard_time >= 0.55:
 		_clear_shards()
 

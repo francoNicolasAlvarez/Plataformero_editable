@@ -17,13 +17,13 @@ enum Axis { FREE, VERTICAL }
 
 @export var axis: Axis = Axis.FREE
 @export_range(80.0, 900.0, 10.0) var detect_radius: float = 380.0
-@export_range(10.0, 300.0, 5.0) var start_speed: float = 50.0
-@export_range(60.0, 900.0, 10.0) var max_speed: float = 320.0
-@export_range(20.0, 1500.0, 10.0) var acceleration: float = 220.0
+@export_range(10.0, 300.0, 5.0) var start_speed: float = 65.0
+@export_range(60.0, 900.0, 10.0) var max_speed: float = 416.0
+@export_range(20.0, 1500.0, 10.0) var acceleration: float = 286.0
 @export_range(0.1, 3.0, 0.05) var stun_time: float = 0.8
 @export_range(1.0, 3.0, 0.1) var lose_factor: float = 1.5
 ## Velocidad máxima de giro del rumbo (rad/s); ~100°/s por defecto.
-@export_range(0.2, 12.0, 0.1) var turn_speed: float = 1.8
+@export_range(0.2, 12.0, 0.1) var turn_speed: float = 2.35
 
 ## Recorrido (px) hacia cada lado y velocidad del orbe vertical.
 @export_range(20.0, 600.0, 5.0) var vertical_range: float = 140.0

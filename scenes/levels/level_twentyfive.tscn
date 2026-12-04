@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://scripts/decor/theme_decor.gd" id="25_rfexh"]
 [ext_resource type="Script" path="res://scripts/world/steam_vent.gd" id="25_u0koo"]
 [ext_resource type="PackedScene" path="res://scenes/world/blade_wheel.tscn" id="26_i0pp2"]
+[ext_resource type="Script" path="res://scripts/world/platform.gd" id="26_rfexh"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spread_enemy.tscn" id="28_hkwit"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/ranged_enemy.tscn" id="30_kxrkq"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slug_enemy.tscn" id="32_ditng"]
@@ -1380,3 +1381,10 @@ script = ExtResource("25_u0koo")
 position = Vector2(4340, -350)
 script = ExtResource("25_u0koo")
 initial_delay = 0.8
+
+[node name="CitadelLeverWall" type="AnimatableBody2D" parent="LevelTwentyfiveGenerated" unique_id=746291367 instance=ExtResource("13_bdcto")]
+position = Vector2(3620, -650)
+collision_mask = 0
+script = ExtResource("26_rfexh")
+platform_size = Vector2(40, 600)
+platform_color = Color(0.6039216, 0.6392157, 0.72156864, 1)

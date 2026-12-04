@@ -28,8 +28,8 @@ Super Mario Bros.: saltos, enemigos, trampas, controles (banderas) y final.
   8 VOLCÁN Y FINAL (36-40).
 - Los niveles se nombran siempre "zona-nivel" (3-4) en los textos del jugador.
 - **Juego sin combate del jugador**: no hay ataque ni objetos utilizables.
-  El jugador esquiva; los enemigos solo se derrotan con rocas lanzadas en la
-  zona 6.
+  El jugador esquiva; en la zona 6 algunos enemigos con candado caen al activar
+  sus palancas.
 - Los niveles 1-30 se probaron a mano y se completan dentro de los 70 s
   (2026-11-27). Ajustes puntuales de 21-30: pendientes de las notas del usuario.
   Los niveles 31-40 (2026-12-01/02) solo pasaron las pruebas automáticas: falta
@@ -48,7 +48,7 @@ Motor (no está en el PATH):
 - Editor: ejecutar el exe y abrir la carpeta. Juego: `--path . res://scenes/ui/main_menu.tscn`
 - Tras crear/renombrar scripts o escenas (class_name, .uid): `--headless --path . --import`
 - **Suite de tests** (todos deben pasar antes de cerrar un cambio):
-  `powershell -File tools/run_tests.ps1 -Jobs 4` (~4 min, 73+ tests).
+  `powershell -File tools/run_tests.ps1 -Jobs 4` (~4 min, 79 tests).
   Opciones: `-Filter "*enemy*"`, `-NoRetry`. Reintenta en serie los fallos y
   marca INTERMITENTE los que solo fallan en paralelo; informe en
   `tests/last_run.txt`. Un test suelto:
@@ -82,9 +82,9 @@ Motor (no está en el PATH):
 | Movimiento | Corre siempre (532 px/s); salto 125 px + doble salto siempre disponible (~312 px con ambos); S/abajo: caída rápida (clavado si se mantiene al aterrizar) |
 | Impulso (Tab) | 0,135 s (~154 px), enfriamiento 0,4 s; no gasta el doble salto; atraviesa enemigos y proyectiles (intangible + 0,15 s), no trampas ni pozos |
 | Botones y palancas (zona 6) | Funcionan igual (canal `channel`). Convención: un BOTÓN para un cambio inmediato (puerta, resorte que aparece, puente que baja, gravedad, portal) y varias PALANCAS para un cambio mayor (pared, grupo de plataformas). `ChannelReveal` hace aparecer/desaparecer nodos (`targets`) al cumplirse un canal |
-| Objetos sujetables (zona 6) | Caja (peldaño), roca (usar objeto, Ctrl, la lanza; la caja se deja igual), resorte (salto x1,55 tres veces). Los gastados (roca lanzada, resorte agotado) reaparecen a los 8 s (`respawn_time`) |
-| Enemigos (2026-12-03) | Torreta cada 1,5 s y atraviesa su plataforma; bruto lanza cada 2 s siempre hacia el jugador; aspirador: objeto cada 1,5 s; perseguidores lentos (117 px/s), el orbe vertical y las rocas del bruto atraviesan plataformas, águilas en 5-4, bobina Tesla (31-35) y escupelava (36-40) |
-| Decorado y terreno | `ThemeDecor` (un nodo por escena, tema elegible) en las zonas 2-6; `Platform.slippery` (4-1); `Stalactite` (4-1 y 4-5); `FrontClouds` (5-4) |
+| Objetos sujetables (zona 6) | Desde 2026-12-05 los niveles solo usan el RESORTE (salto x1,55 tres veces; reaparece a los 8 s). La caja y la roca siguen en `GrabItem` pero no se colocan en ningún nivel: Ctrl no hace nada y los enemigos ya no se derrotan con rocas (solo con candado de palancas) |
+| Enemigos (2026-12-03) | Torreta cada 1,5 s y atraviesa su plataforma; bruto lanza cada 2 s siempre hacia el jugador; aspirador: objeto cada 1,5 s; perseguidores (a pie 117 px/s; flotantes y orbe un 30 % más rápidos), catapultas con abanico de 4 rocas que atraviesan plataformas, el orbe vertical y las rocas del bruto atraviesan plataformas, águilas en 5-4, bobina Tesla (31-35) y escupelava (36-40) |
+| Decorado y terreno | `ThemeDecor` (un nodo por escena, tema elegible) en las zonas 2-8 (menos 2-1 a 2-4, 3-1 y 3-2); los temas de 27-40 viven en `LateThemes`; `Platform.slippery` (4-1); `Stalactite` (4-1 y 4-5; sus esquirlas son solo animación); `FrontClouds` (5-4) |
 | Rocas que caen | Invisibles e inofensivas hasta que arrancan (solo se ve la marca) |
 | Puzles (zona 6) | 6-1, 6-3 y 6-5 piden palancas además de los botones; al subir un puente solo se reinician los botones |
 | HUD / info | Tres diseños según el cielo (`HudTheme`); INFO DE NIVEL en la selección abre una ficha leída de la escena (`LevelGuide`: añadir ahí cada mecánica nueva) |

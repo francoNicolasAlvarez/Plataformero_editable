@@ -37,6 +37,7 @@ func _run() -> void:
 		level.queue_free()
 		await _wait(3)
 	await _check_pierce()
+	await _check_movers()
 	print("")
 	print("Comprobaciones: %d | Fallos: %d" % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)
@@ -59,7 +60,9 @@ func _check_grotto(level: Node2D) -> void:
 		enemy.queue_free()
 	var spike := level.find_child("Stalactite0", true, false) as Stalactite
 	_check(spike != null and spike.is_hanging(), "16: la estalactita cuelga a la vista")
-	player.global_position = Vector2(spike.global_position.x, 600.0)
+	# Justo bajo la punta: solo hiere el golpe directo (las esquirlas no).
+	player.set_physics_process(false)
+	player.global_position = spike.global_position + Vector2(0.0, spike.length + 40.0)
 	player.velocity = Vector2.ZERO
 	var health := player.health.current_health
 	await _wait(100)
@@ -67,6 +70,7 @@ func _check_grotto(level: Node2D) -> void:
 	_check(player.health.current_health < health, "16: el golpe hace daño")
 	spike.reset()
 	_check(spike.is_hanging(), "16: reset() la repone")
+	player.set_physics_process(true)
 
 
 func _check_mine_pass(level: Node2D) -> void:
@@ -107,6 +111,33 @@ func _check_pierce() -> void:
 	_check(is_instance_valid(boulder) and boulder.global_position.y > 430.0, "Las rocas del bruto atraviesan plataformas")
 	_check(orb.global_position.y > 380.0, "El orbe vertical atraviesa plataformas")
 	holder.queue_free()
+
+
+## Galería: ninguna plataforma móvil barre el espacio que barre otra.
+func _check_movers() -> void:
+	var level := (load(LevelRegistry.scene_path_for(19)) as PackedScene).instantiate()
+	var movers: Array = []
+	for node in level.find_children("*", "AnimatableBody2D", true, false):
+		var platform := node as Platform
+		if platform == null or not platform.is_moving():
+			continue
+		var area := Rect2(platform.position - platform.platform_size * 0.5, platform.platform_size)
+		match platform.kind:
+			Platform.Kind.HORIZONTAL:
+				area = area.merge(Rect2(area.position + platform.travel, area.size))
+			Platform.Kind.CIRCULAR:
+				area = area.grow(platform.circle_radius)
+			Platform.Kind.ROTATING:
+				var half := platform.platform_size.x * 0.5
+				area = area.grow_individual(0.0, half * 0.5, 0.0, half * 0.5)
+		movers.append([platform.name, area])
+	var crossed: Array[String] = []
+	for i in movers.size():
+		for j in range(i + 1, movers.size()):
+			if (movers[i][1] as Rect2).intersects(movers[j][1]):
+				crossed.append("%s/%s" % [movers[i][0], movers[j][0]])
+	_check(movers.size() >= 10 and crossed.is_empty(), "19: las %d plataformas móviles no comparten recorrido %s" % [movers.size(), str(crossed)])
+	level.free()
 
 
 func _wait(frames: int) -> void:

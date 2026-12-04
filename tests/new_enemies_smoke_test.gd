@@ -26,7 +26,7 @@ func _run() -> void:
 		var start := chaser.global_position
 		await _wait(60)
 		var moved := start.x - chaser.global_position.x
-		_check(chaser.chasing and moved > 80.0 and moved < 135.0, "perseguidor (%s): sigue despacio (%d px/s)" % ["aire" if flying else "suelo", int(moved)])
+		_check(chaser.chasing and moved > (120.0 if flying else 80.0) and moved < (170.0 if flying else 135.0), "perseguidor (%s): sigue despacio (%d px/s)" % ["aire" if flying else "suelo", int(moved)])
 		chaser.reset_to_start()
 		_check(not chaser.chasing, "perseguidor: al reiniciar vuelve a dormir")
 		chaser.free()

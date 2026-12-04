@@ -8,6 +8,9 @@ extends TrainingDummy
 
 enum Look { LAB, ASH }
 
+## Los flotantes van un 30 % más rápido que los de a pie (2026-12-04).
+const FLYING_SPEED_FACTOR := 1.3
+
 @export var flying: bool = true
 @export var look: Look = Look.LAB
 ## 117 px/s (2026-12-04: 30 % más rápido que los 90 originales).
@@ -45,7 +48,7 @@ func _physics_process(delta: float) -> void:
 		chasing = false
 	if flying:
 		if chasing:
-			global_position += offset.limit_length(chase_speed * delta)
+			global_position += offset.limit_length(chase_speed * FLYING_SPEED_FACTOR * delta)
 	else:
 		if not is_on_floor():
 			velocity.y += 1500.0 * delta
