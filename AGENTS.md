@@ -96,6 +96,18 @@ Controles (reconfigurables en Opciones): A/D o flechas mover · Espacio saltar
 las acciones `attack`, `run`, `item_1`, `item_2` ni `inventory` (lo verifican
 `no_combat_smoke_test` y `player_smoke_test`).
 
+### Nivel 51 (bonus)
+
+`scenes/bonus/bonus_level.tscn` + `scripts/bonus/`. No es un nivel de
+`LevelRegistry` ni una escena horneada: `BonusPlan` sortea el mapa con una
+semilla fija (`SEED`; el mismo en cada intento) y `BonusBuilder` construye las
+secciones alrededor del jugador y libera las lejanas (600 000 px no caben en
+una escena). No usa `TestLevel` ni guarda marcas. Una vida, sin curas, sin
+controles, sin cronómetro límite. Se desbloquea con `SaveGame.finish_game()`
+(`bonus_unlocked`). Una mecánica nueva para él = un tipo en `BonusPlan.SECTIONS`
+y su función `_<tipo>` en `BonusBuilder`. Test: `bonus_level_smoke_test`.
+El protagonista es un pulpo (`assets/player/*.svg`).
+
 ## 4. Arquitectura
 
 ```
@@ -162,6 +174,7 @@ objetos apoyados -1 (su base queda tapada), suelo/plataformas/jugador/enemigos 0
 ## 6. Estado actual
 
 - 40 niveles jugables (zonas 1-8), todos de 70 s; 1-30 probados a mano.
+- Nivel 51 bonus (2026-12-04): solo pruebas automáticas, falta jugarlo.
 - Suite verde (70+ smoke tests). Redes de seguridad sobre todos los niveles:
   `project_integrity`, `all_levels`, `critical_path` (incluye las reglas
   R1-R12), `performance_budget` y `platform_spacing`.

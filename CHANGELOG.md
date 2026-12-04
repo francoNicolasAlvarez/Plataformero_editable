@@ -2095,3 +2095,15 @@ se añaden al final con el número siguiente.
      - Catapultas: cuatro rocas en abanico (huecos de 98 px) que atraviesan
        plataformas; cada abanico cae dentro de la franja de su catapulta.
      - 6-2 a 8-5: fondos nuevos y detallados (`LateThemes`).
+
+118. **Nivel 51 (bonus), pulpo y despedida** (2026-12-04):
+     - Nivel 51 «La gran fiesta»: 600 000 px (50 niveles normales) en 20
+       porciones de 5 %, cada una con su sorteo de secciones, enemigos, trampas
+       y posiciones (14 tipos de sección, todos los enemigos). Sin curas ni
+       controles, una sola vida, sin límite de tiempo, un resorte consumible por
+       sección. Al caer muestra el porcentaje recorrido con centésimas.
+     - Estética de feria: carpas, payasos, globos, banderines y fuegos.
+     - Se abre al terminar el juego (botón en el menú principal).
+     - Al cruzar su portal: pantalla negra con el agradecimiento y la firma.
+     - Nombre del autor en el menú principal.
+     - El protagonista es ahora un pulpo (mismos nombres y tamaño de sprites).

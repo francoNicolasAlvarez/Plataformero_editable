@@ -7,6 +7,7 @@ extends Control
 ## nivel en panel propio, confirmación de salida y opciones de audio/pantalla.
 
 const FADE_TIME := 0.15
+const BONUS_PATH := "res://scenes/bonus/bonus_level.tscn"
 const MEDAL_COLORS := {
 	MedalRules.GOLD: Color("#FFD54A"),
 	MedalRules.SILVER: Color("#D8E1E8"),
@@ -62,6 +63,7 @@ func _ready() -> void:
 	_build_level_selector()
 	_build_extra_options()
 	_build_quit_panel()
+	_build_corner_extras()
 	_sync_options()
 	play_button.pressed.connect(_on_play_pressed)
 	$MainPanel/PanelMargin/VBox/SelectLevelButton.pressed.connect(_on_level_select_pressed)
@@ -115,6 +117,39 @@ func _input(event: InputEvent) -> void:
 		_awaiting_action = ""
 		_refresh_control_buttons()
 	get_viewport().set_input_as_handled()
+
+
+## Firma del autor en una esquina y, tras terminar el juego, el acceso al
+## nivel bonus 51 en la otra (2026-12-04). Se ocultan fuera del panel principal.
+func _build_corner_extras() -> void:
+	var author := Label.new()
+	author.name = "AuthorLabel"
+	author.text = "Creado por Franco Nicolas Alvarez San Emeterio"
+	author.add_theme_font_size_override("font_size", 13)
+	author.add_theme_color_override("font_color", MenuStyle.CREAM)
+	author.add_theme_color_override("font_outline_color", MenuStyle.INK)
+	author.add_theme_constant_override("outline_size", 5)
+	author.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(author)
+	author.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	author.offset_left = -360.0
+	author.offset_top = -28.0
+	author.offset_right = -10.0
+	author.offset_bottom = -6.0
+	if not SaveGame.is_bonus_unlocked():
+		return
+	var bonus := Button.new()
+	bonus.name = "BonusButton"
+	bonus.text = "★ NIVEL 51 · BONUS"
+	add_child(bonus)
+	bonus.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	bonus.offset_left = 14.0
+	bonus.offset_top = -58.0
+	bonus.offset_right = 254.0
+	bonus.offset_bottom = -14.0
+	MenuStyle.style_button(bonus)
+	bonus.pressed.connect(func() -> void: get_tree().change_scene_to_file(BONUS_PATH))
+	main_panel.visibility_changed.connect(func() -> void: bonus.visible = main_panel.visible)
 
 
 func _add_backdrop() -> void:

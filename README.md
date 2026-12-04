@@ -52,6 +52,12 @@ SELECCIÓN DE NIVEL.
 | 7 · Laboratorio | 31-35 | Por construir |
 | 8 · Volcán y final | 36-40 | Por construir |
 
+## Nivel 51 (bonus)
+
+Al terminar el juego se abre «La gran fiesta»: cincuenta veces más larga que un
+nivel normal, con una sola vida, sin curas ni puntos de control. Al caer se
+muestra hasta qué porcentaje del mapa llegaste.
+
 ## Controles
 
 | Acción | Teclado | Mando |

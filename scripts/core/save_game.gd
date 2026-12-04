@@ -40,6 +40,8 @@ static var cleared_worlds: Dictionary = {}
 static var world_run: int = 0
 static var world_run_progress: int = 0
 static var last_world_cleared: int = 0
+## Nivel 51 (bonus): se abre al terminar el juego y ya no se vuelve a cerrar.
+static var bonus_unlocked: bool = false
 static var _loaded: bool = false
 
 
@@ -62,6 +64,8 @@ static func ensure_loaded() -> void:
 	total_time = maxf(0.0, float(config.get_value("run", "total_time", 0.0)))
 	deaths = maxi(0, int(config.get_value("run", "deaths", 0)))
 	completed = bool(config.get_value("run", "completed", false))
+	# Las partidas completadas antes del bonus también lo abren.
+	bonus_unlocked = bool(config.get_value("bonus", "unlocked", completed))
 	world_run = maxi(0, int(config.get_value("run", "world_run", 0)))
 	world_run_progress = maxi(0, int(config.get_value("run", "world_run_progress", 0)))
 	_load_records(config)
@@ -76,6 +80,7 @@ static func save() -> void:
 	config.set_value("run", "total_time", total_time)
 	config.set_value("run", "deaths", deaths)
 	config.set_value("run", "completed", completed)
+	config.set_value("bonus", "unlocked", bonus_unlocked)
 	config.set_value("run", "world_run", world_run)
 	config.set_value("run", "world_run_progress", world_run_progress)
 	for world_number in cleared_worlds:
@@ -165,6 +170,7 @@ static func finish_game() -> void:
 	## nueva expedición al pulsar Jugar.
 	ensure_loaded()
 	completed = true
+	bonus_unlocked = true
 	level = FIRST_LEVEL
 	save()
 
@@ -202,6 +208,11 @@ static func dev_unlock_active() -> bool:
 	## Desbloqueo de pruebas: solo con DEV_UNLOCK_ALL, fuera de headless y
 	## ejecutando desde el editor (nunca en el exportado).
 	return DEV_UNLOCK_ALL and not _is_headless() and OS.has_feature("editor")
+
+
+static func is_bonus_unlocked() -> bool:
+	ensure_loaded()
+	return bonus_unlocked or dev_unlock_active()
 
 
 static func is_level_unlocked(level_number: int) -> bool:
