@@ -7,7 +7,8 @@ extends CharacterBody2D
 ##  - ROCK (roca): con USAR OBJETO (Ctrl) se lanza hacia delante; derriba a los
 ##    enemigos sin candado (`ChannelLock`) y se rompe al chocar.
 ##  - SPRING (resorte): mientras se lleva, los saltos son un 55 % más altos;
-##    gasta una carga por salto (3) y desaparece al agotarse.
+##    gasta una carga por cada salto extra (doble salto; 3 en total, 2026-12-05;
+##    el salto desde el suelo no gasta) y desaparece al agotarse.
 ## `respawn_time` (8 s por defecto, 2026-12-01; 0 = no se repone) repone el
 ## objeto en su sitio tras gastarse (roca lanzada, resorte agotado). Al morir el
 ## jugador todos vuelven a su posición inicial (`reset_to_start`).
@@ -146,7 +147,7 @@ func _hint_text() -> String:
 			return "%s: dejar" % GameSettings.get_key_label("use_item")
 		Kind.ROCK:
 			return "%s: lanzar" % GameSettings.get_key_label("use_item")
-	return "SALTO x%d" % charges
+	return "DOBLE x%d" % charges
 
 
 func _update_held() -> void:
@@ -219,6 +220,7 @@ func throw_rock() -> bool:
 	return true
 
 
+## Lo llama el jugador solo en los saltos extra (en el aire).
 func on_jump() -> void:
 	if kind != Kind.SPRING:
 		return

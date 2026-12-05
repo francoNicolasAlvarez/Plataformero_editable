@@ -186,6 +186,17 @@ func _test_items_and_gravity() -> void:
 	await _wait_physics(2)
 	_check(player.held_item == null and is_equal_approx(player.jump_height_scale, 1.0), "resorte: se gasta al tercer salto y el salto vuelve a la normalidad")
 	await _wait_physics(int(1.0 / 0.016))
+	# Solo el salto extra gasta carga (2026-12-05).
+	spring.reset_to_start()
+	await _wait_physics(30)
+	await _place_player(level, spring.global_position)
+	await _wait_physics(30)
+	_check(player.held_item == spring and player.is_on_floor(), "resorte: agarrado y en el suelo")
+	await _tap_jump()
+	_check(not player.is_on_floor() and spring.charges == 3, "resorte: el salto desde el suelo no gasta carga")
+	await _tap_jump()
+	_check(spring.charges == 2, "resorte: el doble salto gasta una carga")
+
 	# Con el resorte la repisa alta de la celda es alcanzable.
 	spring.reset_to_start()
 	await _wait_physics(25)
@@ -526,3 +537,10 @@ func _check(condition: bool, message: String) -> void:
 	else:
 		_failures += 1
 		print("[FALLO] ", message)
+
+
+func _tap_jump() -> void:
+	Input.action_press("jump")
+	await _wait_physics(3)
+	Input.action_release("jump")
+	await _wait_physics(3)

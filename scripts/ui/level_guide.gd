@@ -19,7 +19,7 @@ const FEATURES := [
 	["launch_pad", "MECÁNICA", "Impulsores", "Te lanzan muy alto o muy lejos.", "#7be08a"],
 	["lever_switch", "PUZLE", "Palancas", "Hacen falta para los cambios grandes; a veces varias.", "#e8c45a"],
 	["floor_button", "PUZLE", "Botones de suelo", "Se activan cayendo sobre ellos.", "#e89a5a"],
-	["grab_item", "PUZLE", "Resorte", "Tócalo para llevarlo: salta un 55 % más tres veces.", "#b8865a"],
+	["grab_item", "PUZLE", "Resorte", "Tócalo: saltas un 55 % más. Aguanta tres dobles saltos.", "#b8865a"],
 	["key_pickup", "PUZLE", "Llaves", "La salida se abre cuando las tienes todas.", "#ffd84a"],
 	["key_sign", "PUZLE", "Carteles de llaves", "Apuntan a cada llave y se tachan al recogerla.", "#c9925a"],
 	["stalactite", "PELIGRO", "Estalactitas", "Caen cuando te acercas y se rompen en pedazos.", "#9a90c8"],

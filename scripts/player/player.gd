@@ -387,6 +387,10 @@ func _handle_jump() -> void:
 		# hay un impulso aéreo disponible por cada salto desde el suelo.
 		_jump()
 		_jumps_used = 2
+		# Solo el salto extra gasta carga del resorte (2026-12-05). Va después
+		# de `_jump` para que la última carga aún impulse este salto.
+		if held_item != null:
+			held_item.on_jump()
 
 
 func _jump() -> void:
@@ -398,8 +402,6 @@ func _jump() -> void:
 	_dust.restart()
 	Sfx.play("jump", -12.0)
 	jumped.emit()
-	if held_item != null:
-		held_item.on_jump()
 
 
 func _squash(target_scale: Vector2, duration: float) -> void:

@@ -2122,3 +2122,7 @@ se añaden al final con el número siguiente.
      - «Usar objeto» (Ctrl) ya no aparece en la guía ni en Opciones.
      - «Cómo jugar» resumido.
      - `docs/LEEME.txt` (aviso de Windows) para el zip de descarga.
+
+121. **Resorte: solo el doble salto gasta carga** (2026-12-05):
+     - El salto desde el suelo sigue impulsado (x1,55) pero ya no consume.
+     - Textos del resorte («DOBLE x3», INFO DE NIVEL y «Cómo jugar») al día.
