@@ -2126,3 +2126,8 @@ se añaden al final con el número siguiente.
 121. **Resorte: solo el doble salto gasta carga** (2026-12-05):
      - El salto desde el suelo sigue impulsado (x1,55) pero ya no consume.
      - Textos del resorte («DOBLE x3», INFO DE NIVEL y «Cómo jugar») al día.
+
+122. **Repaso de teclas y funciones sin uso** (2026-12-05):
+     - Menús, guías y opciones ya no muestran «Usar objeto».
+     - El pie de la pausa se actualiza al reasignar la tecla de Pausa.
+     - Documentación sin el botón Y, la caja ni la roca como funciones vigentes.

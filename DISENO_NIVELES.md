@@ -103,7 +103,7 @@ Nuevas (la columna *Estado* indica si ya está implementada):
 | Botón de suelo (`FloorButton`) | Interruptor que se activa al caer encima (también en el techo con gravedad invertida). | 6 | hecha |
 | Escudo de canal (`ChannelLock`) | Protege a un enemigo hasta activar todos los interruptores de su canal. | 6 | hecha |
 | Llaves y condición de victoria (`KeyPickup`, `VictoryCondition`) | El portal está bloqueado (candado) hasta reunir llaves, activar un canal o derrotar enemigos. | 6 | hecha |
-| Objetos sujetables (`GrabItem`) | Caja (peldaño), roca (se lanza y derriba enemigos), resorte (salto x1,55; solo el doble salto gasta sus 3 cargas). | 6 | hecha |
+| Objetos sujetables (`GrabItem`) | En uso solo el resorte (caja y roca retiradas): resorte (salto x1,55; solo el doble salto gasta sus 3 cargas). | 6 | hecha |
 | Zona de gravedad (`GravityZone`) | Invierte la gravedad mientras estás dentro. | 6-7 | hecha (usada en 27 y 30) |
 | Rayo láser | Haz con ciclo (aviso, activo, pausa) entre dos emisores. | 7 | pendiente |
 | Portales enlazados | Pareja de portales; entrar por uno sale por el otro. | 7 | pendiente |

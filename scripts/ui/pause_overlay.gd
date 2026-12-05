@@ -32,9 +32,6 @@ func _ready() -> void:
 	menu_panel.visible = true
 	guide_panel.visible = false
 	settings_panel.visible = false
-	var key_name := OS.get_keycode_string(GameSettings.get_keycode("pause"))
-	if not key_name.is_empty():
-		footer_label.text = "Pulsa %s para continuar" % key_name
 	_build_control_rows()
 	_sync_options()
 	$Center/MenuPanel/Margin/VBox/ContinueButton.pressed.connect(toggle_pause)
@@ -165,6 +162,8 @@ func _build_control_rows() -> void:
 
 
 func _refresh_control_buttons() -> void:
+	# El pie sigue a la tecla de pausa aunque se reasigne (2026-12-05).
+	footer_label.text = "Pulsa %s para continuar" % GameSettings.get_key_label("pause")
 	for action in GameSettings.VISIBLE_CONTROLS:
 		var button: Button = _control_buttons[action]
 		if action == _awaiting_action:

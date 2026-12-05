@@ -96,7 +96,7 @@ Motor (no está en el PATH):
 
 Controles (reconfigurables en Opciones): A/D o flechas mover · Espacio saltar
 · S/abajo caer rápido · Tab impulso · Enter pausa (`use_item`/Ctrl sigue definido pero oculto y sin efecto). Mando (fijo,
-`GamepadBindings`): stick/DPAD, A saltar, X impulso, Y usar objeto, Start pausa. No existen
+`GamepadBindings`): stick/DPAD, A saltar, X impulso, Start pausa (Y sigue unido a `use_item`, sin efecto). No existen
 las acciones `attack`, `run`, `item_1`, `item_2` ni `inventory` (lo verifican
 `no_combat_smoke_test` y `player_smoke_test`).
 

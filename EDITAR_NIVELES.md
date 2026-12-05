@@ -48,7 +48,7 @@ Arrastra la escena que quieras desde el panel de archivos al nivel:
   `lever_switch` y `switch_gate` (se enlazan con el mismo `Channel`),
   `floor_button`, `drawbridge`, `wall_cannon`, `catapult`, `gravity_zone`,
   `key_pickup`, `victory_condition`, `channel_lock` (`Target` = enemigo que
-  protege) y `grab_item` (`Kind`: caja, roca o resorte). Generadores:
+  protege) y `grab_item` (`Kind`: usa solo el resorte; la caja y la roca no se usan y su tecla no se enseña al jugador). Generadores:
   `rockfall_spawner`, `wind_field` y, en `scenes/enemies/`, `flying_spawner`
   y `vacuum_sentry`. La cinta transportadora es `Conveyor Speed` en
   `platform.tscn`.
